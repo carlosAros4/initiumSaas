@@ -1,0 +1,83 @@
+/* Tabla clínica reutilizable — importar donde se necesite */
+.tableWrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-200);
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--font-size-sm, 0.82rem);
+  font-family: var(--font-sans);
+}
+
+/* ── Header sticky ── */
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--gray-50);
+  text-align: left;
+  font-size: var(--font-size-xs, 0.70rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gray-500);
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--gray-200);
+  white-space: nowrap;
+}
+
+/* ── Filas ── */
+.table tbody tr {
+  transition: background 0.1s;
+}
+
+.table tbody tr:nth-child(even) {
+  background: var(--gray-50);
+}
+
+.table tbody tr:hover {
+  background: var(--color-primary-light);
+}
+
+.table tbody td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--gray-100);
+  color: var(--gray-700);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ── Alineación numérica (dosis, FC, SpO2, peso) ── */
+.num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ── Densidad compacta (flowsheets, vitales) ── */
+.compact thead th {
+  padding: 0.4rem 0.55rem;
+  font-size: 0.66rem;
+}
+
+.compact tbody td {
+  padding: 0.35rem 0.55rem;
+  font-size: 0.78rem;
+}
+
+/* ── Fila destacada (alerta, atrasada) ── */
+.rowAlert td {
+  background: var(--color-danger-bg) !important;
+  color: var(--color-danger-text) !important;
+}
+
+.rowWarn td {
+  background: var(--color-warning-bg) !important;
+}

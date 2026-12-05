@@ -97,16 +97,16 @@ export class CreatePrescriptionDto {
    */
   buildDataPrescription(
     user: { firstName: string; lastName: string; rut: string; dv: string; email: string },
-    signature: { professionalRegistry?: string; specialty?: string; signatureImage?: string ,rcmv:number},
+    signature: { professionalRegistry?: string; specialty?: string; signatureImage?: string; rcmv?: number } | null,
   ): Record<string, unknown> {
     return {
       medico_nombre: `${user.firstName} ${user.lastName}`,
-      medico_profesion: signature.professionalRegistry ?? '',
-      medico_especialidad: signature.specialty ?? '',
+      medico_profesion: signature?.professionalRegistry ?? '',
+      medico_especialidad: signature?.specialty ?? '',
       medico_rut: formatRut(user.rut, user.dv),
-      medico_firma: signature.signatureImage ?? '',
+      medico_firma: signature?.signatureImage ?? '',
       medico_email: user.email,
-      medico_rcmv:signature.rcmv,
+      medico_rcmv: signature?.rcmv ?? null,
       paciente_nombre: this.nombrePaciente,
       paciente_especie: this.especie,
       paciente_raza: this.raza,

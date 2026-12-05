@@ -9,9 +9,9 @@ export class CreateCompanyRequestDto {
   name: string;
 
   @ApiProperty({ description: 'Tipo de empresa (id)' })
-  @Type(() => Number)
-  @IsNumber()
-  type: number;
+  @IsString()
+  @IsNotEmpty()
+  type: string;
 
   @ApiProperty({ description: 'RUT de la empresa con dígito verificador (ej: 12345678-9)' })
   @IsString()

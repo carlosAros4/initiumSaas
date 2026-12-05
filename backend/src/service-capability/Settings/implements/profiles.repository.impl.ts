@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { Pool } from 'pg';
 import { PG_POOL } from '../../../core/database/database.module';
+import { SessionContextService } from '../../../core/providers/user-session';
 import { IProfilesRepository } from '../types/interfaces/profiles.repository';
 import { AccessScope, PageAccessRow, AccessActionRow, ProfileWithAccess, UserProfileInfo } from '../types/dto/users.dto';
 
@@ -8,12 +9,16 @@ import { AccessScope, PageAccessRow, AccessActionRow, ProfileWithAccess, UserPro
 export class ProfilesRepositoryImpl implements IProfilesRepository {
   private readonly logger = new Logger(ProfilesRepositoryImpl.name);
 
-  constructor(@Inject(PG_POOL) private readonly pool: Pool) {}
+  constructor(
+    @Inject(PG_POOL) private readonly pool: Pool,
+    private readonly session: SessionContextService,
+  ) {}
 
   // Páginas activas que poseen un access_rule. Son la fuente de los nodos de
   // acceso: su posición en el árbol se deriva de la jerarquía de páginas
   // (page.parent_id), y su scope del scope_type de la página.
-  async getPageAccessRows(tenant: string): Promise<PageAccessRow[]> {
+  async getPageAccessRows(): Promise<PageAccessRow[]> {
+    const { tenant } = this.session.getValidatedSession();
     this.logger.log(`[getPageAccessRows] Obteniendo páginas con access_rule — tenant: ${tenant}`);
 
     const result = await this.pool.query<{
@@ -99,7 +104,8 @@ export class ProfilesRepositoryImpl implements IProfilesRepository {
     }));
   }
 
-  async getProfilesWithAccess(tenant: string, branchId: number | null): Promise<ProfileWithAccess[]> {
+  async getProfilesWithAccess(): Promise<ProfileWithAccess[]> {
+    const { tenant, branchId } = this.session.getValidatedSession();
     this.logger.log(`[getProfilesWithAccess] tenant: ${tenant}, branchId: ${branchId}`);
 
     let whereClause: string;
@@ -148,7 +154,9 @@ export class ProfilesRepositoryImpl implements IProfilesRepository {
     }));
   }
 
-  async createProfile(tenant: string, name: string, description: string, accessKeys: string[], branchId: number | null): Promise<void> {
+  async createProfile(name: string, description: string, accessKeys: string[], dtoBranchId: number | null | undefined): Promise<void> {
+    const { tenant, branchId: sessionBranch } = this.session.getValidatedSession();
+    const branchId = dtoBranchId !== undefined ? dtoBranchId : sessionBranch;
     this.logger.log(`[createProfile] "${name}", branchId: ${branchId}`);
 
     const client = await this.pool.connect();
@@ -193,7 +201,8 @@ export class ProfilesRepositoryImpl implements IProfilesRepository {
     }
   }
 
-  async updateProfile(tenant: string, profileId: number, name: string, description: string, accessKeys: string[]): Promise<void> {
+  async updateProfile(profileId: number, name: string, description: string, accessKeys: string[]): Promise<void> {
+    const { tenant } = this.session.getValidatedSession();
     this.logger.log(`[updateProfile] profileId: ${profileId}, tenant: ${tenant}`);
 
     const client = await this.pool.connect();
@@ -239,7 +248,8 @@ export class ProfilesRepositoryImpl implements IProfilesRepository {
     }
   }
 
-  async deleteProfile(tenant: string, profileId: number): Promise<void> {
+  async deleteProfile(profileId: number): Promise<void> {
+    const { tenant } = this.session.getValidatedSession();
     this.logger.log(`[deleteProfile] profileId: ${profileId}, tenant: ${tenant}`);
 
     const client = await this.pool.connect();
@@ -272,7 +282,8 @@ export class ProfilesRepositoryImpl implements IProfilesRepository {
     }
   }
 
-  async getUserProfiles(tenant: string, userId: number, branchId: number | null): Promise<UserProfileInfo[]> {
+  async getUserProfiles(userId: number): Promise<UserProfileInfo[]> {
+    const { tenant, branchId } = this.session.getValidatedSession();
     this.logger.log(`[getUserProfiles] userId: ${userId}, tenant: ${tenant}, branchId: ${branchId}`);
 
     let profileFilter: string;
@@ -321,7 +332,8 @@ export class ProfilesRepositoryImpl implements IProfilesRepository {
     }));
   }
 
-  async assignProfilesToUser(tenant: string, userId: number, profileIds: number[], branchId: number | null): Promise<void> {
+  async assignProfilesToUser(userId: number, profileIds: number[]): Promise<void> {
+    const { tenant, branchId } = this.session.getValidatedSession();
     this.logger.log(`[assignProfilesToUser] userId: ${userId}, profiles: [${profileIds.join(',')}], branchId: ${branchId}`);
 
     const client = await this.pool.connect();

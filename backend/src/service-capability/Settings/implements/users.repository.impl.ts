@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { Pool } from 'pg';
 import { PG_POOL } from '../../../core/database/database.module';
+import { SessionContextService } from '../../../core/providers/user-session';
 import { IUsersRepository } from '../types/interfaces/users.repository';
 import { UserWithProfiles, UserSearchResult } from '../types/dto/users.dto';
 import * as bcrypt from 'bcrypt';
@@ -9,9 +10,13 @@ import * as bcrypt from 'bcrypt';
 export class UsersRepositoryImpl implements IUsersRepository {
   private readonly logger = new Logger(UsersRepositoryImpl.name);
 
-  constructor(@Inject(PG_POOL) private readonly pool: Pool) {}
+  constructor(
+    @Inject(PG_POOL) private readonly pool: Pool,
+    private readonly session: SessionContextService,
+  ) {}
 
-  async getUsersWithProfiles(tenant: string, branchId: number | null): Promise<UserWithProfiles[]> {
+  async getUsersWithProfiles(): Promise<UserWithProfiles[]> {
+    const { tenant, branchId } = this.session.getValidatedSession();
     this.logger.log(`[getUsersWithProfiles] tenant: ${tenant}, branchId: ${branchId}`);
 
     let query: string;
@@ -72,7 +77,8 @@ export class UsersRepositoryImpl implements IUsersRepository {
     }));
   }
 
-  async searchUsersNotInCompany(tenant: string, query: string): Promise<UserSearchResult[]> {
+  async searchUsersNotInCompany(query: string): Promise<UserSearchResult[]> {
+    const { tenant } = this.session.getValidatedSession();
     this.logger.log(`[searchUsersNotInCompany] Buscando "${query}" excluyendo tenant: ${tenant}`);
 
     const searchPattern = `%${query}%`;
@@ -116,7 +122,8 @@ export class UsersRepositoryImpl implements IUsersRepository {
     }));
   }
 
-  async addUserToCompany(tenant: string, userId: number, branchId: number | null): Promise<void> {
+  async addUserToCompany(userId: number): Promise<void> {
+    const { tenant, branchId } = this.session.getValidatedSession();
     this.logger.log(`[addUserToCompany] userId: ${userId}, tenant: ${tenant}, branchId: ${branchId}`);
 
     const client = await this.pool.connect();
@@ -207,7 +214,8 @@ export class UsersRepositoryImpl implements IUsersRepository {
     };
   }
 
-  async isUserInCompany(userId: number, tenant: string): Promise<boolean> {
+  async isUserInCompany(userId: number): Promise<boolean> {
+    const { tenant } = this.session.getValidatedSession();
     this.logger.log(`[isUserInCompany] userId: ${userId}, tenant: ${tenant}`);
 
     const result = await this.pool.query(
@@ -221,15 +229,14 @@ export class UsersRepositoryImpl implements IUsersRepository {
   }
 
   async createUserAndAddToCompany(
-    tenant: string,
     firstName: string,
     lastName: string,
     rut: string,
     dv: string,
     email: string,
     gender: string,
-    branchId: number | null,
   ): Promise<void> {
+    const { tenant, branchId } = this.session.getValidatedSession();
     this.logger.log(`[createUserAndAddToCompany] ${firstName} ${lastName} (${rut}-${dv}), tenant: ${tenant}, branchId: ${branchId}`);
 
     const client = await this.pool.connect();

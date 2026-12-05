@@ -1,7 +1,6 @@
 import { Inject, Injectable, Logger, BadRequestException } from '@nestjs/common';
 import { IGlobalAccessRepository, GLOBAL_ACCESS_REPOSITORY } from '../types/interfaces/global-access.repository';
 import { GlobalAccessSectionResponse, UserGlobalAccessResponse, GlobalAccessResponse } from '../types/dto/users.dto';
-import { SessionContextService } from 'src/core/providers/user-session';
 
 @Injectable()
 export class GlobalAccessService {
@@ -9,16 +8,14 @@ export class GlobalAccessService {
 
   constructor(
     @Inject(GLOBAL_ACCESS_REPOSITORY) private readonly repository: IGlobalAccessRepository,
-    private readonly session: SessionContextService,
   ) {}
 
   async getGlobalAccessSection(): Promise<GlobalAccessSectionResponse> {
     this.logger.log('[getGlobalAccessSection] Obteniendo páginas globales y usuarios');
-    const { tenant } = this.session.getValidatedSession();
 
     const [pages, users] = await Promise.all([
-      this.repository.getGlobalPagesWithRules(tenant),
-      this.repository.getGlobalAccessUsers(tenant),
+      this.repository.getGlobalPagesWithRules(),
+      this.repository.getGlobalAccessUsers(),
     ]);
 
     return { pages, users };
@@ -26,16 +23,14 @@ export class GlobalAccessService {
 
   async getUserGlobalAccess(userId: number): Promise<UserGlobalAccessResponse> {
     this.logger.log(`[getUserGlobalAccess] Obteniendo accesos globales de usuario ${userId}`);
-    const { tenant } = this.session.getValidatedSession();
-    const accessKeys = await this.repository.getUserGlobalAccess(tenant, userId);
+    const accessKeys = await this.repository.getUserGlobalAccess(userId);
     return { accessKeys };
   }
 
   async assignGlobalAccessToUser(userId: number, accessKeys: string[]): Promise<GlobalAccessResponse> {
     this.logger.log(`[assignGlobalAccessToUser] Asignando accesos globales a usuario ${userId}`);
-    const { tenant } = this.session.getValidatedSession();
 
-    const globalPages = await this.repository.getGlobalPagesWithRules(tenant);
+    const globalPages = await this.repository.getGlobalPagesWithRules();
     const allowedKeys = new Set<string>();
     const collect = (nodes: { key: string; children: any[] }[]) => {
       for (const n of nodes) {
@@ -56,7 +51,7 @@ export class GlobalAccessService {
       throw new BadRequestException(`Accesos no válidos para páginas globales: ${invalid.join(', ')}`);
     }
 
-    await this.repository.assignGlobalAccessToUser(tenant, userId, accessKeys || []);
+    await this.repository.assignGlobalAccessToUser(userId, accessKeys || []);
     return { message: 'Accesos globales actualizados exitosamente' };
   }
 }

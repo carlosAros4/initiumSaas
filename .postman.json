@@ -1,0 +1,1695 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-4789-abcd-1234567890ab",
+    "name": "Initium SaaS API",
+    "description": "Colección de la API del backend NestJS (BFF) de Initium SaaS.\n\nBase: http://localhost:3000\nGlobal prefix: initium-saas/ (excepto /health y /health/echo).\nVersionado URI habilitado — ajusta {{version}} según corresponda.\n\nNota de seguridad: el middleware SecurityMiddleware cifra el body con AES para rutas protegidas. Las rutas auth/* están excluidas del cifrado. Las llamadas de esta colección asumen rutas sin cifrado (health, auth) o entornos de prueba sin middleware.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Health echo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ping\": \"pong\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/health/echo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health",
+                "echo"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login / Create session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rut\": \"12.345.678-9\",\n  \"password\": \"changeme\",\n  \"isLogin\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/auth/session",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "auth",
+                "session"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rut\": \"12.345.678-9\",\n  \"password\": \"changeme\",\n  \"email\": \"user@example.com\",\n  \"firstName\": \"Juan\",\n  \"lastName\": \"Perez\",\n  \"gender\": \"M\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/auth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "auth"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Company",
+      "item": [
+        {
+          "name": "Get company types",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/company/type",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "company",
+                "type"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create company",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mi Empresa\",\n  \"rut\": \"76.543.210-K\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/company",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "company"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Post-login",
+      "item": [
+        {
+          "name": "Post-login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenant_id\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/post-login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "post-login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Session",
+      "item": [
+        {
+          "name": "Get active session",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/session",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "session"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/session/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "session",
+                "refresh"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Select company",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"favorite\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/session/company",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "session",
+                "company"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Select branch",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"favorite\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/session/branch",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "session",
+                "branch"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Change password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"changeme\",\n  \"newPassword\": \"newsecret\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/session/change-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "session",
+                "change-password"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "item": [
+        {
+          "name": "Prescription",
+          "item": [
+            {
+              "name": "Prescription - init",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/prescription/init",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "prescription",
+                    "init"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Prescription - download template",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/prescription/download",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "prescription",
+                    "download"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Prescription - upload template",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"content\": \"<!DOCTYPE html><html>...</html>\",\n  \"paperformat\": \"a4\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/prescription",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "prescription"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Prescription - reset template",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/prescription/reset",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "prescription",
+                    "reset"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Prescription - preview (PDF)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombrePaciente\": \"Max\",\n  \"especie\": \"Perro\",\n  \"raza\": \"Labrador\",\n  \"sexo\": \"Macho\",\n  \"edad\": \"3 años\",\n  \"peso\": \"28 kg\",\n  \"tutor\": \"Juan Pérez\",\n  \"telefono\": \"+56 9 1234 5678\",\n  \"diagnostico\": \"Otitis externa\",\n  \"medicamentos\": [\n    {\n      \"medicamento_nombre\": \"Amoxicilina\",\n      \"medicamento_dosis\": \"250 mg\",\n      \"medicamento_frecuencia\": \"cada 12h x 7 días\"\n    }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/prescription/preview",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "prescription",
+                    "preview"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Prescription - generate PDF",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nombrePaciente\": \"Max\",\n  \"especie\": \"Perro\",\n  \"raza\": \"Labrador\",\n  \"sexo\": \"Macho\",\n  \"edad\": \"3 años\",\n  \"peso\": \"28 kg\",\n  \"tutor\": \"Juan Pérez\",\n  \"telefono\": \"+56 9 1234 5678\",\n  \"diagnostico\": \"Otitis externa\",\n  \"medicamentos\": [\n    {\n      \"medicamento_nombre\": \"Amoxicilina\",\n      \"medicamento_dosis\": \"250 mg\",\n      \"medicamento_frecuencia\": \"cada 12h x 7 días\"\n    }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/prescription/pdf",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "prescription",
+                    "pdf"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Doctor Signature",
+          "item": [
+            {
+              "name": "Get doctor signature",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/doctor-signature",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "doctor-signature"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Upsert doctor signature",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rut\": \"12.345.678-9\",\n  \"professionalRegistry\": \"REG-001\",\n  \"specialty\": \"Medicina General Veterinaria\",\n  \"rcmv\": 12345,\n  \"signatureImage\": \"data:image/png;base64,iVBORw0KGgo=\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/doctor-signature",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "doctor-signature"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Branches",
+          "item": [
+            {
+              "name": "List branches",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/branches",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "branches"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create branch",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sucursal Centro\",\n  \"address\": \"Av. Principal 100\",\n  \"phone\": \"+56 2 1234 5678\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/branches",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "branches"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update branch",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sucursal Norte\",\n  \"address\": \"Av. Norte 200\",\n  \"phone\": \"+56 2 9876 5432\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/branches/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "branches",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Set main branch",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/branches/1/main",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "branches",
+                    "1",
+                    "main"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get branch users",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/branches/1/users",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "branches",
+                    "1",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Add user to branch",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/branches/1/users/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "branches",
+                    "1",
+                    "users",
+                    "2"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update branch user",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"active\": true,\n  \"blocked\": false\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/branches/1/users/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "branches",
+                    "1",
+                    "users",
+                    "2"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Remove user from branch",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/branches/1/users/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "branches",
+                    "1",
+                    "users",
+                    "2"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Profiles",
+          "item": [
+            {
+              "name": "Get profiles with sections",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/profiles/sections",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "profiles",
+                    "sections"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create profile",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Veterinario\",\n  \"accessRuleIds\": [1, 2, 3]\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/profiles",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "profiles"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update profile",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Veterinario Senior\",\n  \"accessRuleIds\": [1, 2, 3, 4]\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/profiles/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "profiles",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete profile",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/profiles/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "profiles",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get user profiles",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/users/1/profiles",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "users",
+                    "1",
+                    "profiles"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Assign profiles to user",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"profileIds\": [1, 2]\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/users/1/profiles",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "users",
+                    "1",
+                    "profiles"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Users",
+          "item": [
+            {
+              "name": "List users with profiles",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/users",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Search users (not in company)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/users/search?q=Juan",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "users",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "Juan"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Add user to company",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"userId\": 5\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/users",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "users"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create user and add to company",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"firstName\": \"Ana\",\n  \"lastName\": \"López\",\n  \"email\": \"ana@example.com\",\n  \"rut\": \"98.765.432-1\",\n  \"password\": \"changeme\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/users/create",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "users",
+                    "create"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Clients",
+      "item": [
+        {
+          "name": "List / search clients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/clients?search=Juan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "clients"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Juan",
+                  "description": "Texto de búsqueda (nombre, email o RUT). Opcional."
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create client",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"María\",\n  \"lastName\": \"González\",\n  \"email\": \"maria@example.com\",\n  \"rut\": \"12.345.678-9\",\n  \"phone\": \"+56 9 1234 5678\",\n  \"address\": \"Av. Ejemplo 123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/clients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "clients"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update client",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"María\",\n  \"lastName\": \"González\",\n  \"email\": \"maria.nueva@example.com\",\n  \"phone\": \"+56 9 9876 5432\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/clients/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "clients",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete client",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/clients/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "clients",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Pets",
+      "description": "Endpoints del módulo Pets. Ruta base: pets. CRUD completo de mascotas por tenant.\n\nNota: los campos breed, sex, birthDate, weightKg y color son opcionales en creación. En PetItem la respuesta los devuelve como valor | null.",
+      "item": [
+        {
+          "name": "List pets by client",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/client?clientId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "pets",
+                "client"
+              ],
+              "query": [
+                {
+                  "key": "clientId",
+                  "value": "1",
+                  "description": "ID del cliente dueño. Opcional."
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get pet detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "pets",
+                "1"
+              ]
+            },
+            "description": "Ficha completa de la mascota (incluye tutor: ownerName, ownerRut, ownerDv, ownerPhone). 404 si no existe en el tenant."
+          },
+          "response": []
+        },
+        {
+          "name": "Create pet (completo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientId\": 1,\n  \"name\": \"Max\",\n  \"species\": \"Perro\",\n  \"breed\": \"Labrador\",\n  \"sex\": \"MALE\",\n  \"birthDate\": \"2020-05-12\",\n  \"weightKg\": 28.4,\n  \"color\": \"Dorado\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "pets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create pet (mínimo — campos opcionales omitidos)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientId\": 1,\n  \"name\": \"Michi\",\n  \"species\": \"Gato\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "pets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update pet",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"weightKg\": 28.4,\n  \"neutered\": true,\n  \"microchip\": \"981000012345678\",\n  \"nationalRegistry\": \"RNM-123456\",\n  \"diet\": \"Alimento seco adulto, 2 raciones/día\",\n  \"distinctiveMarks\": \"Mancha blanca en el pecho\",\n  \"alertNote\": \"Nervioso en consulta, usar bozal\",\n  \"deceasedAt\": null,\n  \"deceasedReason\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "pets",
+                "1"
+              ]
+            },
+            "description": "Actualiza solo los campos enviados; null limpia el valor. Valida microchip (9-15 dígitos, único en la empresa), fechas no futuras y fallecimiento ≥ nacimiento."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete pet",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "pets",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search pets (POST body)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"search\": \"Toby\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "pets",
+                "search"
+              ]
+            },
+            "description": "Busca mascotas por nombre de mascota, nombre/apellido del tutor, RUT del tutor (con o sin puntos/guion) o microchip exacto.\n\nBody: { search: string } (obligatorio). Si search viene vacío retorna [].\nRespuesta: PetSearchItem[] — id, name, species, breed, nameCliente, rutClient, dvClient."
+          },
+          "response": []
+        },
+        {
+          "name": "Vaccines",
+          "description": "Vacunas de una mascota. Ruta base: pets/:petId/vaccines. branch_id y vet_user_id se toman de la sesión (JWT), nunca del body.",
+          "item": [
+            {
+              "name": "List vaccines",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/vaccines",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "vaccines"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create vaccine",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Antirrábica\",\n  \"appliedAt\": \"2026-11-19\",\n  \"nextDueAt\": \"2027-11-19\",\n  \"lot\": \"RB-2210\",\n  \"laboratory\": \"Zoetis\",\n  \"notes\": null\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/vaccines",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "vaccines"
+                  ]
+                },
+                "description": "appliedAt no puede ser futura; nextDueAt ≥ appliedAt; no se permite si la mascota falleció antes de appliedAt."
+              },
+              "response": []
+            },
+            {
+              "name": "Update vaccine",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nextDueAt\": \"2027-12-01\",\n  \"lot\": \"RB-2211\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/vaccines/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "vaccines",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete vaccine",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/vaccines/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "vaccines",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Dewormings",
+          "description": "Desparasitaciones de una mascota. Ruta base: pets/:petId/dewormings. branch_id y vet_user_id se toman de la sesión (JWT), nunca del body.",
+          "item": [
+            {
+              "name": "List dewormings",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/dewormings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "dewormings"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create deworming",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"product\": \"Milbemicina/Praziquantel\",\n  \"type\": \"INTERNAL\",\n  \"dose\": \"1 comprimido\",\n  \"weightKg\": 28.4,\n  \"appliedAt\": \"2026-11-19\",\n  \"nextDueAt\": \"2027-02-19\",\n  \"notes\": null\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/dewormings",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "dewormings"
+                  ]
+                },
+                "description": "type: INTERNAL | EXTERNAL. Mismas reglas de fechas que las vacunas."
+              },
+              "response": []
+            },
+            {
+              "name": "Update deworming",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"dose\": \"1 pipeta\",\n  \"type\": \"EXTERNAL\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/dewormings/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "dewormings",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete deworming",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/dewormings/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "dewormings",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WhatsApp",
+      "description": "Endpoints del módulo WhatsApp. Ruta base: whatsapp.\n\nExcluidos del SecurityMiddleware (sin cifrado AES) y del IntrospectMiddleware (no requieren sesión).\n\n- GET /whatsapp/webhook → verificación del webhook de Meta/Facebook (challenge-response).\n  Parámetros query: hub.mode, hub.verify_token, hub.challenge.\n  Responde con el valor de hub.challenge en texto plano si el token coincide.",
+      "item": [
+        {
+          "name": "Verify webhook (Meta challenge)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/whatsapp/webhook?hub.mode=subscribe&hub.verify_token={{whatsappVerifyToken}}&hub.challenge=CHALLENGE_TOKEN",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "whatsapp",
+                "webhook"
+              ],
+              "query": [
+                {
+                  "key": "hub.mode",
+                  "value": "subscribe",
+                  "description": "Debe ser 'subscribe' para que el backend lo acepte."
+                },
+                {
+                  "key": "hub.verify_token",
+                  "value": "{{whatsappVerifyToken}}",
+                  "description": "Token configurado en WHATSAPP_WEBHOOK_VERIFY_TOKEN (.env)."
+                },
+                {
+                  "key": "hub.challenge",
+                  "value": "CHALLENGE_TOKEN",
+                  "description": "Cadena aleatoria que Meta envía y espera recibir de vuelta."
+                }
+              ]
+            },
+            "description": "Endpoint de verificación del webhook de Meta. Devuelve hub.challenge en texto plano (Content-Type: text/plain) si mode=subscribe y el token coincide. Retorna 403 si el token es inválido."
+          },
+          "response": []
+        },
+        {
+          "name": "Verify webhook — token inválido (debe retornar 403)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/whatsapp/webhook?hub.mode=subscribe&hub.verify_token=token-incorrecto&hub.challenge=CHALLENGE_TOKEN",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "whatsapp",
+                "webhook"
+              ],
+              "query": [
+                {
+                  "key": "hub.mode",
+                  "value": "subscribe"
+                },
+                {
+                  "key": "hub.verify_token",
+                  "value": "token-incorrecto"
+                },
+                {
+                  "key": "hub.challenge",
+                  "value": "CHALLENGE_TOKEN"
+                }
+              ]
+            },
+            "description": "Caso negativo: token incorrecto. Debe responder 403 ForbiddenException."
+          },
+          "response": []
+        },
+        {
+          "name": "Receive webhook event (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"object\": \"whatsapp_business_account\",\n  \"entry\": [\n    {\n      \"id\": \"{{whatsappPhoneNumberId}}\",\n      \"changes\": [\n        {\n          \"value\": {\n            \"messaging_product\": \"whatsapp\",\n            \"metadata\": {\n              \"display_phone_number\": \"56912345678\",\n              \"phone_number_id\": \"{{whatsappPhoneNumberId}}\"\n            },\n            \"messages\": [\n              {\n                \"from\": \"56912345678\",\n                \"id\": \"wamid.ABC123\",\n                \"timestamp\": \"1699999999\",\n                \"type\": \"text\",\n                \"text\": { \"body\": \"Hola\" }\n              }\n            ]\n          },\n          \"field\": \"messages\"\n        }\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/whatsapp/webhook",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "whatsapp",
+                "webhook"
+              ]
+            },
+            "description": "Recibe eventos de WhatsApp (mensajes entrantes, cambios de estado). Meta siempre espera HTTP 200. No requiere autenticación ni cifrado AES."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "prefix",
+      "value": "initium-saas"
+    },
+    {
+      "key": "version",
+      "value": "v1"
+    },
+    {
+      "key": "whatsappVerifyToken",
+      "value": "3LiRarVGLhX9rPMUMwdrujzoei8_5VZDvdVQJ7ER7BCKMGem6"
+    },
+    {
+      "key": "whatsappPhoneNumberId",
+      "value": "1337975599409676"
+    }
+  ]
+}

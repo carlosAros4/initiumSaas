@@ -1,4 +1,5 @@
 import { lazy, type ComponentType } from 'react';
+import type Hospitalization from '../pages/nuevas/clinical/Hospitalization';
 
 /**
  * Registry de componentes de páginas privadas.
@@ -6,13 +7,20 @@ import { lazy, type ComponentType } from 'react';
  * Se usa lazy() para code-splitting automático.
  */
 const componentRegistry: Record<string, React.LazyExoticComponent<ComponentType>> = {
-  home: lazy(() => import('../pages/home/Home')),
+ //home: lazy(() => import('../pages/home/Home')),
 
 
-  productos: lazy(() => import('../pages/Productos/Productos')),
-  ventasProductos: lazy(() => import('../pages/Productos/Productos')),
-  ventasSettings: lazy(() => import('../pages/ventas/config/Config')),
-
+  productos: lazy(() => import('../pages/Products/Productos')),
+  ventasProductos: lazy(() => import('../pages/Products/Productos')),
+  ventasSettings: lazy(() => import('../pages/sales/config/Config')),
+  clients:lazy(() => import('../pages/clients/Clients')),
+home: lazy(() => import('../pages/nuevas/animals/AnimalsSearch')),
+  // ⚠️ Pantallas nuevas basadas en MOCKS (datos simulados en el front, sin API real)
+  
+  animalProfile: lazy(() => import('../pages/nuevas/animals/Animals')),
+  whatsApp: lazy(() => import('../pages/nuevas/whatsApp/WhatsApp')),
+  Hospitalization: lazy(() => import('../pages/nuevas/clinical/Hospitalization')),
+  medicalConsultation: lazy(() => import('../pages/nuevas/clinical/MedicalConsultation')),
 
   //configuracion
   access: lazy(() => import('../pages/settings/module/settingsbranch/Settings')),

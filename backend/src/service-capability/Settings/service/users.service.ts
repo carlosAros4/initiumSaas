@@ -2,7 +2,6 @@ import { Inject, Injectable, Logger, ConflictException, HttpException, HttpStatu
 import { IUsersRepository, USERS_REPOSITORY } from '../types/interfaces/users.repository';
 import { UserWithProfiles, UserSearchResult, AddUserResponse, CreateUserDto } from '../types/dto/users.dto';
 import { validateRut } from 'src/core/utils/rut.utils';
-import { SessionContextService } from 'src/core/providers/user-session';
 
 @Injectable()
 export class UsersService {
@@ -10,31 +9,26 @@ export class UsersService {
 
   constructor(
     @Inject(USERS_REPOSITORY) private readonly repository: IUsersRepository,
-    private readonly session: SessionContextService,
   ) {}
 
   async getUsersWithProfiles(): Promise<UserWithProfiles[]> {
     this.logger.log('[getUsersWithProfiles] Obteniendo usuarios con perfiles');
-    const { tenant, branchId } = this.session.getValidatedSession();
-    return this.repository.getUsersWithProfiles(tenant, branchId);
+    return this.repository.getUsersWithProfiles();
   }
 
   async searchUsersNotInCompany(query: string): Promise<UserSearchResult[]> {
     this.logger.log(`[searchUsersNotInCompany] Buscando: "${query}"`);
-    const { tenant } = this.session.getValidatedSession();
-    return this.repository.searchUsersNotInCompany(tenant, query);
+    return this.repository.searchUsersNotInCompany(query);
   }
 
   async addUserToCompany(userId: number): Promise<AddUserResponse> {
     this.logger.log(`[addUserToCompany] Agregando usuario ${userId}`);
-    const { tenant, branchId } = this.session.getValidatedSession();
-    await this.repository.addUserToCompany(tenant, userId, branchId);
+    await this.repository.addUserToCompany(userId);
     return { message: 'Usuario agregado exitosamente' };
   }
 
   async createUserAndAddToCompany(dto: CreateUserDto): Promise<AddUserResponse> {
     this.logger.log(`[createUserAndAddToCompany] Creando usuario: ${dto.firstName} ${dto.lastName}`);
-    const { tenant, branchId } = this.session.getValidatedSession();
 
     const rutClean = dto.rut.replace(/\./g, '');
     const parts = rutClean.split('-');
@@ -53,7 +47,7 @@ export class UsersService {
 
     const existingUser = await this.repository.findUserByRut(rut, dv);
     if (existingUser) {
-      const alreadyInCompany = await this.repository.isUserInCompany(existingUser.id, tenant);
+      const alreadyInCompany = await this.repository.isUserInCompany(existingUser.id);
 
       if (alreadyInCompany) {
         this.logger.warn(`[createUserAndAddToCompany] Usuario ${rut}-${dv} ya pertenece a la empresa`);
@@ -78,7 +72,7 @@ export class UsersService {
     }
 
     try {
-      await this.repository.createUserAndAddToCompany(tenant, dto.firstName, dto.lastName, rut, dv, dto.email, dto.gender, branchId);
+      await this.repository.createUserAndAddToCompany(dto.firstName, dto.lastName, rut, dv, dto.email, dto.gender);
     } catch (error: any) {
       if (error?.code === '23505') {
         throw new ConflictException('El RUT o email ya existe en el sistema');

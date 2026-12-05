@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { Pool } from 'pg';
 import { PG_POOL } from '../../../core/database/database.module';
+import { SessionContextService } from '../../../core/providers/user-session';
 import { IGlobalAccessRepository } from '../types/interfaces/global-access.repository';
 import { GlobalPageAccess, GlobalAccessUser, GlobalAccessRuleTree } from '../types/dto/users.dto';
 
@@ -8,9 +9,13 @@ import { GlobalPageAccess, GlobalAccessUser, GlobalAccessRuleTree } from '../typ
 export class GlobalAccessRepositoryImpl implements IGlobalAccessRepository {
   private readonly logger = new Logger(GlobalAccessRepositoryImpl.name);
 
-  constructor(@Inject(PG_POOL) private readonly pool: Pool) {}
+  constructor(
+    @Inject(PG_POOL) private readonly pool: Pool,
+    private readonly session: SessionContextService,
+  ) {}
 
-  async getGlobalPagesWithRules(tenant: string): Promise<GlobalPageAccess[]> {
+  async getGlobalPagesWithRules(): Promise<GlobalPageAccess[]> {
+    const { tenant } = this.session.getValidatedSession();
     this.logger.log(`[getGlobalPagesWithRules] Obteniendo páginas globales y sus reglas — tenant: ${tenant}`);
 
     const pagesResult = await this.pool.query<{ id: number; name: string; access_id: number }>(
@@ -137,7 +142,8 @@ export class GlobalAccessRepositoryImpl implements IGlobalAccessRepository {
     return pages;
   }
 
-  async getGlobalAccessUsers(tenant: string): Promise<GlobalAccessUser[]> {
+  async getGlobalAccessUsers(): Promise<GlobalAccessUser[]> {
+    const { tenant } = this.session.getValidatedSession();
     this.logger.log(`[getGlobalAccessUsers] tenant: ${tenant}`);
 
     const result = await this.pool.query<{
@@ -173,7 +179,8 @@ export class GlobalAccessRepositoryImpl implements IGlobalAccessRepository {
     }));
   }
 
-  async getUserGlobalAccess(tenant: string, userId: number): Promise<string[]> {
+  async getUserGlobalAccess(userId: number): Promise<string[]> {
+    const { tenant } = this.session.getValidatedSession();
     this.logger.log(`[getUserGlobalAccess] userId: ${userId}, tenant: ${tenant}`);
 
     const result = await this.pool.query<{ access_key: string }>(
@@ -184,7 +191,8 @@ export class GlobalAccessRepositoryImpl implements IGlobalAccessRepository {
     return result.rows.map((row) => row.access_key);
   }
 
-  async assignGlobalAccessToUser(tenant: string, userId: number, accessKeys: string[]): Promise<void> {
+  async assignGlobalAccessToUser(userId: number, accessKeys: string[]): Promise<void> {
+    const { tenant } = this.session.getValidatedSession();
     this.logger.log(`[assignGlobalAccessToUser] userId: ${userId}, keys: [${accessKeys.join(',')}]`);
 
     const client = await this.pool.connect();

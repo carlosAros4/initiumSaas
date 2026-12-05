@@ -152,6 +152,25 @@ CREATE TABLE "__SCHEMA__".document_template (
 );
 
 -- =========================================
+-- TABLE: client (clientes de la empresa)
+-- =========================================
+CREATE TABLE "__SCHEMA__".client (
+    id          SERIAL PRIMARY KEY,
+    first_name  VARCHAR(150) NOT NULL,
+    last_name   VARCHAR(150),
+    email       VARCHAR(255),
+    rut         VARCHAR(10),
+    dv          CHAR(1),
+    phone       VARCHAR(20),
+    address     VARCHAR(255),
+    created_at  TIMESTAMP NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX idx_client_name ON "__SCHEMA__".client (first_name, last_name);
+CREATE INDEX idx_client_rut ON "__SCHEMA__".client (rut);
+
+-- =========================================
 -- INSERTS INICIALES
 -- =========================================
 

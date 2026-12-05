@@ -1,5 +1,5 @@
 export interface companiesResult {
-  id: number;
+  key: string;
   name: string;
 }
 

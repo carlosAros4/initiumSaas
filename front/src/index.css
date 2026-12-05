@@ -1,24 +1,86 @@
 /* ── Variables globales ── */
 :root {
-  --color-primary: #6d28d9;
-  --color-primary-hover: #5b21b6;
-  --color-primary-light: #ede9fe;
+  /* ─ Brand ─ */
+  --color-primary:        #6d28d9;
+  --color-primary-hover:  #5b21b6;
+  --color-primary-light:  #ede9fe;
   --color-primary-shadow: rgba(109, 40, 217, 0.2);
 
-  --color-text: #0f0a1e;
-  --color-text-muted: #6b7280;
-  --color-border: #e5e7eb;
-  --color-bg: #ffffff;
-  --color-bg-subtle: #fafafa;
+  /* ─ Estados clínicos (semánticos) ─ */
+  --color-success:      #059669;
+  --color-success-bg:   #d1fae5;
+  --color-success-text: #065f46;
 
-  --color-error: #ef4444;
+  --color-warning:      #d97706;
+  --color-warning-bg:   #fef3c7;
+  --color-warning-text: #92400e;
+
+  --color-danger:       #dc2626;
+  --color-danger-bg:    #fee2e2;
+  --color-danger-text:  #991b1b;
+
+  --color-info:         #2563eb;
+  --color-info-bg:      #dbeafe;
+  --color-info-text:    #1e40af;
+
+  --color-critical:     #b91c1c;
+  --color-critical-bg:  #fef2f2;
+  --color-critical-text:#991b1b;
+
+  /* ─ Escala de grises ─ */
+  --gray-50:  #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+
+  /* ─ Texto / bordes / fondos (alias legibles) ─ */
+  --color-text:       #0f0a1e;
+  --color-text-muted: #6b7280;
+  --color-border:     #e5e7eb;
+  --color-bg:         #ffffff;
+  --color-bg-subtle:  #f9fafb;
+
+  /* ─ Error (compat) ─ */
+  --color-error:        #ef4444;
   --color-error-shadow: rgba(239, 68, 68, 0.1);
 
+  /* ─ Sombras ─ */
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08);
+  --shadow-lg: 0 12px 28px rgba(16, 24, 40, 0.12);
+
+  /* ─ Border radius ─ */
+  --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 16px;
+  --radius-xl: 24px;
 
+  /* ─ Espaciado (escala 4px) ─ */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* ─ Tipografía ─ */
   --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-size-xs:  0.70rem;
+  --font-size-sm:  0.82rem;
+  --font-size-base: 0.90rem;
+  --font-size-md:  1.00rem;
+  --font-size-lg:  1.10rem;
+  --font-size-xl:  1.35rem;
+  --font-size-2xl: 1.50rem;
 }
 
 *,

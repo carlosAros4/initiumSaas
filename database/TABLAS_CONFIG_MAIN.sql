@@ -6,6 +6,7 @@ CREATE SCHEMA "CONFIG_MAIN"
 -- =========================================
 CREATE TABLE "CONFIG_MAIN".company_type (
     id         SERIAL PRIMARY KEY,
+    key        VARCHAR(50) NOT NULL,
     name       VARCHAR(100) NOT NULL,
     logo       TEXT
 );
@@ -190,19 +191,31 @@ CREATE OR REPLACE PROCEDURE "CONFIG_MAIN".sp_create_company(
      in p_company_name   VARCHAR(100),
      in p_company_rut    VARCHAR(20),
      in p_company_dv     CHAR(1),
-     in p_company_type   INTEGER,
+     in p_company_type   VARCHAR(50),
      in p_schema_name    VARCHAR(50),
      in p_user_rut       VARCHAR(20),
      OUT p_result     varchar(5)
 )
 LANGUAGE plpgsql
 AS $$
+DECLARE
+  v_company_type_id INTEGER;
 BEGIN
+
+-- p_company_type ahora es el key de company_type; se resuelve su id para el FK
+SELECT ct.id
+  INTO v_company_type_id
+  FROM "CONFIG_MAIN".company_type ct
+ WHERE ct.key = p_company_type;
+
+IF v_company_type_id IS NULL THEN
+  RAISE EXCEPTION 'Tipo de empresa no encontrado para key: %', p_company_type;
+END IF;
 
 INSERT INTO "CONFIG_MAIN".company
 ( "name",rut,dv ,type_id, active, plan, billing_day, logo, tenant_id, created_at, updated_at)
-VALUES(p_company_name,p_company_rut,p_company_dv, p_company_type, true, null, null, 
-  (SELECT ct.logo FROM "CONFIG_MAIN".company_type ct WHERE ct.id = p_company_type),
+VALUES(p_company_name,p_company_rut,p_company_dv, v_company_type_id, true, null, null, 
+  (SELECT ct.logo FROM "CONFIG_MAIN".company_type ct WHERE ct.id = v_company_type_id),
   p_schema_name, now(), now());
 
    INSERT INTO "CONFIG_MAIN".user_company (

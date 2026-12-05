@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { Pool } from 'pg';
 import { PG_POOL } from '../../../core/database/database.module';
+import { SessionContextService } from '../../../core/providers/user-session';
 import { IBranchesRepository } from '../types/interfaces/branches.repository';
 import { BranchItem, BranchUserItem } from '../types/dto/users.dto';
 
@@ -8,9 +9,13 @@ import { BranchItem, BranchUserItem } from '../types/dto/users.dto';
 export class BranchesRepositoryImpl implements IBranchesRepository {
   private readonly logger = new Logger(BranchesRepositoryImpl.name);
 
-  constructor(@Inject(PG_POOL) private readonly pool: Pool) {}
+  constructor(
+    @Inject(PG_POOL) private readonly pool: Pool,
+    private readonly session: SessionContextService,
+  ) {}
 
-  async getBranches(tenant: string): Promise<BranchItem[]> {
+  async getBranches(): Promise<BranchItem[]> {
+    const { tenant } = this.session.getValidatedSession();
     this.logger.log(`[getBranches] Obteniendo sucursales — tenant: ${tenant}`);
 
     const result = await this.pool.query<{
@@ -47,7 +52,8 @@ export class BranchesRepositoryImpl implements IBranchesRepository {
     }));
   }
 
-  async createBranch(tenant: string, name: string, address: string | null, phone: string | null): Promise<number> {
+  async createBranch(name: string, address: string | null, phone: string | null): Promise<number> {
+    const { tenant } = this.session.getValidatedSession();
     this.logger.log(`[createBranch] Creando sucursal "${name}" — tenant: ${tenant}`);
 
     const result = await this.pool.query<{ id: number }>(
@@ -61,7 +67,8 @@ export class BranchesRepositoryImpl implements IBranchesRepository {
     return result.rows[0].id;
   }
 
-  async updateBranch(tenant: string, branchId: number, name: string | null, address: string | null, phone: string | null, active: boolean | null): Promise<void> {
+  async updateBranch(branchId: number, name: string | null, address: string | null, phone: string | null, active: boolean | null): Promise<void> {
+    const { tenant } = this.session.getValidatedSession();
     this.logger.log(`[updateBranch] branchId: ${branchId}, tenant: ${tenant}`);
 
     const setClauses: string[] = [];
@@ -102,7 +109,8 @@ export class BranchesRepositoryImpl implements IBranchesRepository {
     this.logger.log(`[updateBranch] Sucursal ${branchId} actualizada`);
   }
 
-  async getBranchUsers(tenant: string, branchId: number): Promise<BranchUserItem[]> {
+  async getBranchUsers(branchId: number): Promise<BranchUserItem[]> {
+    const { tenant } = this.session.getValidatedSession();
     this.logger.log(`[getBranchUsers] branchId: ${branchId}, tenant: ${tenant}`);
 
     const result = await this.pool.query<{
@@ -145,8 +153,9 @@ export class BranchesRepositoryImpl implements IBranchesRepository {
     }));
   }
 
-  async updateBranchUser(tenant: string, branchId: number, userId: number, active: boolean | null, blocked: boolean | null): Promise<void> {
-    this.logger.log(`[updateBranchUser] userId: ${userId}, branchId: ${branchId}`);
+  async updateBranchUser(branchId: number, userId: number, active: boolean | null, blocked: boolean | null): Promise<void> {
+    const { tenant } = this.session.getValidatedSession();
+    this.logger.log(`[updateBranchUser] userId: ${userId}, branchId: ${branchId}, tenant: ${tenant}`);
 
     const setClauses: string[] = [];
     const params: any[] = [];
@@ -178,8 +187,9 @@ export class BranchesRepositoryImpl implements IBranchesRepository {
     this.logger.log(`[updateBranchUser] Usuario ${userId} actualizado en sucursal ${branchId}`);
   }
 
-  async addUserToBranch(tenant: string, branchId: number, userId: number): Promise<void> {
-    this.logger.log(`[addUserToBranch] userId: ${userId}, branchId: ${branchId}`);
+  async addUserToBranch(branchId: number, userId: number): Promise<void> {
+    const { tenant } = this.session.getValidatedSession();
+    this.logger.log(`[addUserToBranch] userId: ${userId}, branchId: ${branchId}, tenant: ${tenant}`);
 
     await this.pool.query(
       `INSERT INTO "${tenant}".user_branch (user_id, branch_id, favorite, active, blocked)
@@ -191,7 +201,8 @@ export class BranchesRepositoryImpl implements IBranchesRepository {
     this.logger.log(`[addUserToBranch] Usuario ${userId} agregado a sucursal ${branchId}`);
   }
 
-  async setMainBranch(tenant: string, branchId: number): Promise<void> {
+  async setMainBranch(branchId: number): Promise<void> {
+    const { tenant } = this.session.getValidatedSession();
     this.logger.log(`[setMainBranch] branchId: ${branchId}, tenant: ${tenant}`);
 
     const client = await this.pool.connect();
@@ -212,8 +223,9 @@ export class BranchesRepositoryImpl implements IBranchesRepository {
     }
   }
 
-  async removeUserFromBranch(tenant: string, branchId: number, userId: number): Promise<void> {
-    this.logger.log(`[removeUserFromBranch] userId: ${userId}, branchId: ${branchId}`);
+  async removeUserFromBranch(branchId: number, userId: number): Promise<void> {
+    const { tenant } = this.session.getValidatedSession();
+    this.logger.log(`[removeUserFromBranch] userId: ${userId}, branchId: ${branchId}, tenant: ${tenant}`);
 
     await this.pool.query(
       `DELETE FROM "${tenant}".user_branch WHERE user_id = $1 AND branch_id = $2`,

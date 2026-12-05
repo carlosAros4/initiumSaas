@@ -32,7 +32,7 @@ interface typeCompanies{
 
 interface company {
   name: string;
-  id: number;
+  key: string;
 }
 export default function StageTwoCompany({ onBack, onSuccess }: StageTwoCompanyProps) {
   const {data:dataCli} = useRegisterCompany();
@@ -247,7 +247,7 @@ export default function StageTwoCompany({ onBack, onSuccess }: StageTwoCompanyPr
           >
             <option value="" disabled>Seleccionar…</option>
             {data?.companies.map(map => (
-              <option key={map.id} value={map.id}>{map.name}</option>
+              <option key={map.key} value={map.key}>{map.name}</option>
             ))}
           </select>
           {errors.type && <span className={s.error}>{errors.type}</span>}
