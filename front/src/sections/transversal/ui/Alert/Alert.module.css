@@ -54,7 +54,7 @@
 .warning {
   background: #fffbeb;
   border-color: #fcd34d;
-  color: #92400e;
+  color: var(--color-warning-text);
 }
 
 /* error */

@@ -1,225 +1,141 @@
 .page {
-  padding: 1.5rem;
-  font-family: var(--font-sans, system-ui, sans-serif);
+  max-width: 1240px;
   margin: 0 auto;
+  font-family: var(--font-sans);
 }
 
-.header {
-  margin-bottom: 1.25rem;
-}
-
-.title {
-  margin: 0 0 0.25rem;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.subtitle {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-}
-
-/* ── Toolbar ── */
-.toolbar {
+/* ── Buscador ── */
+.searchCard {
   display: flex;
-  align-items: center;
   gap: 0.6rem;
+  align-items: center;
+  padding: 0.6rem;
   margin-bottom: 1.25rem;
-  flex-wrap: wrap;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.searchCard:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 14%, transparent);
 }
 
 .searchBox {
-  position: relative;
   flex: 1;
-  min-width: 220px;
-  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.5rem;
+  min-width: 0;
 }
-
-.searchIcon {
-  position: absolute;
-  left: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 0.85rem;
-  opacity: 0.6;
-  pointer-events: none;
-}
-
+.searchIcon { color: var(--color-text-muted); }
 .searchInput {
-  width: 100%;
-  padding: 0.6rem 0.75rem 0.6rem 2.2rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md, 10px);
-  font-size: 0.9rem;
-  outline: none;
-  box-sizing: border-box;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.searchInput:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
-}
-
-/* ── Tabs de modo de búsqueda ── */
-.modeTabs {
-  display: inline-flex;
-  gap: 0.25rem;
-  padding: 0.2rem;
-  background: var(--color-bg-muted);
-  border-radius: 999px;
-}
-
-.modeTab {
+  flex: 1;
+  min-width: 0;
   border: none;
+  outline: none;
   background: transparent;
-  color: var(--color-text-muted);
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 0.4rem 0.9rem;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.modeTab:hover {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.55rem 0;
   color: var(--color-text);
 }
-
-.modeTabActive {
-  background: var(--color-bg);
-  color: var(--color-primary);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+.searchInput::placeholder { color: var(--color-text-muted); opacity: 0.8; }
+.clear {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-bg-muted);
+  color: var(--color-text-muted);
+  cursor: pointer;
 }
+.clear:hover { color: var(--color-text); }
 
-/* ── Lista de tarjetas ── */
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
+.resultsInfo {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+.resultsInfo b { color: var(--color-text); }
+
+/* ── Resultados ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0.75rem;
 }
 
 .card {
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  padding: 0.85rem 1.1rem;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
   background: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md, 10px);
-  transition: border-color 0.15s, box-shadow 0.15s;
-  cursor: pointer;
-  outline: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  animation: rise 0.25s ease both;
 }
-
 .card:hover {
   border-color: var(--color-primary-border);
-  box-shadow: 0 2px 10px rgba(109, 40, 217, 0.06);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
 }
+.card:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-.card:hover .cardName {
-  color: var(--color-primary);
-}
-
-.card:focus-visible {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.18);
-}
-
-.cardAvatar {
+.avatar {
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.4rem;
-  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary-light));
-  border: 1px solid var(--color-primary-border);
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  background: linear-gradient(145deg, var(--color-primary-light), color-mix(in srgb, var(--color-secondary) 16%, var(--color-bg)));
 }
 
-.cardInfo {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-}
-
-.cardName {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-text);
-  flex-wrap: wrap;
-}
-
-.cardTag {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
-  background: var(--color-bg-muted);
-  padding: 0.1rem 0.5rem;
+.info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.name { font-size: 1.02rem; font-weight: 700; color: var(--color-text); }
+.tags { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.12rem 0.55rem;
   border-radius: 999px;
+  color: var(--color-primary);
+  background: var(--color-primary-light);
 }
-
-.cardDetail {
-  display: inline-flex;
+.breed { font-size: 0.8rem; color: var(--color-text-muted); }
+.owner {
+  display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   font-size: 0.8rem;
   color: var(--color-text-muted);
+  min-width: 0;
 }
+.ownerName { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-text); font-weight: 500; }
+.rut { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-.detailIcon {
-  font-size: 0.75rem;
-  opacity: 0.7;
-}
-
-.cardArrow {
+.go {
+  color: var(--color-border-strong);
   flex-shrink: 0;
-  font-size: 1.4rem;
-  color: var(--color-primary-border);
-  line-height: 1;
+  transition: transform 0.15s, color 0.15s;
 }
+.card:hover .go { color: var(--color-primary); transform: translateX(3px); }
 
-/* ── Vacío ── */
-.empty {
-  padding: 2.5rem 1rem;
-  text-align: center;
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-md, 10px);
-}
-
-@media (max-width: 560px) {
-  .toolbar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .searchBox {
-    max-width: none;
-  }
-}
-
-/* ── Badge de mock ── */
-.mockBadge {
-  display: inline-block;
-  vertical-align: middle;
-  margin-left: 0.6rem;
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: #b45309;
-  background: #fef3c7;
-  border: 1px dashed #f59e0b;
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
+@media (max-width: 640px) {
+  .searchCard { flex-direction: column; align-items: stretch; }
+  .grid { grid-template-columns: 1fr; }
 }

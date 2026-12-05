@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import styles from './InactivityModal.module.css';
 import ButtonInitium from '../../../../transversal/ui/Button/ButtonInitium';
+import HourglassTopOutlinedIcon from '@mui/icons-material/HourglassTopOutlined';
 
 interface InactivityModalProps {
   onContinue: () => void;
@@ -27,7 +28,7 @@ export const InactivityModal = ({ onContinue, onLogout, countdownSeconds = 50 }:
   return (
     <div className={styles.overlay}>
       <div className={styles.modal}>
-        <div className={styles.icon}>⏳</div>
+        <div className={styles.icon}><HourglassTopOutlinedIcon /></div>
         <h2 className={styles.title}>Sesión inactiva</h2>
         <p className={styles.subtitle}>
           No hemos detectado actividad. Tu sesión se cerrará automáticamente.

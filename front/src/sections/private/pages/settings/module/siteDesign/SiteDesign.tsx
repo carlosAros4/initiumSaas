@@ -16,6 +16,9 @@ import {
   type SiteDesignKey,
   type SiteDesignPreset,
 } from '../../../../../../utils/siteDesign';
+import PaletteOutlinedIcon from '@mui/icons-material/PaletteOutlined';
+import CloseIcon from '@mui/icons-material/Close';
+import PageHeader from '../../../../../transversal/ui/PageHeader/PageHeader';
 
 interface SavedPalette {
   id: number;
@@ -228,10 +231,11 @@ export default function SiteDesign() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.header}>
-        <h1>Diseño de sitio</h1>
-        <p>Define los colores de tu clínica. Se aplican a todas las sucursales y los ve todo tu equipo.</p>
-      </div>
+      <PageHeader
+        icon={<PaletteOutlinedIcon />}
+        title="Diseño de sitio"
+        subtitle="Define los colores de tu clínica. Se aplican a todas las sucursales y los ve todo tu equipo."
+      />
 
       {error && <AlertInitium variant="error" message={error} onClose={() => setError('')} />}
       {success && <AlertInitium variant="success" message={success} onClose={() => setSuccess('')} />}
@@ -294,7 +298,7 @@ export default function SiteDesign() {
                       aria-label={`Eliminar plantilla ${p.name}`}
                       title="Eliminar"
                     >
-                      ✕
+                      <CloseIcon sx={{ fontSize: 16 }} />
                     </button>
                   </div>
                 ))}

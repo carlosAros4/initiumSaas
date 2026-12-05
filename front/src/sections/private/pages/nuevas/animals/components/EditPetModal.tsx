@@ -8,6 +8,8 @@ import { useCallApi } from '../../../../../../hooks/useCallApi';
 import { apiErrorMessage } from '../../../../../../utils/apiError';
 import { todayIso } from '../../../../../../utils/date';
 import type { PetDetail, PetSex, UpdatePetBody } from '../../../../../../types/pet';
+import { useSpeciesCatalog } from '../../../../../../hooks/useSpeciesCatalog';
+import { BreedSelect, SpeciesSelect, breedBelongsTo } from '../../../settings/module/species/components/SpeciesSelects';
 
 interface EditPetModalProps {
   open: boolean;
@@ -82,6 +84,7 @@ export default function EditPetModal({ open, pet, onClose, onSaved }: EditPetMod
   const [errors, setErrors] = useState<FormErrors>({});
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const species = useSpeciesCatalog();
 
   // Recarga el formulario con los datos actuales cada vez que se abre
   useEffect(() => {
@@ -101,6 +104,18 @@ export default function EditPetModal({ open, pet, onClose, onSaved }: EditPetMod
 
   const handleSave = async () => {
     const found = validate(form);
+    // Si cambió la especie o la raza, debe venir del catálogo (o crearse desde el selector).
+    // Los valores antiguos sin cambios se respetan aunque no estén en el catálogo.
+    if (!species.error && !species.loading) {
+      const speciesChanged = form.species.trim() !== pet.species;
+      const breedChanged = form.breed.trim() !== (pet.breed ?? '');
+      if (!found.species && speciesChanged && !species.findSpecies(form.species)) {
+        found.species = 'Elige la especie de la lista o créala';
+      }
+      if ((speciesChanged || breedChanged) && !breedBelongsTo(species, form.species, form.breed)) {
+        found.breed = 'Elige la raza de la lista o créala';
+      }
+    }
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
@@ -157,15 +172,31 @@ export default function EditPetModal({ open, pet, onClose, onSaved }: EditPetMod
             {fieldError('name')}
           </div>
           <div className={s.field}>
-            <label className={s.label}>Especie *</label>
-            <input className={inputCls('species')} value={form.species} maxLength={100}
-              placeholder="Perro, Gato, Ave…" onChange={(e) => set('species', e.target.value)} />
+            <label className={s.label} htmlFor="edit-pet-species">Especie *</label>
+            <SpeciesSelect
+              id="edit-pet-species"
+              catalog={species}
+              value={form.species}
+              invalid={!!errors.species}
+              onChange={(v) => {
+                set('species', v);
+                // si la raza elegida no es de la nueva especie, se limpia
+                if (!breedBelongsTo(species, v, form.breed)) set('breed', '');
+              }}
+            />
             {fieldError('species')}
           </div>
           <div className={s.field}>
-            <label className={s.label}>Raza</label>
-            <input className={a.input} value={form.breed} maxLength={100}
-              onChange={(e) => set('breed', e.target.value)} />
+            <label className={s.label} htmlFor="edit-pet-breed">Raza</label>
+            <BreedSelect
+              id="edit-pet-breed"
+              catalog={species}
+              species={form.species}
+              value={form.breed}
+              onChange={(v) => set('breed', v)}
+              onSpeciesChange={(v) => set('species', v)}
+            />
+            {fieldError('breed')}
           </div>
           <div className={s.field}>
             <label className={s.label}>Sexo</label>

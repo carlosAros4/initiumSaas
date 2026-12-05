@@ -1,3 +1,5 @@
+import { buildSpeciesDdl, buildSpeciesSeedSql } from '../../Species/utils/species-catalog';
+
 
 export const  INIT_VETERINARIA_SQL =`
 CREATE TABLE "__SCHEMA__".doctor_signature (
@@ -113,4 +115,11 @@ CREATE TABLE "__SCHEMA__".pet_deworming (
 
 CREATE INDEX idx_pet_deworming_pet ON "__SCHEMA__".pet_deworming (pet_id);
 CREATE INDEX idx_pet_deworming_next_due ON "__SCHEMA__".pet_deworming (next_due_at) WHERE next_due_at IS NOT NULL;
+
+-- =========================================
+-- CATÁLOGO: species / breed (mantenedor de especies y razas)
+-- Generado desde Species/utils/species-catalog.ts
+-- =========================================
+${buildSpeciesDdl('"__SCHEMA__"')}
+${buildSpeciesSeedSql('"__SCHEMA__"')}
 `;

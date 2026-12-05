@@ -4,6 +4,15 @@ import { useCallApi } from '../../../../../hooks/useCallApi';
 import AlertInitium from '../../../../transversal/ui/Alert/Alert';
 import Spinner from '../../../../transversal/ui/Spinner/Spinner';
 import ButtonInitium from '../../../../transversal/ui/Button/ButtonInitium';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
+import MenuBookOutlinedIcon from '@mui/icons-material/MenuBookOutlined';
+import SaveOutlinedIcon from '@mui/icons-material/SaveOutlined';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import ErrorOutlinedIcon from '@mui/icons-material/ErrorOutlined';
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import PageHeader from '../../../../transversal/ui/PageHeader/PageHeader';
 
 interface WhatsAppConfig {
   apiVersion: string;
@@ -83,13 +92,26 @@ export default function WhatsApp() {
 
   return (
     <div className={styles.container}>
-      <h2 className={styles.title}>Configuración de WhatsApp <span className={styles.mockBadge}>Esta página es un mock</span></h2>
-      <p className={styles.subtitle}>
-        Conecta tu cuenta de WhatsApp Business para enviar mensajes desde la app. Ingresa los
-        datos que obtienes desde la plataforma de Meta for Developers.
-      </p>
+      <PageHeader
+        icon={<WhatsAppIcon />}
+        title={<>WhatsApp <span className={styles.mockBadge}>Mock</span></>}
+        subtitle="Conecta tu cuenta de WhatsApp Business para enviar recordatorios, recetas y confirmaciones."
+      />
 
+      <div className={styles.layout}>
       <div className={styles.card}>
+        <div className={styles.cardHead}>
+          <span className={styles.waLogo}><WhatsAppIcon /></span>
+          <div className={styles.cardHeadText}>
+            <h2 className={styles.cardTitle}>Credenciales de la Cloud API</h2>
+            <span className={styles.cardSub}>Datos de Meta for Developers</span>
+          </div>
+          {data?.phoneNumberId ? (
+            <span className={`${styles.status} ${styles.statusOk}`}><CheckCircleIcon sx={{ fontSize: 16 }} /> Conectado</span>
+          ) : (
+            <span className={`${styles.status} ${styles.statusOff}`}><ErrorOutlinedIcon sx={{ fontSize: 16 }} /> Sin configurar</span>
+          )}
+        </div>
         {error && <AlertInitium variant="error" message={error} />}
         {success && <AlertInitium variant="success" message={success} onClose={() => setSuccess('')} />}
 
@@ -131,20 +153,20 @@ export default function WhatsApp() {
                 aria-label={showToken ? 'Ocultar token' : 'Mostrar token'}
                 title={showToken ? 'Ocultar token' : 'Mostrar token'}
               >
-                {showToken ? '🙈' : '👁️'}
+                {showToken ? <VisibilityOffIcon fontSize="small" /> : <VisibilityIcon fontSize="small" />}
               </button>
             </div>
           </div>
         </div>
 
         <div className={styles.formActions}>
-          <ButtonInitium onClick={save} loading={saving}>Guardar configuración</ButtonInitium>
+          <ButtonInitium onClick={save} loading={saving} startIcon={<SaveOutlinedIcon fontSize="small" />}>Guardar configuración</ButtonInitium>
         </div>
       </div>
 
       {/* ── Mini manual ── */}
       <div className={styles.guideCard}>
-        <h3 className={styles.guideTitle}>📘 Cómo obtener estos datos</h3>
+        <h3 className={styles.guideTitle}><MenuBookOutlinedIcon fontSize="small" /> Cómo obtener estos datos</h3>
         <p className={styles.guideIntro}>
           Todos estos valores se obtienen desde{' '}
           <a
@@ -153,14 +175,14 @@ export default function WhatsApp() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Meta for Developers
+            Meta for Developers <OpenInNewIcon sx={{ fontSize: 13, verticalAlign: '-2px' }} />
           </a>
           . Sigue estos pasos:
         </p>
 
         <ol className={styles.steps}>
           <li className={styles.step}>
-            <span className={styles.stepTitle}>1. Crea una app de tipo "Negocios"</span>
+            <span className={styles.stepTitle}>Crea una app de tipo "Negocios"</span>
             <p className={styles.stepText}>
               Entra a{' '}
               <a className={styles.link} href="https://developers.facebook.com/apps/" target="_blank" rel="noopener noreferrer">
@@ -172,7 +194,7 @@ export default function WhatsApp() {
           </li>
 
           <li className={styles.step}>
-            <span className={styles.stepTitle}>2. Obtén el ID del número de teléfono</span>
+            <span className={styles.stepTitle}>Obtén el ID del número de teléfono</span>
             <p className={styles.stepText}>
               En el panel de WhatsApp &gt; <strong>Configuración de la API</strong>, en la sección
               "Enviar y recibir mensajes" verás el campo <strong>Identificador del número de teléfono</strong>
@@ -191,7 +213,7 @@ export default function WhatsApp() {
           </li>
 
           <li className={styles.step}>
-            <span className={styles.stepTitle}>3. Copia el token de acceso</span>
+            <span className={styles.stepTitle}>Copia el token de acceso</span>
             <p className={styles.stepText}>
               En la misma pantalla de <strong>Configuración de la API</strong> aparece un
               <strong> token de acceso temporal</strong>. Para producción, genera un
@@ -210,7 +232,7 @@ export default function WhatsApp() {
           </li>
 
           <li className={styles.step}>
-            <span className={styles.stepTitle}>4. Identifica la versión de la API</span>
+            <span className={styles.stepTitle}>Identifica la versión de la API</span>
             <p className={styles.stepText}>
               La versión (por ejemplo <strong>v21.0</strong>) aparece en las URL de ejemplo de la
               documentación y en el{' '}
@@ -226,6 +248,7 @@ export default function WhatsApp() {
             </p>
           </li>
         </ol>
+      </div>
       </div>
     </div>
   );

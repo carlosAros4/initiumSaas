@@ -2,6 +2,9 @@ import { useState } from 'react';
 import styles from './SelectCompanyModal.module.css';
 import type { Company } from '../../types/session';
 import ButtonInitium from '../../../../transversal/ui/Button/ButtonInitium';
+import BusinessOutlinedIcon from '@mui/icons-material/BusinessOutlined';
+import StarIcon from '@mui/icons-material/Star';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
 interface SelectCompanyModalProps {
   companies?: Company[];
@@ -32,7 +35,7 @@ export const SelectCompanyModal = ({ companies = [], onSelect, onClose, variant 
     return (
       <div className={styles.overlay}>
         <div className={styles.modal}>
-          <div className={styles.icon}>🏢</div>
+          <div className={styles.icon}><BusinessOutlinedIcon /></div>
           <h2 className={styles.title}>Sin empresas activas</h2>
           <p className={styles.subtitle}>Usted no tiene empresas activas en este momento</p>
 
@@ -49,6 +52,7 @@ export const SelectCompanyModal = ({ companies = [], onSelect, onClose, variant 
   return (
     <div className={styles.overlay}>
       <div className={styles.modal}>
+        <div className={styles.icon}><BusinessOutlinedIcon /></div>
         <h2 className={styles.title}>Seleccione la empresa</h2>
         <p className={styles.subtitle}>Elige la empresa con la que deseas trabajar</p>
 
@@ -67,13 +71,14 @@ export const SelectCompanyModal = ({ companies = [], onSelect, onClose, variant 
                 <span className={styles.companyType}>{company.rut}-{company.dv}</span>
                 <span className={styles.companyType}>{company.type}</span>
               </div>
-              {company.favorite && <span className={styles.favBadge}>⭐</span>}
+              {company.favorite && <span className={styles.favBadge} title="Favorita"><StarIcon sx={{ fontSize: 18 }} /></span>}
+              {selectedTenant === company.tenant_id && <CheckCircleIcon className={styles.checkIcon} />}
               {company.blocked && <span className={styles.blockedBadge}>Bloqueada</span>}
             </div>
           ))}
         </div>
 
-        <div>
+        <div className={styles.favoriteCheck}>
           <input
             type="checkbox"
             id="favorite-check"
@@ -88,7 +93,7 @@ export const SelectCompanyModal = ({ companies = [], onSelect, onClose, variant 
             Entrar
           </ButtonInitium>
           <ButtonInitium variant="outlined" onClick={onClose}>
-            {variant === 'change' ? "volver" : "salir"}
+            {variant === 'change' ? 'Volver' : 'Salir'}
           </ButtonInitium>
         </div>
       </div>

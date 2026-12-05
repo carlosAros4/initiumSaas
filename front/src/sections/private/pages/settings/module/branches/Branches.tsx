@@ -2,6 +2,8 @@ import { useState } from 'react';
 import styles from './Branches.module.css';
 import { BranchList } from './tabs/BranchList';
 import { BranchUsers } from './tabs/BranchUsers';
+import AccountTreeOutlinedIcon from '@mui/icons-material/AccountTreeOutlined';
+import PageHeader from '../../../../../transversal/ui/PageHeader/PageHeader';
 
 export interface BranchItem {
   id: number;
@@ -18,8 +20,11 @@ export const Branches = () => {
 
   return (
     <div className={styles.container}>
-      <h2 className={styles.title}>Gestión de Sucursales</h2>
-      <p className={styles.subtitle}>Crea, edita sucursales y administra el acceso de usuarios a cada sede.</p>
+      <PageHeader
+        icon={<AccountTreeOutlinedIcon />}
+        title="Sucursales"
+        subtitle="Crea y edita sucursales, y administra el acceso de usuarios a cada sede."
+      />
 
       {!selectedBranch ? (
         <BranchList onSelectBranch={setSelectedBranch} />

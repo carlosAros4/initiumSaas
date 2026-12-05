@@ -2,6 +2,10 @@ import { useState } from 'react';
 import styles from './SelectBranchModal.module.css';
 import type { Branch } from '../../../../../types/session';
 import ButtonInitium from '../../../../transversal/ui/Button/ButtonInitium';
+import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
+import StarIcon from '@mui/icons-material/Star';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
 
 interface SelectBranchModalProps {
   branches: Branch[];
@@ -38,7 +42,7 @@ export const SelectBranchModal = ({
   return (
     <div className={styles.overlay}>
       <div className={styles.modal}>
-        <div className={styles.icon}>🏪</div>
+        <div className={styles.icon}><StorefrontOutlinedIcon /></div>
         <h2 className={styles.title}>Seleccione la sucursal</h2>
         <p className={styles.subtitle}>Elige la sede en la que deseas trabajar</p>
 
@@ -51,10 +55,11 @@ export const SelectBranchModal = ({
             >
               <div className={styles.branchInfo}>
                 <span className={styles.branchName}>{branch.name}</span>
-                {branch.address && <span className={styles.branchAddress}>{branch.address}</span>}
+                {branch.address && <span className={styles.branchAddress}><PlaceOutlinedIcon sx={{ fontSize: 14 }} /> {branch.address}</span>}
                 {branch.is_main && <span className={styles.mainBadge}>Principal</span>}
               </div>
-              {branch.favorite && <span className={styles.favBadge}>⭐</span>}
+              {branch.favorite && <span className={styles.favBadge} title="Favorita"><StarIcon sx={{ fontSize: 18 }} /></span>}
+              {selectedId === branch.id && <CheckCircleIcon className={styles.checkIcon} />}
             </div>
           ))}
         </div>

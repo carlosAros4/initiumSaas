@@ -1,8 +1,7 @@
 .page {
-  max-width: 860px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 1.5rem;
-  font-family: var(--font-sans, system-ui, sans-serif);
+  font-family: var(--font-sans);
 }
 
 .header {
@@ -24,14 +23,19 @@
 .card {
   background: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md, 10px);
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 1rem;
 }
 
 .cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   margin: 0 0 1rem;
-  font-size: 1.15rem;
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--color-text);
 }
 
@@ -161,7 +165,7 @@
 
 .field input[type='text']:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 
 .select {
@@ -185,7 +189,7 @@
 
 .select:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 
 .select:hover {
@@ -228,7 +232,7 @@
 
 .medInput:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 12%, transparent);
 }
 
 .removeBtn {
@@ -262,4 +266,14 @@
 
 .alertWrap {
   margin-top: 1rem;
+}
+
+/* Acento de marca en títulos de tarjeta */
+.cardTitle::before {
+  content: '';
+  flex-shrink: 0;
+  width: 4px;
+  height: 1.05em;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-secondary));
 }

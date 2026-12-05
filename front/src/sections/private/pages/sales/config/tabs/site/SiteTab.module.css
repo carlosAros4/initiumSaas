@@ -5,13 +5,12 @@
 }
 
 .card {
-  width: 100%;
-  max-width: 540px;
   background: var(--color-bg);
   border: 1px solid var(--color-border);
-  border-radius: 16px;
-  padding: 2.5rem 2rem;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem 1.35rem;
+  margin-bottom: 1rem;
 }
 
 .cardIcon {
@@ -20,10 +19,13 @@
 }
 
 .cardTitle {
-  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--color-text);
-  margin: 0 0 0.4rem 0;
 }
 
 .cardDesc {
@@ -41,7 +43,7 @@
   padding: 0.65rem 1rem;
   border-radius: 8px;
   background: #ecfdf5;
-  color: #065f46;
+  color: var(--color-success-text);
   font-size: 0.82rem;
   font-weight: 500;
   margin-bottom: 1.5rem;
@@ -293,7 +295,7 @@
   border: none;
   border-radius: 10px;
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-primary-contrast, #fff);
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
@@ -312,4 +314,14 @@
 .saveBtn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Acento de marca en títulos de tarjeta */
+.cardTitle::before {
+  content: '';
+  flex-shrink: 0;
+  width: 4px;
+  height: 1.05em;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--color-primary), var(--color-secondary));
 }

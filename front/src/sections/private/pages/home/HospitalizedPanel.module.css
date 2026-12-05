@@ -53,7 +53,7 @@
 
 .card:hover {
   border-color: var(--color-primary-border);
-  box-shadow: 0 2px 10px rgba(109, 40, 217, 0.08);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--color-primary) 8%, transparent);
   transform: translateY(-1px);
 }
 
@@ -97,7 +97,7 @@
 }
 
 .pillActive { color: #1d4ed8; background: #dbeafe; }
-.pillStable { color: #047857; background: #d1fae5; }
+.pillStable { color: var(--color-success-text); background: var(--color-success-bg); }
 .pillCritical { color: var(--color-danger-text); background: var(--color-danger-bg); }
 
 .empty {

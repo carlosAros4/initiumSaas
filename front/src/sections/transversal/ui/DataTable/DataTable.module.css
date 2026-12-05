@@ -1,29 +1,31 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 0.9rem;
 }
 
 .tableWrapper {
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-card);
   overflow-x: auto;
 }
 
 /* Headers */
 .headers {
   display: flex;
-  background: var(--color-bg-subtle);
+  background: var(--color-bg-muted);
   border-bottom: 1px solid var(--color-border);
 }
 
 .headers .cell,
 .headers .cellActions {
-  font-weight: 600;
-  font-size: 0.78rem;
+  font-weight: 700;
+  font-size: 0.72rem;
   text-transform: uppercase;
   color: var(--color-text-muted);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.05em;
 }
 
 /* Header cell with sort + filter */
@@ -106,8 +108,12 @@
   border-bottom: none;
 }
 
+.row {
+  transition: background 0.12s;
+}
+
 .row:hover {
-  background: var(--color-primary-light);
+  background: color-mix(in srgb, var(--color-primary) 5%, var(--color-bg));
 }
 
 .rowSummary {
@@ -130,7 +136,7 @@
 /* Cells */
 .cell {
   flex: 1;
-  padding: 0.75rem 1rem;
+  padding: 0.8rem 1rem;
   font-size: 0.875rem;
   color: var(--color-text);
   display: flex;
@@ -141,7 +147,7 @@
 
 .cellActions {
   flex: 1.5;
-  padding: 0.75rem 1rem;
+  padding: 0.8rem 1rem;
   font-size: 0.875rem;
   color: var(--color-text);
   display: flex;
@@ -153,7 +159,7 @@
 
 /* Empty state */
 .emptyState {
-  padding: 2rem 1rem;
+  padding: 2.5rem 1rem;
   text-align: center;
   color: var(--color-text-muted);
   font-size: 0.875rem;
@@ -179,8 +185,8 @@
 
 .pageSizeSelect {
   border: 1px solid var(--color-border);
-  border-radius: 4px;
-  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
   font-size: 0.82rem;
   color: var(--color-text);
   background: var(--color-bg);
@@ -203,10 +209,10 @@
 }
 
 .paginationBtn {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border: 1px solid var(--color-border);
-  border-radius: 4px;
+  border-radius: 10px;
   background: var(--color-bg);
   cursor: pointer;
   display: flex;
@@ -218,8 +224,8 @@
 }
 
 .paginationBtn:hover:not(:disabled) {
-  background: var(--color-bg-muted);
-  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  border-color: var(--color-primary-border);
   color: var(--color-primary);
 }
 
@@ -242,17 +248,17 @@
 }
 
 .filterLabel {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  color: var(--color-text);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
 }
 
 .filterInput {
   border: 1px solid var(--color-border);
-  border-radius: 6px;
-  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.75rem;
+  font-family: inherit;
+  background: var(--color-bg);
   font-size: 0.875rem;
   color: var(--color-text);
   outline: none;
@@ -261,7 +267,7 @@
 
 .filterInput:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.08);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 14%, transparent);
 }
 
 .filterActions {

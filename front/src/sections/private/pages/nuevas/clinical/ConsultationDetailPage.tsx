@@ -14,6 +14,13 @@ import {
   VETS,
   type Consultation,
 } from './clinical.mock';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
+import ScienceOutlinedIcon from '@mui/icons-material/ScienceOutlined';
+import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
+import AttachFileIcon from '@mui/icons-material/AttachFile';
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
+import CloseIcon from '@mui/icons-material/Close';
 
 interface Props {
   consultationId: number;
@@ -55,7 +62,7 @@ export default function ConsultationDetailPage({ consultationId, onBack }: Props
   if (!data) {
     return (
       <div className={s.page}>
-        <button className={s.backBtn} onClick={onBack}>← Volver</button>
+        <button className={s.backBtn} onClick={onBack}><ArrowBackIcon fontSize="small" /> Volver</button>
         <div className={s.empty}>No se pudo cargar la consulta.</div>
       </div>
     );
@@ -86,7 +93,7 @@ export default function ConsultationDetailPage({ consultationId, onBack }: Props
   return (
     <div className={s.page}>
       <div className={s.detailTopBar}>
-        <button className={s.backBtn} onClick={onBack}>← Volver a consultas</button>
+        <button className={s.backBtn} onClick={onBack}><ArrowBackIcon fontSize="small" /> Consultas</button>
         <span className={`${s.statusPill} ${isFinished ? s.pillDone : s.pillActive}`}>{data.status}</span>
       </div>
 
@@ -97,7 +104,7 @@ export default function ConsultationDetailPage({ consultationId, onBack }: Props
         </div>
         <div className={s.patientHeroInfo}>
           <h1 className={s.patientHeroName}>{data.patient.name}</h1>
-          <span className={s.patientHeroOwner}>👤 {data.patient.ownerName}</span>
+          <span className={s.patientHeroOwner}><PersonOutlinedIcon sx={{ fontSize: 17 }} /> {data.patient.ownerName}</span>
           <div className={s.patientHeroGrid}>
             <div><span className={s.k}>Especie</span><span className={s.v}>{data.patient.species}</span></div>
             <div><span className={s.k}>Raza</span><span className={s.v}>{data.patient.breed}</span></div>
@@ -173,10 +180,10 @@ export default function ConsultationDetailPage({ consultationId, onBack }: Props
 
       {/* ── Acciones ── */}
       <div className={s.actionBar}>
-        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('exam')} disabled={isFinished}>🧪 Registrar examen</ButtonInitium>
-        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('prescription')} disabled={isFinished}>📝 Crear receta</ButtonInitium>
-        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('document')} disabled={isFinished}>📎 Subir documento</ButtonInitium>
-        {!isFinished && <ButtonInitium size="sm" loading={saving} onClick={finalize}>✅ Finalizar consulta</ButtonInitium>}
+        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('exam')} disabled={isFinished} startIcon={<ScienceOutlinedIcon fontSize="small" />}>Registrar examen</ButtonInitium>
+        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('prescription')} disabled={isFinished} startIcon={<ReceiptLongOutlinedIcon fontSize="small" />}>Crear receta</ButtonInitium>
+        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('document')} disabled={isFinished} startIcon={<AttachFileIcon fontSize="small" />}>Subir documento</ButtonInitium>
+        {!isFinished && <ButtonInitium size="sm" loading={saving} onClick={finalize} startIcon={<CheckCircleOutlinedIcon fontSize="small" />}>Finalizar consulta</ButtonInitium>}
       </div>
 
       {/* ── Exámenes ── */}
@@ -309,7 +316,7 @@ function PrescriptionModal({ open, vet, saving, onClose, onSave }: {
             <div className={s.formField}><label className={s.label}>Dosis</label><input className={s.input} value={it.dose} onChange={(e) => upd(i, 'dose', e.target.value)} placeholder="1 comp." /></div>
             <div className={s.formField}><label className={s.label}>Frecuencia</label><input className={s.input} value={it.frequency} onChange={(e) => upd(i, 'frequency', e.target.value)} placeholder="Cada 12h" /></div>
             <div className={s.formField}><label className={s.label}>Duración</label><input className={s.input} value={it.duration} onChange={(e) => upd(i, 'duration', e.target.value)} placeholder="7 días" /></div>
-            <button type="button" className={s.rxRemove} onClick={() => rm(i)} disabled={items.length === 1} title="Quitar">✕</button>
+            <button type="button" className={s.rxRemove} onClick={() => rm(i)} disabled={items.length === 1} title="Quitar" aria-label="Quitar"><CloseIcon sx={{ fontSize: 16 }} /></button>
           </div>
         ))}
         <button type="button" className={s.rxAdd} onClick={add}>+ Agregar medicamento</button>

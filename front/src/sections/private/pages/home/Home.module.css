@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  box-shadow: 0 4px 16px rgba(109, 40, 217, 0.15);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--color-primary) 15%, transparent);
 }
 
 .bannerIcon {

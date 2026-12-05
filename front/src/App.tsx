@@ -1,5 +1,10 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import HomePage from './sections/public/home/HomePage';
+
+const HomeClinico = lazy(() => import('./sections/public/home/variants/clinico/HomeClinico'));
+const HomeCalido = lazy(() => import('./sections/public/home/variants/calido/HomeCalido'));
+const HomeOscuro = lazy(() => import('./sections/public/home/variants/oscuro/HomeOscuro'));
 import { useAuth } from './context/login/AuthContext';
 import { SessionProvider } from './context/session/SessionContextProvider';
 import Transition from './transition';
@@ -30,6 +35,10 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+      {/* Variantes de diseño de la home (comparar y elegir una) */}
+      <Route path="/home/1" element={<Suspense fallback={null}><HomeClinico /></Suspense>} />
+      <Route path="/home/2" element={<Suspense fallback={null}><HomeCalido /></Suspense>} />
+      <Route path="/home/3" element={<Suspense fallback={null}><HomeOscuro /></Suspense>} />
       {/* {!isLoading && data.length != 0 &&  data.map((site) => (
           <Route
             key={site.nameSite}

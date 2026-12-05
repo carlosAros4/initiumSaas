@@ -4,6 +4,8 @@ import ButtonInitium from '../../../../../transversal/ui/Button/ButtonInitium';
 import AlertInitium, { type AlertVariant } from '../../../../../transversal/ui/Alert/Alert';
 import s from './Prescriptions.module.css';
 import { PAPER_FORMATS, type PaperFormat } from '../../../../../../utils/paperFormat';
+import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
+import PageHeader from '../../../../../transversal/ui/PageHeader/PageHeader';
 
 
 
@@ -207,9 +209,11 @@ export default function Prescriptions() {
 
   return (
     <div className={s.page}>
-      <div className={s.header}>
-        <h1>Plantilla de receta</h1>
-      </div>
+      <PageHeader
+        icon={<ReceiptLongOutlinedIcon />}
+        title="Receta digital"
+        subtitle="Diseña la plantilla de tus recetas y pruébala con datos de ejemplo."
+      />
 
       <section className={s.card}>
         <h2 className={s.cardTitle}>Gestión de plantilla</h2>

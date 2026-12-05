@@ -1,6 +1,10 @@
 import s from '../Animals.module.css';
 import ButtonInitium from '../../../../../transversal/ui/Button/ButtonInitium';
 import type { Hospitalization } from '../animals.mock';
+import EventOutlinedIcon from '@mui/icons-material/EventOutlined';
+import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
+import MedicalServicesOutlinedIcon from '@mui/icons-material/MedicalServicesOutlined';
+import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
 
 interface Props {
   hospitalization: Hospitalization;
@@ -13,14 +17,14 @@ export default function HospitalizationDetail({ hospitalization: h, onCreatePres
     <div className={s.detail}>
       <div className={s.detailHeader}>
         <div className={s.detailMeta}>
-          <span>📅 {h.admissionDate} → {h.dischargeDate ?? 'En curso'}</span>
-          <span>🏥 {h.branch}</span>
-          <span>👨‍⚕️ {h.vet}</span>
+          <span className={s.metaItem}><EventOutlinedIcon sx={{ fontSize: 16 }} /> {h.admissionDate} → {h.dischargeDate ?? 'En curso'}</span>
+          <span className={s.metaItem}><PlaceOutlinedIcon sx={{ fontSize: 16 }} /> {h.branch}</span>
+          <span className={s.metaItem}><MedicalServicesOutlinedIcon sx={{ fontSize: 16 }} /> {h.vet}</span>
           <span className={`${s.statusPill} ${h.status === 'En curso' ? s.statusActive : s.statusDone}`}>{h.status}</span>
         </div>
         <div className={s.detailHeaderActions}>
-          <ButtonInitium size="sm" variant="outlined" onClick={onCreatePrescription}>
-            📝 Hacer receta
+          <ButtonInitium size="sm" variant="outlined" onClick={onCreatePrescription} startIcon={<ReceiptLongOutlinedIcon fontSize="small" />}>
+            Hacer receta
           </ButtonInitium>
           {h.status === 'En curso' && onDischarge && (
             <ButtonInitium size="sm" onClick={onDischarge}>

@@ -5,6 +5,8 @@ import Spinner from '../../../../../transversal/ui/Spinner/Spinner';
 import ButtonInitium from '../../../../../transversal/ui/Button/ButtonInitium';
 import AlertInitium from '../../../../../transversal/ui/Alert/Alert';
 import type { GlobalPageAccess, GlobalAccessRuleTree, GlobalAccessUser } from './GlobalAccess';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import SaveOutlinedIcon from '@mui/icons-material/SaveOutlined';
 
 interface GlobalAccessEditorProps {
   user: GlobalAccessUser;
@@ -109,7 +111,8 @@ export const GlobalAccessEditor = ({ user, pages, onBack }: GlobalAccessEditorPr
   return (
     <div className={styles.wrapper}>
       <div className={styles.editorHeader}>
-        <button className={styles.backBtn} onClick={onBack}>← Volver</button>
+        <button className={styles.backBtn} onClick={onBack}><ArrowBackIcon fontSize="small" /> Usuarios</button>
+        <span className={styles.avatar}>{user.name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()}</span>
         <div className={styles.editorUser}>
           <span className={styles.cardName}>{user.name}</span>
           <span className={styles.cardDetail}>{user.email} · {user.rut}</span>
@@ -165,7 +168,7 @@ export const GlobalAccessEditor = ({ user, pages, onBack }: GlobalAccessEditorPr
       </div>
 
       <div className={styles.editorActions}>
-        <ButtonInitium size="sm" onClick={handleSave} loading={saving}>
+        <ButtonInitium size="sm" onClick={handleSave} loading={saving} startIcon={<SaveOutlinedIcon fontSize="small" />}>
           Guardar accesos
         </ButtonInitium>
         <ButtonInitium size="sm" variant="outlined" onClick={onBack}>

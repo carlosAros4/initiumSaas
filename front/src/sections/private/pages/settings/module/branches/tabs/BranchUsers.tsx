@@ -5,6 +5,16 @@ import { useCallApi } from '../../../../../../../hooks/useCallApi';
 import ButtonInitium from '../../../../../../transversal/ui/Button/ButtonInitium';
 import Spinner from '../../../../../../transversal/ui/Spinner/Spinner';
 import { useSession } from '../../../../../../../hooks/useSession';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import PersonAddAltOutlinedIcon from '@mui/icons-material/PersonAddAltOutlined';
+import SearchIcon from '@mui/icons-material/Search';
+import StarIcon from '@mui/icons-material/Star';
+import BlockIcon from '@mui/icons-material/Block';
+import LockOpenOutlinedIcon from '@mui/icons-material/LockOpenOutlined';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
+import PeopleAltOutlinedIcon from '@mui/icons-material/PeopleAltOutlined';
+import EmptyState from '../../../../../../transversal/ui/EmptyState/EmptyState';
 
 interface BranchUsersProps {
   branch: BranchItem;
@@ -113,25 +123,28 @@ export const BranchUsers = ({ branch, onBack }: BranchUsersProps) => {
     <div className={styles.wrapper}>
       <div className={styles.header}>
         <div className={styles.headerLeft}>
-          <ButtonInitium size="sm" variant="text" onClick={onBack}>← Volver</ButtonInitium>
+          <ButtonInitium size="sm" variant="text" onClick={onBack} startIcon={<ArrowBackIcon fontSize="small" />}>Sucursales</ButtonInitium>
           <h3 className={styles.sectionTitle}>
             Usuarios de: <strong>{branch.name}</strong>
             {branch.is_main && <span className={styles.mainBadge}>Principal</span>}
           </h3>
         </div>
-        {access("branches.profile") &&<ButtonInitium size="sm" onClick={loadAllUsers}>
-          + Agregar usuario
+        {access("branches.profile") &&<ButtonInitium size="sm" onClick={loadAllUsers} startIcon={<PersonAddAltOutlinedIcon fontSize="small" />}>
+          Agregar usuario
         </ButtonInitium>}
       </div>
 
       {/* Buscador */}
-      <input
-        className={styles.searchInput}
-        type="text"
-        placeholder="Buscar por nombre, RUT o email..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
+      <div className={styles.searchWrap}>
+        <SearchIcon className={styles.searchIcon} />
+        <input
+          className={styles.searchInput}
+          type="text"
+          placeholder="Buscar por nombre, RUT o email..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
 
       {showAddUser && (
         <div className={styles.addUserPanel}>
@@ -168,18 +181,17 @@ export const BranchUsers = ({ branch, onBack }: BranchUsersProps) => {
 
       <div className={styles.userList}>
         {filteredUsers.length === 0 && (
-          <p className={styles.emptyText}>
-            {data?.length === 0 ? 'No hay usuarios asignados a esta sucursal.' : 'No se encontraron resultados.'}
-          </p>
+          <EmptyState compact icon={<PeopleAltOutlinedIcon />} title={data?.length === 0 ? 'No hay usuarios asignados a esta sucursal.' : 'No se encontraron resultados.'} />
         )}
         {filteredUsers.map((user) => (
           <div key={user.userId} className={`${styles.userCard} ${user.blocked ? styles.userBlocked : ''}`}>
+            <span className={styles.userAvatar}>{user.name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()}</span>
             <div className={styles.userInfo}>
               <span className={styles.userName}>{user.name}</span>
               <span className={styles.userDetail}>{user.rut} · {user.email}</span>
               <div className={styles.badges}>
-                {user.favorite && <span className={styles.favBadge}>⭐ Favorita</span>}
-                {user.blocked && <span className={styles.blockedBadge}>🚫 Bloqueado</span>}
+                {user.favorite && <span className={styles.favBadge}><StarIcon sx={{ fontSize: 13 }} /> Favorita</span>}
+                {user.blocked && <span className={styles.blockedBadge}><BlockIcon sx={{ fontSize: 13 }} /> Bloqueado</span>}
               </div>
             </div>
             <div className={styles.userActions}>
@@ -189,7 +201,7 @@ export const BranchUsers = ({ branch, onBack }: BranchUsersProps) => {
                 disabled={actionLoading === user.userId}
                 title={user.blocked ? 'Desbloquear' : 'Bloquear'}
               >
-                {user.blocked ? '🔓' : '🔒'}
+                {user.blocked ? <LockOpenOutlinedIcon fontSize="small" /> : <LockOutlinedIcon fontSize="small" />}
               </button>
               <button
                 className={`${styles.actionBtn} ${styles.actionBtnDanger}`}
@@ -197,7 +209,7 @@ export const BranchUsers = ({ branch, onBack }: BranchUsersProps) => {
                 disabled={actionLoading === user.userId}
                 title="Eliminar de la sucursal"
               >
-                🗑️
+                <DeleteOutlinedIcon fontSize="small" />
               </button>
             </div>
           </div>

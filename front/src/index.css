@@ -58,6 +58,10 @@
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
   --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08);
   --shadow-lg: 0 12px 28px rgba(16, 24, 40, 0.12);
+  /* Tarjetas: sombra suave en reposo y elevación al pasar el mouse (tiñe con el primario) */
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --shadow-hover: 0 8px 20px -10px var(--color-primary-shadow);
+  --color-secondary: var(--color-primary);
 
   /* ─ Border radius ─ */
   --radius-xs: 4px;

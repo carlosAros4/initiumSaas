@@ -5,6 +5,8 @@ import ButtonInitium from '../../../../../transversal/ui/Button/ButtonInitium';
 import Spinner from '../../../../../transversal/ui/Spinner/Spinner';
 import { searchAnimals, type AnimalSearchItem } from '../../animals/animals.mock';
 import type { PatientRef } from '../clinical.mock';
+import SearchIcon from '@mui/icons-material/Search';
+import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
 
 interface Props {
   open: boolean;
@@ -48,7 +50,7 @@ export default function SelectPatientModal({ open, onClose, onSelect }: Props) {
         <p className={s.muted}>Busca por nombre del animal o por su dueño para iniciar la consulta.</p>
         <div className={s.toolbar}>
           <div className={s.searchBox}>
-            <span className={s.searchIcon}>🔍</span>
+            <span className={s.searchIcon}><SearchIcon /></span>
             <input
               className={s.searchInput}
               placeholder="Buscar animal o dueño…"
@@ -74,7 +76,7 @@ export default function SelectPatientModal({ open, onClose, onSelect }: Props) {
                 </span>
                 <span className={s.pickInfo}>
                   <span className={s.pickName}>{a.name} <span className={s.chip}>{a.species} · {a.breed}</span></span>
-                  <span className={s.pickOwner}>👤 {a.ownerName} · {a.ownerRut}</span>
+                  <span className={s.pickOwner}><PersonOutlinedIcon sx={{ fontSize: 14, verticalAlign: '-2px' }} /> {a.ownerName} · {a.ownerRut}</span>
                 </span>
                 <span className={s.rowArrow}>Seleccionar ›</span>
               </button>

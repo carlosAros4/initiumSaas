@@ -8,6 +8,12 @@ import Spinner from '../../../../../../../transversal/ui/Spinner/Spinner';
 import ServiceError from '../../../../../../../transversal/ui/ServiceError/ServiceError';
 import AlertInitium from '../../../../../../../transversal/ui/Alert/Alert';
 import CenterModal from '../../../../../../../transversal/modal/central/CenterModal';
+import AddIcon from '@mui/icons-material/Add';
+import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined';
+import PeopleAltOutlinedIcon from '@mui/icons-material/PeopleAltOutlined';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
+import VerifiedUserOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined';
 
 export interface AccessRuleTree {
   id: number;
@@ -68,13 +74,13 @@ export const ProfilesTab = () => {
     <div className={style.container}>
       {/* Header */}
       <div className={style.header}>
-        <h2 className={style.title}>Perfiles</h2>
+        <h2 className={style.title}>Perfiles <span className={style.count}>{data?.profiles?.length ?? 0}</span></h2>
         <button className={style.btnPrimary} onClick={() => {
           setTitleModal("Crear perfil")
           settypeModal("crear")
           setOpen(true)
         }}>
-          + Crear perfil
+          <AddIcon fontSize="small" /> Crear perfil
         </button>
       </div>
 
@@ -85,8 +91,11 @@ export const ProfilesTab = () => {
         {data?.profiles?.map((profile) => (
           <div key={profile.id} className={style.card}>
             <div className={style.cardHeader}>
-              <h3 className={style.cardName}>{profile.name}</h3>
-              <span className={style.cardBadge}>{profile.accessKeys.length} permisos</span>
+              <span className={style.cardIcon}><BadgeOutlinedIcon /></span>
+              <div className={style.cardHeadText}>
+                <h3 className={style.cardName}>{profile.name}</h3>
+                <span className={style.cardBadge}><VerifiedUserOutlinedIcon sx={{ fontSize: 13 }} /> {profile.accessKeys.length} permisos</span>
+              </div>
             </div>
             <p className={style.cardDescription}>{profile.descripcion}</p>
             <div className={style.cardPermissions}>
@@ -95,15 +104,15 @@ export const ProfilesTab = () => {
               ))}
             </div>
             <div className={style.cardFooter}>
-              <span className={style.cardUsers}>{profile.userCount} usuario(s)</span>
+              <span className={style.cardUsers}><PeopleAltOutlinedIcon sx={{ fontSize: 16 }} /> {profile.userCount} usuario{profile.userCount === 1 ? '' : 's'}</span>
               <div className={style.cardActions}>
                 <button className={style.btnSmall} onClick={() => {
                   setSelectedProfile(profile)
                   setTitleModal("Editar perfil")
                   settypeModal("editar")
                   setOpen(true)
-                }}>
-                  Editar
+                }} title="Editar">
+                  <EditOutlinedIcon sx={{ fontSize: 16 }} /> Editar
                 </button>
                 <button
                   className={`${style.btnSmall} ${style.btnDanger}`}
@@ -113,8 +122,9 @@ export const ProfilesTab = () => {
                     settypeModal("eliminar")
                     setOpen(true)
                   }}
+                  title="Eliminar"
                 >
-                  Eliminar
+                  <DeleteOutlinedIcon sx={{ fontSize: 16 }} />
                 </button>
               </div>
             </div>

@@ -4,6 +4,11 @@ import { Layout } from '../layout/Layout';
 import NotFound from '../pages/notFound/NotFound';
 import { slugify } from '../../../utils/slugify';
 import { useSession } from '../../../hooks/useSession';
+import { lazy, Suspense } from 'react';
+import Spinner from '../../transversal/ui/Spinner/Spinner';
+
+// Perfil personal: ruta fija (no es una página del menú ni requiere access_key)
+const MyProfile = lazy(() => import('../pages/profile/MyProfile'));
 
 export function PrivateRouter() {
   const { modules, companySelect } = useSession();
@@ -30,6 +35,10 @@ export function PrivateRouter() {
               />
             );
           })}
+          <Route
+            path="mi-perfil"
+            element={<Suspense fallback={<Spinner size="md" isVisibleModule />}><MyProfile /></Suspense>}
+          />
           <Route index element={<Navigate to="home" replace />} />
           <Route path="*" element={<NotFound />} />
         </Route>

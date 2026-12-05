@@ -6,6 +6,17 @@ import ButtonInitium from '../../../transversal/ui/Button/ButtonInitium';
 import CenterModal from '../../../transversal/modal/central/CenterModal';
 import { formatRut, validateRut } from '../../../../utils/rut';
 import ClientProfile from './ClientProfile';
+import PageHeader from '../../../transversal/ui/PageHeader/PageHeader';
+import EmptyState from '../../../transversal/ui/EmptyState/EmptyState';
+import PeopleAltOutlinedIcon from '@mui/icons-material/PeopleAltOutlined';
+import PersonAddAltOutlinedIcon from '@mui/icons-material/PersonAddAltOutlined';
+import SearchIcon from '@mui/icons-material/Search';
+import SearchOffIcon from '@mui/icons-material/SearchOff';
+import CloseIcon from '@mui/icons-material/Close';
+import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined';
+import MailOutlineIcon from '@mui/icons-material/MailOutlined';
+import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 
 export interface ClientItem {
   id: number;
@@ -125,6 +136,7 @@ export const Clients = () => {
   };
 
   const fullName = (c: ClientItem) => `${c.firstName} ${c.lastName ?? ''}`.trim();
+  const initials = (c: ClientItem) => `${c.firstName.charAt(0)}${(c.lastName ?? '').charAt(0)}`.toUpperCase();
 
   if (clientSelected) {
     return (
@@ -138,26 +150,31 @@ export const Clients = () => {
 
   return (
     <div className={s.page}>
-      <div className={s.header}>
-        <div>
-          <h1 className={s.title}>Clientes</h1>
-          <p className={s.subtitle}>Busca, crea y administra los clientes de tu empresa.</p>
-        </div>
-        <ButtonInitium size="sm" onClick={openCreate}>+ Nuevo cliente</ButtonInitium>
-      </div>
+      <PageHeader
+        icon={<PeopleAltOutlinedIcon />}
+        title="Clientes"
+        subtitle="Busca, crea y administra los tutores de tu empresa."
+        actions={<ButtonInitium onClick={openCreate} startIcon={<PersonAddAltOutlinedIcon fontSize="small" />}>Nuevo cliente</ButtonInitium>}
+      />
 
-      <div className={s.toolbar}>
+      <div className={s.searchCard}>
         <div className={s.searchBox}>
-          <span className={s.searchIcon}>🔍</span>
+          <SearchIcon className={s.searchIcon} />
           <input
             className={s.searchInput}
             placeholder="Buscar por nombre, email o RUT…"
             value={search}
+            autoFocus
             onChange={(e) => setSearch(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter') handleSearch(); }}
+            onKeyDown={(e) => { if (e.key === "Enter") handleSearch(); }}
           />
+          {search && (
+            <button className={s.clear} onClick={() => setSearch("")} aria-label="Limpiar búsqueda">
+              <CloseIcon fontSize="small" />
+            </button>
+          )}
         </div>
-        <ButtonInitium size="sm" onClick={handleSearch} loading={isLoading} disabled={!canSearch}>
+        <ButtonInitium onClick={handleSearch} loading={isLoading} disabled={!canSearch}>
           Buscar
         </ButtonInitium>
       </div>
@@ -165,43 +182,50 @@ export const Clients = () => {
       {isLoading ? (
         <Spinner size="md" isVisibleModule />
       ) : !hasSearched ? (
-        <div className={s.empty}>
-          Usa el buscador para encontrar clientes.
-        </div>
+        <EmptyState
+          icon={<SearchIcon />}
+          title="Busca un cliente"
+          description="Escribe un nombre, email o RUT. También puedes crear un cliente nuevo."
+          action={<ButtonInitium variant="outlined" size="sm" onClick={openCreate}>Crear cliente</ButtonInitium>}
+        />
       ) : clients.length === 0 ? (
-        <div className={s.empty}>
-          No se encontraron clientes para tu búsqueda.
-        </div>
+        <EmptyState
+          icon={<SearchOffIcon />}
+          title="Sin resultados"
+          description={<>No encontramos clientes para “{lastSearch}”.</>}
+          action={<ButtonInitium variant="outlined" size="sm" onClick={openCreate}>Crear cliente</ButtonInitium>}
+        />
       ) : (
-        <div className={s.list}>
-          {clients.map((c) => (
-            <div
-              key={c.id}
-              className={s.card}
-              role="button"
-              tabIndex={0}
-              onClick={() => setClientSelected(c)}
-              title="Ver perfil del cliente"
-            >
-              <div className={s.cardInfo}>
-                <span className={s.cardName}>{fullName(c)}</span>
-                {c.email && (
-                  <span className={s.cardDetail}>
-                    
-                    {c.email}
-                  </span>
-                )}
-                {c.rut && (
-                  <span className={s.cardDetail}>
-                 
-                    {formatRut(c.rut)}
-                  </span>
-                )}
-              </div>
-              <span className={s.cardArrow}>›</span>
-            </div>
-          ))}
-        </div>
+        <>
+          <p className={s.resultsInfo}>
+            <b>{clients.length}</b> {clients.length === 1 ? "cliente encontrado" : "clientes encontrados"} para “{lastSearch}”
+          </p>
+          <div className={s.grid}>
+            {clients.map((c) => (
+              <button
+                key={c.id}
+                className={s.card}
+                onClick={() => setClientSelected(c)}
+                title="Ver perfil del cliente"
+              >
+                <span className={s.avatar}>{initials(c)}</span>
+                <span className={s.cardInfo}>
+                  <span className={s.cardName}>{fullName(c)}</span>
+                  {c.rut && (
+                    <span className={s.cardDetail}><BadgeOutlinedIcon sx={{ fontSize: 15 }} />{formatRut(c.rut)}</span>
+                  )}
+                  {c.email && (
+                    <span className={s.cardDetail}><MailOutlineIcon sx={{ fontSize: 15 }} /><span className={s.ellipsis}>{c.email}</span></span>
+                  )}
+                  {c.phone && (
+                    <span className={s.cardDetail}><PhoneOutlinedIcon sx={{ fontSize: 15 }} />{c.phone}</span>
+                  )}
+                </span>
+                <ChevronRightIcon className={s.cardArrow} />
+              </button>
+            ))}
+          </div>
+        </>
       )}
 
       {/* Modal crear */}

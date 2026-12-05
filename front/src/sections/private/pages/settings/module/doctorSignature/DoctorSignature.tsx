@@ -6,6 +6,8 @@ import AlertInitium from '../../../../../transversal/ui/Alert/Alert';
 import Spinner from '../../../../../transversal/ui/Spinner/Spinner';
 import ButtonInitium from '../../../../../transversal/ui/Button/ButtonInitium';
 import { formatRutDv } from '../../../../../../utils/rut';
+import DrawOutlinedIcon from '@mui/icons-material/DrawOutlined';
+import PageHeader from '../../../../../transversal/ui/PageHeader/PageHeader';
 
 interface DoctorSignature {
   id: number;
@@ -102,10 +104,11 @@ export default function DoctorSignature() {
 
   return (
     <div className={styles.container}>
-      <h2 className={styles.title}>Mi Firma</h2>
-      <p className={styles.subtitle}>
-        Registra tu firma y datos profesionales para que tus recetas queden firmadas y trazables.
-      </p>
+      <PageHeader
+        icon={<DrawOutlinedIcon />}
+        title="Mi firma"
+        subtitle="Registra tu firma y datos profesionales para que tus recetas queden firmadas y trazables."
+      />
 
 
       <div className={styles.card}>

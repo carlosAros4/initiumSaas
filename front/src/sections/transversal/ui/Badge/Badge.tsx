@@ -11,7 +11,8 @@ export type BadgeVariant =
   | 'info'
   | 'active'
   | 'done'
-  | 'mock';
+  | 'mock'
+  | 'primary';
 
 interface BadgeProps {
   variant?: BadgeVariant;

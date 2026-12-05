@@ -29,6 +29,7 @@ home: lazy(() => import('../pages/nuevas/animals/AnimalsSearch')),
   prescriptionConfig: lazy(() => import('../pages/settings/module/prescription/Prescriptions')),
   siteDesign: lazy(() => import('../pages/settings/module/siteDesign/SiteDesign')),
   doctorSignature: lazy(() =>import('../pages/settings/module/doctorSignature/DoctorSignature')),
+  species: lazy(() => import('../pages/settings/module/species/SpeciesCatalog')),
   
 
 

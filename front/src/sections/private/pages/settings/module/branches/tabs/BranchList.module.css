@@ -1,145 +1,87 @@
-.wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
+.wrapper { display: flex; flex-direction: column; gap: 1rem; }
 
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
+.header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .sectionTitle {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--color-text);
+  margin: 0; display: flex; align-items: center; gap: 0.5rem;
+  font-size: 1.05rem; font-weight: 700; color: var(--color-text);
+}
+.count {
+  font-size: 0.72rem; font-weight: 700; color: var(--color-primary);
+  background: var(--color-primary-light); padding: 0.1rem 0.5rem; border-radius: 999px;
 }
 
+/* ── Formulario de creación / edición ── */
 .formCard {
-  background: var(--color-bg-subtle);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  display: flex; flex-direction: column; gap: 0.75rem;
+  padding: 1.2rem;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--color-primary-border);
+  background: color-mix(in srgb, var(--color-primary) 4%, var(--color-bg));
+  animation: fadeIn 0.2s ease;
 }
-
-.formTitle {
-  margin: 0 0 0.25rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-text);
-}
-
+.formTitle { margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--color-text); }
 .input {
-  padding: 0.6rem 0.85rem;
-  border: 1.5px solid var(--color-border);
-  border-radius: 8px;
-  font-size: 0.9rem;
-  transition: border-color 0.15s;
-}
-
-.input:focus {
-  outline: none;
-  border-color: var(--color-primary);
-}
-
-.formActions {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 0.25rem;
-}
-
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 1.25rem;
-  border: 1.5px solid var(--color-border);
-  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: inherit; font-size: 0.9rem;
+  color: var(--color-text); background: var(--color-bg);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
+.input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 14%, transparent); }
+.formActions { display: flex; gap: 0.5rem; margin-top: 0.25rem; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
-.card:hover {
-  border-color: var(--color-primary);
-  box-shadow: 0 2px 8px rgba(109, 40, 217, 0.08);
+/* ── Tarjetas ── */
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 0.75rem; }
+
+.card {
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 1rem 1.05rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
+.card:hover { border-color: var(--color-primary-border); box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+.cardInactive { opacity: 0.6; background: var(--color-bg-subtle); }
 
-.cardInactive {
-  opacity: 0.6;
+.cardIcon {
+  flex-shrink: 0; width: 46px; height: 46px; border-radius: 13px;
+  display: grid; place-items: center;
+  color: var(--color-primary);
+  background: linear-gradient(145deg, var(--color-primary-light), color-mix(in srgb, var(--color-secondary) 14%, var(--color-bg)));
 }
+.cardInfo { display: flex; flex-direction: column; gap: 0.35rem; cursor: pointer; flex: 1; min-width: 0; }
+.cardName { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; font-weight: 700; font-size: 1rem; color: var(--color-text); }
+.cardDetails { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+.cardDetail { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; color: var(--color-text-muted); min-width: 0; }
+.cardDetail svg { font-size: 15px; opacity: 0.8; }
 
-.cardInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  cursor: pointer;
-  flex: 1;
-}
-
-.cardName {
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--color-text);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.cardDetail {
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-}
-
-.mainBadge {
-  font-size: 0.65rem;
-  background: #dbeafe;
-  color: #1d4ed8;
-  padding: 0.1rem 0.4rem;
-  border-radius: 4px;
-  font-weight: 600;
-}
-
+.mainBadge,
 .inactiveBadge {
-  font-size: 0.65rem;
-  background: var(--color-danger-bg);
-  color: var(--color-danger);
-  padding: 0.1rem 0.4rem;
-  border-radius: 4px;
-  font-weight: 600;
+  font-size: 0.68rem; font-weight: 700;
+  padding: 0.12rem 0.5rem; border-radius: 999px;
 }
+.mainBadge { color: var(--color-primary-contrast, #fff); background: var(--color-primary); }
+.inactiveBadge { color: var(--color-danger-text); background: var(--color-danger-bg); }
 
-.cardActions {
-  display: flex;
-  gap: 0.25rem;
-}
-
+.cardActions { display: flex; gap: 0.2rem; flex-shrink: 0; }
 .actionBtn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 1rem;
-  padding: 0.35rem;
-  border-radius: 6px;
-  transition: background 0.15s;
+  width: 34px; height: 34px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: none; border: 1px solid transparent; cursor: pointer;
+  color: var(--color-text-muted);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
+.actionBtn:hover { background: var(--color-primary-light); color: var(--color-primary); }
+.toggleOn { color: var(--color-success); }
 
-.actionBtn:hover {
-  background: var(--color-bg-muted);
-}
+.editForm { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; }
 
-.editForm {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  width: 100%;
+@media (max-width: 640px) {
+  .list { grid-template-columns: 1fr; }
+  .card { flex-wrap: wrap; }
+  .cardActions { width: 100%; justify-content: flex-end; border-top: 1px solid var(--color-border); padding-top: 0.5rem; }
 }

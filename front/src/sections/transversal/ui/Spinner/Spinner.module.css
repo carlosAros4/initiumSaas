@@ -30,9 +30,9 @@
 /* ── Color variants ── */
 .primary {
   border-top-color: var(--color-primary);
-  border-right-color: rgba(109, 40, 217, 0.2);
-  border-bottom-color: rgba(109, 40, 217, 0.2);
-  border-left-color: rgba(109, 40, 217, 0.2);
+  border-right-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
+  border-left-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
 }
 
 .white {

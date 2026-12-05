@@ -25,9 +25,12 @@ export function columnas(users:UserRow[],style:any){
         filterType: 'text',
         filterPlaceholder: 'Ej: Juan, María...',
         render: (row) => (
-            <div className={style.userInfo}>
-                <span className={style.userName}>{row.name}</span>
-                <span className={style.userEmail}>{row.email}</span>
+            <div className={style.userCell}>
+                <span className={style.avatar}>{row.name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase()}</span>
+                <div className={style.userInfo}>
+                    <span className={style.userName}>{row.name}</span>
+                    <span className={style.userEmail}>{row.email}</span>
+                </div>
             </div>
         ),
         filterFn: (row, value) => row.name.toLowerCase().includes(value.toLowerCase()),

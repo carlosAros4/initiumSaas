@@ -2,10 +2,11 @@
   grid-area: header;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   padding: 0 24px;
   height: 56px;
-  background: var(--color-bg-page, var(--color-bg));
+  background: color-mix(in srgb, var(--color-bg-page, var(--color-bg)) 85%, transparent);
+  backdrop-filter: saturate(160%) blur(10px);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -13,24 +14,44 @@
   flex: 1;
 }
 
-.company {
-  display: flex;
+/* Chips de empresa / sucursal */
+.chip {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  cursor: pointer;
+  height: 36px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
   color: var(--color-text);
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+  cursor: default;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.chip:disabled { opacity: 1; }
+.chipClickable { cursor: pointer; }
+.chipClickable:hover {
+  border-color: var(--color-primary-border);
+  box-shadow: var(--shadow-hover);
+}
+.chipIcon {
+  font-size: 18px !important;
+  color: var(--color-primary);
 }
 
 .companyName {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 300px;
+  max-width: 260px;
 }
 
 .chevron {
+  font-size: 18px !important;
   color: var(--color-text-muted);
   flex-shrink: 0;
 }
@@ -40,34 +61,36 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: none;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 50px;
+  height: 40px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
   cursor: pointer;
   color: var(--color-text);
-  font-size: 0.875rem;
-  font-weight: 500;
-  padding: 4px 12px 4px 4px;
-  transition: background 0.15s, border-color 0.15s;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 3px 10px 3px 3px;
+  box-shadow: var(--shadow-card);
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
 .profileBtn:hover {
-  background: var(--color-bg-muted);
-  border-color: var(--color-border-strong);
+  border-color: var(--color-primary-border);
+  box-shadow: var(--shadow-hover);
 }
 
 .profileBtn:active,
 .profileBtn.active {
-  background: var(--color-border);
-  border-color: #6b7280;
+  border-color: var(--color-primary);
 }
 
 .avatar {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #1f2937;
-  color: #fff;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary, var(--color-primary)));
+  color: var(--color-primary-contrast, #fff);
   font-size: 0.75rem;
   font-weight: 700;
   display: flex;
@@ -83,12 +106,14 @@
 /* Hamburguesa */
 .hamburger {
   display: none;
-  background: none;
-  border: none;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
   cursor: pointer;
   color: var(--color-text);
-  padding: 6px;
-  border-radius: 6px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  place-items: center;
 }
 
 .hamburger:hover {
@@ -98,22 +123,26 @@
 /* Mobile */
 @media (max-width: 768px) {
   .header {
-    padding: 0 16px;
-    gap: 12px;
+    padding: 0 12px;
+    gap: 8px;
   }
 
   .hamburger {
-    display: flex;
-    align-items: center;
+    display: grid;
     order: 99;
   }
 
-  .userName {
+  .userName,
+  .chipIcon {
     display: none;
   }
 
+  .chip {
+    padding: 0 10px;
+  }
+
   .companyName {
-    max-width: 140px;
-    font-size: 0.8rem;
+    max-width: 90px;
+    font-size: 0.78rem;
   }
 }

@@ -12,8 +12,21 @@ import {
 } from './clinical.mock';
 import ConsultationDetailPage from './ConsultationDetailPage';
 import SelectPatientModal from './components/SelectPatientModal';
+import PageHeader from '../../../../transversal/ui/PageHeader/PageHeader';
+import StatCard from '../../../../transversal/ui/StatCard/StatCard';
+import EmptyState from '../../../../transversal/ui/EmptyState/EmptyState';
+import MedicalServicesOutlinedIcon from '@mui/icons-material/MedicalServicesOutlined';
+import AddIcon from '@mui/icons-material/Add';
+import EventNoteOutlinedIcon from '@mui/icons-material/EventNoteOutlined';
+import PendingActionsOutlinedIcon from '@mui/icons-material/PendingActionsOutlined';
+import TodayOutlinedIcon from '@mui/icons-material/TodayOutlined';
+import SearchIcon from '@mui/icons-material/Search';
+import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
+import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 
 const ALL = '__all__';
+const MONTHS = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"];
 const TYPES = ['General', 'Control', 'Urgencia', 'Especialidad'] as const;
 
 export default function MedicalConsultation() {
@@ -75,20 +88,33 @@ export default function MedicalConsultation() {
 
   if (isLoading) return <Spinner size="md" isVisibleModule />;
 
+  const inProgress = items.filter((c) => c.status === "En curso").length;
+  const today = new Date().toISOString().slice(0, 10);
+  const todayCount = items.filter((c) => c.date.slice(0, 10) === today).length;
+
   return (
     <div className={s.page}>
-      <div className={s.header}>
-        <div>
-          <h1 className={s.title}>Consultas médicas <span className={s.mockBadge}>Esta página es un mock</span></h1>
-          <p className={s.subtitle}>Registro y seguimiento de atenciones clínicas.</p>
-        </div>
-        <ButtonInitium size="sm" loading={creating} onClick={() => setSelectOpen(true)}>+ Nueva consulta</ButtonInitium>
+      <PageHeader
+        icon={<MedicalServicesOutlinedIcon />}
+        title={<>Consultas médicas <span className={s.mockBadge}>Mock</span></>}
+        subtitle="Registro y seguimiento de atenciones clínicas."
+        actions={
+          <ButtonInitium loading={creating} startIcon={<AddIcon fontSize="small" />} onClick={() => setSelectOpen(true)}>
+            Nueva consulta
+          </ButtonInitium>
+        }
+      />
+
+      <div className={s.kpis}>
+        <StatCard icon={<EventNoteOutlinedIcon />} label="Consultas registradas" value={items.length} tone="primary" />
+        <StatCard icon={<PendingActionsOutlinedIcon />} label="En curso" value={inProgress} tone="warning" />
+        <StatCard icon={<TodayOutlinedIcon />} label="Hoy" value={todayCount} tone="info" />
       </div>
 
       {/* Filtros */}
       <div className={s.toolbar}>
         <div className={s.searchBox}>
-          <span className={s.searchIcon}>🔍</span>
+          <span className={s.searchIcon}><SearchIcon /></span>
           <input
             className={s.searchInput}
             placeholder="Buscar por paciente, tutor o motivo…"
@@ -112,28 +138,34 @@ export default function MedicalConsultation() {
 
       {/* Lista */}
       {filtered.length === 0 ? (
-        <div className={s.empty}>No se encontraron consultas.</div>
+        <EmptyState icon={<EventNoteOutlinedIcon />} title="No se encontraron consultas" description="Prueba con otros filtros o crea una nueva consulta." />
       ) : (
         <div className={s.list}>
-          {filtered.map((c) => (
-            <button key={c.id} className={s.rowCard} onClick={() => setSelectedId(c.id)}>
-              <div className={s.rowMain}>
-                <span className={s.rowTitle}>
-                  {c.patient.species === 'Gato' ? '🐱' : c.patient.species === 'Perro' ? '🐶' : '🐾'} {c.patient.name}
-                  <span className={s.chip}>{c.type}</span>
-                  <span className={`${s.statusPill} ${c.status === 'En curso' ? s.pillActive : s.pillDone}`}>{c.status}</span>
+          {filtered.map((c) => {
+            const [y, m, d] = c.date.slice(0, 10).split("-");
+            return (
+              <button key={c.id} className={s.rowCard} onClick={() => setSelectedId(c.id)}>
+                <span className={s.dateBox}>
+                  <b>{d}</b>
+                  <span>{MONTHS[Number(m) - 1]} {y?.slice(2)}</span>
                 </span>
-                <span className={s.rowSub}>{c.reason || 'Consulta sin motivo registrado'}</span>
-                <span className={s.rowMeta}>
-                  <span>📅 {c.date}</span>
-                  <span>🏥 {c.branch}</span>
-                  <span>👨‍⚕️ {c.vet}</span>
-                  <span>👤 {c.patient.ownerName}</span>
-                </span>
-              </div>
-              <span className={s.rowArrow}>Abrir ›</span>
-            </button>
-          ))}
+                <div className={s.rowMain}>
+                  <span className={s.rowTitle}>
+                    {c.patient.species === "Gato" ? "🐱" : c.patient.species === "Perro" ? "🐶" : "🐾"} {c.patient.name}
+                    <span className={s.chip}>{c.type}</span>
+                    <span className={`${s.statusPill} ${c.status === "En curso" ? s.pillActive : s.pillDone}`}>{c.status}</span>
+                  </span>
+                  <span className={s.rowSub}>{c.reason || "Consulta sin motivo registrado"}</span>
+                  <span className={s.rowMeta}>
+                    <span><PersonOutlinedIcon />{c.patient.ownerName}</span>
+                    <span><MedicalServicesOutlinedIcon />{c.vet}</span>
+                    <span><PlaceOutlinedIcon />{c.branch}</span>
+                  </span>
+                </div>
+                <span className={s.rowArrow}><ChevronRightIcon /></span>
+              </button>
+            );
+          })}
         </div>
       )}
 

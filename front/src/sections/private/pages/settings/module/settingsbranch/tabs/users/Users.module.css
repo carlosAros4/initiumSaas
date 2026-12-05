@@ -1,19 +1,41 @@
 .add {
-  margin-bottom: 20px;
+  margin-bottom: 1rem;
 }
 
-/* User info cell */
+.alert {
+  margin: 0 0 1rem;
+}
+
+/* Celda de usuario: avatar + nombre + email */
+.userCell {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-primary-contrast, #fff);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+}
+
 .userInfo {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .userName {
   font-weight: 600;
   color: var(--color-text);
-}
-.alert{
-  margin: 20px 0;
 }
 
 .userEmail {
@@ -21,18 +43,28 @@
   color: var(--color-text-muted);
 }
 
-/* Badges */
+/* Estado */
 .badge {
-  display: inline-block;
-  padding: 0.2rem 0.6rem;
-  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .badgeActive {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
 }
 
 .badgeInactive {
@@ -40,7 +72,7 @@
   color: var(--color-danger-text);
 }
 
-/* Profile tags */
+/* Perfiles */
 .profileTags {
   display: flex;
   flex-wrap: wrap;
@@ -51,8 +83,8 @@
   display: inline-block;
   background: var(--color-primary-light);
   color: var(--color-primary);
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 600;
 }
@@ -60,12 +92,11 @@
 /* Botón danger (eliminar) */
 .btnDanger {
   color: var(--color-danger);
-  border-color: var(--color-danger);
+  border-color: color-mix(in srgb, var(--color-danger) 45%, transparent);
 }
 
 .btnDanger:hover {
   background: var(--color-danger-bg) !important;
-  border-color: var(--color-danger-text);
+  border-color: var(--color-danger);
   color: var(--color-danger-text);
-  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.15);
 }

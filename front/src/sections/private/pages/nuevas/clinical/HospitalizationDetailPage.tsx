@@ -14,6 +14,16 @@ import {
   type HospitalizationCase,
   type HospStatus,
 } from './clinical.mock';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
+import AddIcon from '@mui/icons-material/Add';
+import MedicationOutlinedIcon from '@mui/icons-material/MedicationOutlined';
+import MonitorHeartOutlinedIcon from '@mui/icons-material/MonitorHeartOutlined';
+import ScienceOutlinedIcon from '@mui/icons-material/ScienceOutlined';
+import FolderOpenOutlinedIcon from '@mui/icons-material/FolderOpenOutlined';
+import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
+import AssignmentTurnedInOutlinedIcon from '@mui/icons-material/AssignmentTurnedInOutlined';
+import CloseIcon from '@mui/icons-material/Close';
 
 interface Props {
   hospitalizationId: number;
@@ -54,7 +64,7 @@ export default function HospitalizationDetailPage({ hospitalizationId, onBack }:
   if (!data) {
     return (
       <div className={s.page}>
-        <button className={s.backBtn} onClick={onBack}>← Volver</button>
+        <button className={s.backBtn} onClick={onBack}><ArrowBackIcon fontSize="small" /> Volver</button>
         <div className={s.empty}>No se pudo cargar el paciente.</div>
       </div>
     );
@@ -73,7 +83,7 @@ export default function HospitalizationDetailPage({ hospitalizationId, onBack }:
   return (
     <div className={s.page}>
       <div className={s.detailTopBar}>
-        <button className={s.backBtn} onClick={onBack}>← Volver a hospitalizados</button>
+        <button className={s.backBtn} onClick={onBack}><ArrowBackIcon fontSize="small" /> Hospitalizados</button>
         <span className={`${s.statusPill} ${statusClass(data.status, s)}`}>{data.status}</span>
       </div>
 
@@ -84,7 +94,7 @@ export default function HospitalizationDetailPage({ hospitalizationId, onBack }:
         </div>
         <div className={s.patientHeroInfo}>
           <h1 className={s.patientHeroName}>{data.patient.name}</h1>
-          <span className={s.patientHeroOwner}>👤 {data.patient.ownerName}</span>
+          <span className={s.patientHeroOwner}><PersonOutlinedIcon sx={{ fontSize: 17 }} /> {data.patient.ownerName}</span>
           <div className={s.patientHeroGrid}>
             <div><span className={s.k}>Especie</span><span className={s.v}>{data.patient.species}</span></div>
             <div><span className={s.k}>Raza</span><span className={s.v}>{data.patient.breed}</span></div>
@@ -108,14 +118,14 @@ export default function HospitalizationDetailPage({ hospitalizationId, onBack }:
 
       {/* ── Barra de acciones del médico ── */}
       <div className={s.actionBar}>
-        <ButtonInitium size="sm" onClick={() => setModal('evolution')} disabled={isDischarged}>+ Registro / evolución</ButtonInitium>
-        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('medication')} disabled={isDischarged}>💊 Dar medicamento</ButtonInitium>
-        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('vitals')} disabled={isDischarged}>📈 Registrar signos / saturación</ButtonInitium>
-        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('exam')} disabled={isDischarged}>🧪 Registrar examen</ButtonInitium>
-        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('viewExams')}>📂 Ver exámenes</ButtonInitium>
-        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('prescription')} disabled={isDischarged}>📝 Crear receta</ButtonInitium>
+        <ButtonInitium size="sm" onClick={() => setModal('evolution')} disabled={isDischarged} startIcon={<AddIcon fontSize="small" />}>Registro / evolución</ButtonInitium>
+        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('medication')} disabled={isDischarged} startIcon={<MedicationOutlinedIcon fontSize="small" />}>Dar medicamento</ButtonInitium>
+        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('vitals')} disabled={isDischarged} startIcon={<MonitorHeartOutlinedIcon fontSize="small" />}>Signos / saturación</ButtonInitium>
+        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('exam')} disabled={isDischarged} startIcon={<ScienceOutlinedIcon fontSize="small" />}>Registrar examen</ButtonInitium>
+        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('viewExams')} startIcon={<FolderOpenOutlinedIcon fontSize="small" />}>Ver exámenes</ButtonInitium>
+        <ButtonInitium size="sm" variant="outlined" onClick={() => setModal('prescription')} disabled={isDischarged} startIcon={<ReceiptLongOutlinedIcon fontSize="small" />}>Crear receta</ButtonInitium>
         {!isDischarged && (
-          <ButtonInitium size="sm" onClick={() => setModal('discharge')}>🏁 Dar de alta</ButtonInitium>
+          <ButtonInitium size="sm" onClick={() => setModal('discharge')} startIcon={<AssignmentTurnedInOutlinedIcon fontSize="small" />}>Dar de alta</ButtonInitium>
         )}
       </div>
 
@@ -469,7 +479,7 @@ function PrescriptionModal({ open, vet, saving, onClose, onSave }: {
             <div className={s.formField}><label className={s.label}>Dosis</label><input className={s.input} value={it.dose} onChange={(e) => upd(i, 'dose', e.target.value)} placeholder="1 comp." /></div>
             <div className={s.formField}><label className={s.label}>Frecuencia</label><input className={s.input} value={it.frequency} onChange={(e) => upd(i, 'frequency', e.target.value)} placeholder="Cada 12h" /></div>
             <div className={s.formField}><label className={s.label}>Duración</label><input className={s.input} value={it.duration} onChange={(e) => upd(i, 'duration', e.target.value)} placeholder="7 días" /></div>
-            <button type="button" className={s.rxRemove} onClick={() => rm(i)} disabled={items.length === 1} title="Quitar">✕</button>
+            <button type="button" className={s.rxRemove} onClick={() => rm(i)} disabled={items.length === 1} title="Quitar" aria-label="Quitar"><CloseIcon sx={{ fontSize: 16 }} /></button>
           </div>
         ))}
         <button type="button" className={s.rxAdd} onClick={add}>+ Agregar medicamento</button>

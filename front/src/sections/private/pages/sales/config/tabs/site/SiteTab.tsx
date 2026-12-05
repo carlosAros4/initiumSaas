@@ -3,6 +3,9 @@ import s from './SiteTab.module.css';
 import { useCallApi } from '../../../../../../../hooks/useCallApi';
 import Spinner from '../../../../../../transversal/ui/Spinner/Spinner';
 import { useSession } from '../../../../../../../hooks/useSession';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import ErrorOutlinedIcon from '@mui/icons-material/ErrorOutlined';
+import CheckIcon from '@mui/icons-material/Check';
 
 const PUBLIC_DOMAIN = 'initium.cl/Public/';
 
@@ -103,14 +106,14 @@ export default function SiteTab() {
 
                 {saved && (
                     <div className={s.toast}>
-                        <span className={s.toastIcon}>✓</span>
+                        <span className={s.toastIcon}><CheckCircleIcon fontSize="small" /></span>
                         Cambios guardados correctamente
                     </div>
                 )}
 
                 {error && (
                     <div className={s.toastError}>
-                        <span className={s.toastIcon}>✗</span>
+                        <span className={s.toastIcon}><ErrorOutlinedIcon fontSize="small" /></span>
                         {error}
                     </div>
                 )}
@@ -137,7 +140,7 @@ export default function SiteTab() {
                             readOnly={!editingSlug}
                             placeholder="mi-negocio"
                         />
-                        {slugValid && <span className={s.urlOk}>✓</span>}
+                        {slugValid && <span className={s.urlOk}><CheckIcon sx={{ fontSize: 16 }} /></span>}
                     </div>
                     {slug.length > 0 && !slugValid && (
                         <p className={s.urlError}>Mínimo 3 caracteres</p>

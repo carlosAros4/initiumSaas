@@ -13,6 +13,7 @@ import { ClientsModule } from './service-capability/Clients/Clients.module';
 import { UserSessionModule } from './core/providers/user-session';
 import { RedisModule } from './core/redis';
 import { PetsModule } from './service-capability/Pets/Pets.module';
+import { SpeciesModule } from './service-capability/Species/Species.module';
 import { WhatsappModule } from './service-capability/wathsappApi/whatsapp.module';
 
 @Module({
@@ -29,6 +30,7 @@ import { WhatsappModule } from './service-capability/wathsappApi/whatsapp.module
     UserSessionModule,
     RedisModule,
     PetsModule,
+    SpeciesModule,
     WhatsappModule
   ],
 })

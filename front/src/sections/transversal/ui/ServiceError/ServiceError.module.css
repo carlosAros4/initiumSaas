@@ -54,7 +54,7 @@
   padding: 0.5rem 1.25rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--color-primary-contrast, #fff);
   background: var(--color-primary);
   border: none;
   border-radius: var(--radius-md, 8px);

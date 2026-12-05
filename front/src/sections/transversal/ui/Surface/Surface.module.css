@@ -1,9 +1,9 @@
 .surface {
   position: relative;
   color: var(--color-text);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: 1px solid transparent;
-  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
 /* ── Tonos ── */
@@ -15,7 +15,7 @@
 .danger  { background: var(--color-danger-bg); color: var(--color-danger-text); }
 
 /* ── Borde ── */
-.bordered { border-color: var(--color-border); }
+.bordered { border-color: var(--color-border); box-shadow: var(--shadow-card); }
 .primary.bordered { border-color: var(--color-primary-border); }
 .danger.bordered  { border-color: var(--color-danger); }
 
@@ -30,8 +30,9 @@
 
 .interactive { cursor: pointer; }
 .interactive:hover {
-  border-color: var(--color-primary);
-  box-shadow: 0 2px 8px var(--color-primary-shadow);
+  border-color: var(--color-primary-border);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
 }
 
 .accent { overflow: hidden; }
@@ -40,5 +41,5 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 4px;
-  background: linear-gradient(90deg, var(--color-primary) 50%, var(--color-secondary) 50%);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
 }

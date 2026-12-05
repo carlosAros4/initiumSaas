@@ -1,6 +1,10 @@
 import s from '../Animals.module.css';
 import ButtonInitium from '../../../../../transversal/ui/Button/ButtonInitium';
 import type { Consultation } from '../animals.mock';
+import EventOutlinedIcon from '@mui/icons-material/EventOutlined';
+import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
+import MedicalServicesOutlinedIcon from '@mui/icons-material/MedicalServicesOutlined';
+import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
 
 interface Props {
   consultation: Consultation;
@@ -12,12 +16,12 @@ export default function ConsultationDetail({ consultation: c, onCreatePrescripti
     <div className={s.detail}>
       <div className={s.detailHeader}>
         <div className={s.detailMeta}>
-          <span>📅 {c.date}</span>
-          <span>🏥 {c.branch}</span>
-          <span>👨‍⚕️ {c.vet}</span>
+          <span className={s.metaItem}><EventOutlinedIcon sx={{ fontSize: 16 }} /> {c.date}</span>
+          <span className={s.metaItem}><PlaceOutlinedIcon sx={{ fontSize: 16 }} /> {c.branch}</span>
+          <span className={s.metaItem}><MedicalServicesOutlinedIcon sx={{ fontSize: 16 }} /> {c.vet}</span>
         </div>
-        <ButtonInitium size="sm" variant="outlined" onClick={onCreatePrescription}>
-          📝 Hacer receta
+        <ButtonInitium size="sm" variant="outlined" onClick={onCreatePrescription} startIcon={<ReceiptLongOutlinedIcon fontSize="small" />}>
+          Hacer receta
         </ButtonInitium>
       </div>
 

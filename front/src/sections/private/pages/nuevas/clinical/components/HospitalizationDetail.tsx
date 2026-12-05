@@ -1,6 +1,10 @@
 import s from '../Clinical.module.css';
 import ButtonInitium from '../../../../../transversal/ui/Button/ButtonInitium';
 import type { HospitalizationCase } from '../clinical.mock';
+import EventOutlinedIcon from '@mui/icons-material/EventOutlined';
+import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
+import MedicalServicesOutlinedIcon from '@mui/icons-material/MedicalServicesOutlined';
+import MonitorWeightOutlinedIcon from '@mui/icons-material/MonitorWeightOutlined';
 
 interface Props {
   data: HospitalizationCase;
@@ -13,10 +17,10 @@ export default function HospitalizationDetail({ data: h, onDischarge }: Props) {
       {/* Resumen */}
       <div className={s.detailHeader}>
         <div className={s.detailMeta}>
-          <span>📅 {h.admissionDate} → {h.dischargeDate ?? 'En curso'}</span>
-          <span>🏥 {h.branch} · {h.cage}</span>
-          <span>👨‍⚕️ {h.vet}</span>
-          <span>⚖️ {h.weightKg} kg</span>
+          <span className={s.metaItem}><EventOutlinedIcon sx={{ fontSize: 16 }} /> {h.admissionDate} → {h.dischargeDate ?? 'En curso'}</span>
+          <span className={s.metaItem}><PlaceOutlinedIcon sx={{ fontSize: 16 }} /> {h.branch} · {h.cage}</span>
+          <span className={s.metaItem}><MedicalServicesOutlinedIcon sx={{ fontSize: 16 }} /> {h.vet}</span>
+          <span className={s.metaItem}><MonitorWeightOutlinedIcon sx={{ fontSize: 16 }} /> {h.weightKg} kg</span>
         </div>
         {h.status !== 'Alta' && onDischarge && (
           <ButtonInitium size="sm" onClick={onDischarge}>Dar de alta</ButtonInitium>

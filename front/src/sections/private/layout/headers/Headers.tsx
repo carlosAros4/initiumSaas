@@ -4,6 +4,9 @@ import ProfileModal from './ProfileModal'
 import style from './Headers.module.css'
 import ModalLateral from '../../../transversal/modal/lateral/ModalLateral'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import BusinessOutlinedIcon from '@mui/icons-material/BusinessOutlined';
+import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
+import MenuIcon from '@mui/icons-material/Menu';
 import { SelectCompanyModal } from '../utilitatios/SelectCompanyModal/SelectCompanyModal'
 import { SelectBranchModal } from '../utilitatios/SelectBranchModal/SelectBranchModal'
 import type { Branch, Company } from '../../../../types/session'
@@ -68,53 +71,52 @@ const Headers = ({ onMenuToggle }: HeadersProps) => {
       <header className={style.header}>
         <div className={style.spacer} />
 
+        {/* Empresa */}
+        {(() => {
+          const canChange = !!companies && companies.length > 1
+          return (
+            <button
+              type="button"
+              className={`${style.chip} ${canChange ? style.chipClickable : ""}`}
+              onClick={() => { if (canChange) setOpenChangeCompany(true) }}
+              disabled={!canChange}
+              title={canChange ? "Cambiar de empresa" : undefined}
+            >
+              <BusinessOutlinedIcon className={style.chipIcon} />
+              <span className={style.companyName}>{companySelect?.name}</span>
+              {canChange && <ExpandMoreIcon className={style.chevron} />}
+            </button>
+          )
+        })()}
 
-        {companies && companies.length > 1 ?
-          <div className={style.company} onClick={() => { setOpenChangeCompany(true) }}>
-            <span className={style.companyName}>{companySelect?.name}</span>
-            {companies && companies.length > 1 && (
-              <svg className={style.chevron} viewBox="0 0 20 20" fill="currentColor" width={16} height={16}>
-                <ExpandMoreIcon />
-              </svg>
-            )}
-          </div>
-
-          :
-          <div className={style.company}>
-            <span className={style.companyName}>{companySelect?.name}</span>
-
-          </div>
-        }
-        {/* Indicador de sucursal */}
-        {branchSelect && (
-          <div
-            className={style.company}
-            onClick={() => { if (branches && branches.length > 1) setOpenChangeBranch(true) }}
-            style={{ cursor: branches && branches.length > 1 ? 'pointer' : 'default' }}
-          >
-            <span className={style.companyName}>📍 {branchSelect.name}</span>
-            {branches && branches.length > 1 && (
-              <svg className={style.chevron} viewBox="0 0 20 20" fill="currentColor" width={16} height={16}>
-                <ExpandMoreIcon />
-              </svg>
-            )}
-          </div>
-        )}
+        {/* Sucursal */}
+        {branchSelect && (() => {
+          const canChange = !!branches && branches.length > 1
+          return (
+            <button
+              type="button"
+              className={`${style.chip} ${canChange ? style.chipClickable : ""}`}
+              onClick={() => { if (canChange) setOpenChangeBranch(true) }}
+              disabled={!canChange}
+              title={canChange ? "Cambiar de sucursal" : undefined}
+            >
+              <PlaceOutlinedIcon className={style.chipIcon} />
+              <span className={style.companyName}>{branchSelect.name}</span>
+              {canChange && <ExpandMoreIcon className={style.chevron} />}
+            </button>
+          )
+        })()}
 
         {/* Botón de perfil */}
-        <button className={`${style.profileBtn} ${profileOpen ? style.active : ''}`} onClick={() => setProfileOpen(true)}>
+        <button className={`${style.profileBtn} ${profileOpen ? style.active : ""}`} onClick={() => setProfileOpen(true)}>
           <div className={style.avatar}>{initials}</div>
-          <span className={style.userName}>Hola {userName}</span>
-          <svg className={style.chevron} viewBox="0 0 20 20" fill="currentColor" width={16} height={16}>
-            <ExpandMoreIcon />
-          </svg>
+          <span className={style.userName}>Hola, {userName}</span>
+          <ExpandMoreIcon className={style.chevron} />
         </button>
 
         {/* Hamburguesa - solo mobile, a la derecha */}
         <button className={style.hamburger} onClick={onMenuToggle} aria-label="Abrir menú">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} width={22} height={22}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-          </svg>
+          <MenuIcon />
         </button>
       </header>
 
@@ -123,7 +125,7 @@ const Headers = ({ onMenuToggle }: HeadersProps) => {
         open={profileOpen}
         onClose={() => setProfileOpen(false)}
         title={'Usuario'}>
-        <ProfileModal />
+        <ProfileModal onNavigate={() => setProfileOpen(false)} />
       </ModalLateral>
 
 

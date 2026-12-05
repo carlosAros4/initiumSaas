@@ -3,6 +3,14 @@ import styles from './GlobalAccess.module.css';
 import { useCallApi } from '../../../../../../hooks/useCallApi';
 import Spinner from '../../../../../transversal/ui/Spinner/Spinner';
 import { GlobalAccessEditor } from './GlobalAccessEditor';
+import AdminPanelSettingsOutlinedIcon from '@mui/icons-material/AdminPanelSettingsOutlined';
+import MailOutlinedIcon from '@mui/icons-material/MailOutlined';
+import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined';
+import SearchIcon from '@mui/icons-material/Search';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import PeopleAltOutlinedIcon from '@mui/icons-material/PeopleAltOutlined';
+import PageHeader from '../../../../../transversal/ui/PageHeader/PageHeader';
+import EmptyState from '../../../../../transversal/ui/EmptyState/EmptyState';
 
 export interface GlobalAccessRuleTree {
   id: number;
@@ -60,11 +68,11 @@ export const GlobalAccess = () => {
 
   return (
     <div className={styles.container}>
-      <h2 className={styles.title}>Accesos Globales</h2>
-      <p className={styles.subtitle}>
-        Designa qué usuarios pueden acceder a las páginas globales de la empresa. Estos accesos
-        aplican en toda la empresa, sin importar la sucursal seleccionada.
-      </p>
+      <PageHeader
+        icon={<AdminPanelSettingsOutlinedIcon />}
+        title="Accesos globales"
+        subtitle="Designa qué usuarios acceden a las páginas globales. Aplican en toda la empresa, sin importar la sucursal."
+      />
 
       {pages.length === 0 && (
         <div className={styles.emptyState}>
@@ -81,13 +89,16 @@ export const GlobalAccess = () => {
       ) : (
         <div className={styles.wrapper}>
           <div className={styles.header}>
-            <h3 className={styles.sectionTitle}>Usuarios ({filteredUsers.length})</h3>
-            <input
-              className={styles.searchInput}
-              placeholder="Buscar por nombre, email o RUT"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
+            <h3 className={styles.sectionTitle}>Usuarios <span className={styles.count}>{filteredUsers.length}</span></h3>
+            <div className={styles.searchWrap}>
+              <SearchIcon className={styles.searchIcon} />
+              <input
+                className={styles.searchInput}
+                placeholder="Buscar por nombre, email o RUT"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
           </div>
 
           <div className={styles.list}>
@@ -97,16 +108,17 @@ export const GlobalAccess = () => {
                 className={styles.card}
                 onClick={() => setSelectedUser(user)}
               >
+                <span className={styles.avatar}>{user.name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()}</span>
                 <div className={styles.cardInfo}>
                   <span className={styles.cardName}>{user.name}</span>
-                  <span className={styles.cardDetail}>✉️ {user.email}</span>
-                  <span className={styles.cardDetail}>🆔 {user.rut}</span>
+                  <span className={styles.cardDetail}><MailOutlinedIcon />{user.email}</span>
+                  <span className={styles.cardDetail}><BadgeOutlinedIcon />{user.rut}</span>
                 </div>
-                <button className={styles.actionBtn} title="Administrar accesos">⚙️</button>
+                <span className={styles.actionBtn} title="Administrar accesos"><ChevronRightIcon /></span>
               </div>
             ))}
             {filteredUsers.length === 0 && (
-              <div className={styles.emptyState}>No se encontraron usuarios.</div>
+              <EmptyState compact icon={<PeopleAltOutlinedIcon />} title="No se encontraron usuarios." />
             )}
           </div>
         </div>

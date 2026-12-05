@@ -1720,6 +1720,249 @@
       ]
     },
     {
+      "name": "Species",
+      "description": "Catálogo de especies y razas (mantenedor por empresa veterinaria).",
+      "item": [
+        {
+          "name": "Catalog (selector)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/species/catalog",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "species",
+                "catalog"
+              ]
+            },
+            "description": "Especies activas con sus razas activas."
+          },
+          "response": []
+        },
+        {
+          "name": "List species",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/species?includeInactive=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "species"
+              ],
+              "query": [
+                {
+                  "key": "includeInactive",
+                  "value": "true",
+                  "description": "Incluye las desactivadas."
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create species",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/species",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "species"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hurón\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update species",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/species/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "species",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Perro\",\n  \"active\": true\n}"
+            },
+            "description": "Renombrar actualiza pet.species de las mascotas que la usan."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete species",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/species/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "species",
+                "1"
+              ]
+            },
+            "description": "409 si alguna mascota la usa."
+          },
+          "response": []
+        },
+        {
+          "name": "List breeds",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/species/1/breeds?includeInactive=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "species",
+                "1",
+                "breeds"
+              ],
+              "query": [
+                {
+                  "key": "includeInactive",
+                  "value": "true",
+                  "description": "Incluye las desactivadas."
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create breed",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/species/1/breeds",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "species",
+                "1",
+                "breeds"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Labrador Retriever\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update breed",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/species/breeds/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "species",
+                "breeds",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Labrador\",\n  \"active\": true\n}"
+            },
+            "description": "Renombrar actualiza pet.breed de las mascotas que la usan."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete breed",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/species/breeds/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "species",
+                "breeds",
+                "1"
+              ]
+            },
+            "description": "409 si alguna mascota la usa."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
       "name": "WhatsApp",
       "description": "Endpoints del módulo WhatsApp. Ruta base: whatsapp.\n\nExcluidos del SecurityMiddleware (sin cifrado AES) y del IntrospectMiddleware (no requieren sesión).\n\n- GET /whatsapp/webhook → verificación del webhook de Meta/Facebook (challenge-response).\n  Parámetros query: hub.mode, hub.verify_token, hub.challenge.\n  Responde con el valor de hub.challenge en texto plano si el token coincide.",
       "item": [

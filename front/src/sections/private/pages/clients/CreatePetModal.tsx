@@ -3,6 +3,8 @@ import CenterModal from '../../../transversal/modal/central/CenterModal';
 import ButtonInitium from '../../../transversal/ui/Button/ButtonInitium';
 import { useCallApi } from '../../../../hooks/useCallApi';
 import s from './ClientProfile.module.css';
+import { useSpeciesCatalog } from '../../../../hooks/useSpeciesCatalog';
+import { BreedSelect, SpeciesSelect, breedBelongsTo } from '../settings/module/species/components/SpeciesSelects';
 
 interface CreatePetModalProps {
   open: boolean;
@@ -37,6 +39,7 @@ export default function CreatePetModal({ open, clientId, onClose, onSaved }: Cre
   const [form, setForm] = useState<PetForm>(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const species = useSpeciesCatalog();
 
   // Limpia el form cada vez que el modal se abre
   useEffect(() => {
@@ -56,6 +59,11 @@ export default function CreatePetModal({ open, clientId, onClose, onSaved }: Cre
   const handleSave = async () => {
     if (!form.name.trim()) { setError('El nombre es obligatorio'); return; }
     if (!form.species.trim()) { setError('La especie es obligatoria'); return; }
+    // Con el catálogo disponible, la especie y la raza deben venir de la lista (o crearse desde el selector)
+    if (!species.error && !species.loading) {
+      if (!species.findSpecies(form.species)) { setError('Elige la especie de la lista o créala con «Crear especie»'); return; }
+      if (!breedBelongsTo(species, form.species, form.breed)) { setError('Elige la raza de la lista o créala con «Crear raza»'); return; }
+    }
 
     setSaving(true);
     setError('');
@@ -100,24 +108,31 @@ export default function CreatePetModal({ open, clientId, onClose, onSaved }: Cre
             />
           </div>
           <div className={s.formField}>
-            <label className={s.label}>Especie *</label>
-            <input
-              className={s.input}
+            <label className={s.label} htmlFor="new-pet-species">Especie *</label>
+            <SpeciesSelect
+              id="new-pet-species"
+              catalog={species}
               value={form.species}
-              onChange={(e) => setForm((f) => ({ ...f, species: e.target.value }))}
-              placeholder="Perro, Gato, Ave…"
+              onChange={(v) => setForm((f) => ({
+                ...f,
+                species: v,
+                // si la raza elegida no es de la nueva especie, se limpia
+                breed: breedBelongsTo(species, v, f.breed) ? f.breed : '',
+              }))}
             />
           </div>
         </div>
 
         <div className={s.formRow}>
           <div className={s.formField}>
-            <label className={s.label}>Raza</label>
-            <input
-              className={s.input}
+            <label className={s.label} htmlFor="new-pet-breed">Raza</label>
+            <BreedSelect
+              id="new-pet-breed"
+              catalog={species}
+              species={form.species}
               value={form.breed}
-              onChange={(e) => setForm((f) => ({ ...f, breed: e.target.value }))}
-              placeholder="Labrador, Siamés…"
+              onChange={(v) => setForm((f) => ({ ...f, breed: v }))}
+              onSpeciesChange={(v) => setForm((f) => ({ ...f, species: v }))}
             />
           </div>
           <div className={s.formField}>

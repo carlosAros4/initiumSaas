@@ -222,6 +222,24 @@ INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, acc
             'global',
             750, true);
 
+        -- =====================================================================
+        -- NIVEL 2 — [especies y razas] [global] (mantenedor del catálogo, solo veterinarias)
+        -- =====================================================================
+        INSERT INTO "CONFIG_MAIN".access_rule (access_key, description, parent_rule_id) VALUES
+            ('species', 'Mantenedor de especies y razas', NULL);
+
+        INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, access_id, scope_type, "order", active) VALUES
+            ( 'species', 'species', 'Especies y Razas', 'species',
+            (SELECT id FROM "CONFIG_MAIN".page_type WHERE name = 'module'),
+            (SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'settings'),
+            (SELECT id FROM "CONFIG_MAIN".access_rule WHERE access_key = 'species'),
+            'global',
+            760, true);
+
+        INSERT INTO "CONFIG_MAIN".page_company_type (page_id, company_type_id) VALUES
+        ((SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'species'), (SELECT id FROM "CONFIG_MAIN".company_type WHERE key = 'VETERINARY'));
+
+
 -- =====================================================================
 -- NIVEL 1 — VENTAS (label contenedor)
 -- =====================================================================
