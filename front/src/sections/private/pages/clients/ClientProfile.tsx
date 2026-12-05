@@ -191,8 +191,8 @@ export default function ClientProfile({ client, onBack, onUpdated }: ClientProfi
                 </select>
               </div>
             </div>
-            <ButtonInitium size="sm" onClick={() => setPetOpen(true)}>
-              <AddIcon fontSize="small" /> Nueva mascota
+            <ButtonInitium className={s.newpets} size="sm" onClick={() => setPetOpen(true)}>
+              <AddIcon fontSize="small" /> Nueva mascotas
             </ButtonInitium>
           </div>
         </div>
