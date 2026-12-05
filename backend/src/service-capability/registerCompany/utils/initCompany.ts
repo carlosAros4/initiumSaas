@@ -171,6 +171,30 @@ CREATE INDEX idx_client_name ON "__SCHEMA__".client (first_name, last_name);
 CREATE INDEX idx_client_rut ON "__SCHEMA__".client (rut);
 
 -- =========================================
+-- TABLE: site_design (diseño del sitio: colores, una sola fila por empresa)
+-- =========================================
+CREATE TABLE "__SCHEMA__".site_design (
+    id          SMALLINT PRIMARY KEY DEFAULT 1,
+    preset      VARCHAR(20) NOT NULL DEFAULT 'default',
+    colors      JSONB NOT NULL,
+    created_at  TIMESTAMP NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMP NOT NULL DEFAULT NOW(),
+    CONSTRAINT ck_site_design_single_row CHECK (id = 1)
+);
+
+-- =========================================
+-- TABLE: site_design_palette (plantillas de colores con nombre propio)
+-- =========================================
+CREATE TABLE "__SCHEMA__".site_design_palette (
+    id          SERIAL PRIMARY KEY,
+    name        VARCHAR(60) NOT NULL,
+    colors      JSONB NOT NULL,
+    created_at  TIMESTAMP NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMP NOT NULL DEFAULT NOW()
+);
+CREATE UNIQUE INDEX uq_site_design_palette_name ON "__SCHEMA__".site_design_palette (lower(name));
+
+-- =========================================
 -- INSERTS INICIALES
 -- =========================================
 

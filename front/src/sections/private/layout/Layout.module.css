@@ -7,12 +7,14 @@
   grid-template-columns: 220px 1fr;
   grid-template-rows: 56px 1fr;
   overflow: hidden;
+  /* Mismo fondo que cabecera y contenido: se ve detrás de la esquina redondeada del menú */
+  background: var(--color-bg-page, var(--color-bg-subtle));
 }
 
 .content {
   grid-area: content;
   overflow-y: auto;
-  background: #f9fafb;
+  background: var(--color-bg-page, var(--color-bg-subtle));
   padding: 32px;
 }
 

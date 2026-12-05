@@ -15,13 +15,13 @@
   margin: 0 0 0.25rem;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #1e1b4b;
+  color: var(--color-text);
 }
 
 .subtitle {
   margin: 0;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 /* ── Toolbar / búsqueda ── */
@@ -51,7 +51,7 @@
 .searchInput {
   width: 100%;
   padding: 0.6rem 0.75rem 0.6rem 2.2rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md, 10px);
   font-size: 0.9rem;
   outline: none;
@@ -60,7 +60,7 @@
 }
 
 .searchInput:focus {
-  border-color: var(--color-primary, #6d28d9);
+  border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
 }
 
@@ -77,8 +77,8 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.85rem 1.1rem;
-  background: #fff;
-  border: 1px solid #eef0f4;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md, 10px);
   transition: border-color 0.15s, box-shadow 0.15s;
   cursor: pointer;
@@ -86,16 +86,16 @@
 }
 
 .card:hover {
-  border-color: #e0d7f7;
+  border-color: var(--color-primary-border);
   box-shadow: 0 2px 10px rgba(109, 40, 217, 0.06);
 }
 
 .card:hover .cardName {
-  color: var(--color-primary, #6d28d9);
+  color: var(--color-primary);
 }
 
 .card:focus-visible {
-  border-color: var(--color-primary, #6d28d9);
+  border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.18);
 }
 
@@ -109,14 +109,14 @@
 .cardArrow {
   flex-shrink: 0;
   font-size: 1.4rem;
-  color: #c4b5e8;
+  color: var(--color-primary-border);
   line-height: 1;
 }
 
 .cardName {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text);
 }
 
 .cardDetail {
@@ -124,7 +124,7 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .detailIcon {
@@ -136,9 +136,9 @@
 .empty {
   padding: 2.5rem 1rem;
   text-align: center;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   font-size: 0.9rem;
-  border: 1px dashed #e5e7eb;
+  border: 1px dashed var(--color-border);
   border-radius: var(--radius-md, 10px);
 }
 
@@ -165,13 +165,13 @@
 .label {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #4b5563;
+  color: var(--color-text-muted);
 }
 
 .input {
   width: 100%;
   padding: 0.55rem 0.7rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md, 10px);
   font-size: 0.88rem;
   outline: none;
@@ -180,14 +180,14 @@
 }
 
 .input:focus {
-  border-color: var(--color-primary, #6d28d9);
+  border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
 }
 
 .error {
   margin: 0;
   font-size: 0.82rem;
-  color: #dc2626;
+  color: var(--color-danger);
 }
 
 .modalActions {
@@ -205,7 +205,7 @@
 .confirmText {
   margin: 0 0 1.25rem;
   font-size: 0.9rem;
-  color: #4b5563;
+  color: var(--color-text-muted);
   line-height: 1.5;
 }
 

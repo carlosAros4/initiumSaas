@@ -10,7 +10,7 @@
 
 .userName {
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text);
 }
 .alert{
   margin: 20px 0;
@@ -18,7 +18,7 @@
 
 .userEmail {
   font-size: 0.78rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
 }
 
 /* Badges */
@@ -36,8 +36,8 @@
 }
 
 .badgeInactive {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
 }
 
 /* Profile tags */
@@ -49,8 +49,8 @@
 
 .profileTag {
   display: inline-block;
-  background: #ede9fe;
-  color: var(--color-primary, #6d28d9);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
   font-size: 0.72rem;
@@ -59,13 +59,13 @@
 
 /* Botón danger (eliminar) */
 .btnDanger {
-  color: #dc2626;
-  border-color: #dc2626;
+  color: var(--color-danger);
+  border-color: var(--color-danger);
 }
 
 .btnDanger:hover {
-  background: #fef2f2 !important;
-  border-color: #b91c1c;
-  color: #b91c1c;
+  background: var(--color-danger-bg) !important;
+  border-color: var(--color-danger-text);
+  color: var(--color-danger-text);
   box-shadow: 0 2px 8px rgba(220, 38, 38, 0.15);
 }

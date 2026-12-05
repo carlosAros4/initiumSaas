@@ -8,13 +8,13 @@
   margin: 0;
   font-size: 1.4rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--color-text);
 }
 
 .subtitle {
   margin: 0 0 1rem;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
   max-width: 640px;
 }
 
@@ -36,12 +36,12 @@
   margin: 0;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text);
 }
 
 .searchInput {
   padding: 0.55rem 0.85rem;
-  border: 1.5px solid #e5e7eb;
+  border: 1.5px solid var(--color-border);
   border-radius: 8px;
   font-size: 0.9rem;
   min-width: 260px;
@@ -50,7 +50,7 @@
 
 .searchInput:focus {
   outline: none;
-  border-color: var(--color-primary, #6d28d9);
+  border-color: var(--color-primary);
 }
 
 .list {
@@ -64,14 +64,14 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.25rem;
-  border: 1.5px solid #e5e7eb;
+  border: 1.5px solid var(--color-border);
   border-radius: 10px;
   cursor: pointer;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .card:hover {
-  border-color: var(--color-primary, #6d28d9);
+  border-color: var(--color-primary);
   box-shadow: 0 2px 8px rgba(109, 40, 217, 0.08);
 }
 
@@ -85,12 +85,12 @@
 .cardName {
   font-weight: 600;
   font-size: 0.95rem;
-  color: #1f2937;
+  color: var(--color-text);
 }
 
 .cardDetail {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .actionBtn {
@@ -104,15 +104,15 @@
 }
 
 .actionBtn:hover {
-  background: #f3f4f6;
+  background: var(--color-bg-muted);
 }
 
 .emptyState {
   padding: 1.5rem;
   text-align: center;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   font-size: 0.9rem;
-  border: 1px dashed #e5e7eb;
+  border: 1px dashed var(--color-border);
   border-radius: 10px;
 }
 
@@ -126,18 +126,18 @@
 
 .backBtn {
   background: none;
-  border: 1.5px solid #e5e7eb;
+  border: 1.5px solid var(--color-border);
   border-radius: 8px;
   padding: 0.45rem 0.8rem;
   cursor: pointer;
   font-size: 0.85rem;
-  color: #374151;
+  color: var(--color-text);
   transition: border-color 0.15s, background 0.15s;
 }
 
 .backBtn:hover {
-  border-color: var(--color-primary, #6d28d9);
-  background: #f9fafb;
+  border-color: var(--color-primary);
+  background: var(--color-bg-subtle);
 }
 
 .editorUser {
@@ -153,8 +153,8 @@
 }
 
 .pageCard {
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 1.1rem 1.25rem;
   display: flex;
@@ -166,15 +166,15 @@
   margin: 0 0 0.25rem;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #374151;
-  border-bottom: 1px solid #e5e7eb;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
   padding-bottom: 0.5rem;
 }
 
 .requiredNote {
   margin: 0 0 0.5rem;
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-style: italic;
 }
 
@@ -190,7 +190,7 @@
   gap: 0.5rem;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text);
   cursor: pointer;
 }
 
@@ -206,7 +206,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.82rem;
-  color: #4b5563;
+  color: var(--color-text-muted);
   cursor: pointer;
 }
 

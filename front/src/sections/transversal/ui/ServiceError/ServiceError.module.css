@@ -23,26 +23,26 @@
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
-  background: #fef2f2;
+  background: var(--color-danger-bg);
 }
 
 .icon {
   width: 2rem;
   height: 2rem;
-  color: #dc2626;
+  color: var(--color-danger);
 }
 
 /* ── Texto ── */
 .title {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--color-text);
   margin: 0;
 }
 
 .message {
   font-size: 0.875rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
   max-width: 320px;
   margin: 0;
   line-height: 1.5;
@@ -55,7 +55,7 @@
   font-size: 0.875rem;
   font-weight: 600;
   color: #fff;
-  background: var(--color-primary, #6d28d9);
+  background: var(--color-primary);
   border: none;
   border-radius: var(--radius-md, 8px);
   cursor: pointer;
@@ -63,7 +63,7 @@
 }
 
 .retryBtn:hover {
-  background: #5b21b6;
+  background: var(--color-primary-hover);
 }
 
 .retryBtn:active {
@@ -71,6 +71,6 @@
 }
 
 .retryBtn:focus-visible {
-  outline: 2px solid var(--color-primary, #6d28d9);
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }

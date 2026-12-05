@@ -29,6 +29,11 @@ import { DoctorSignatureService } from './service/doctor-signature.service';
 import { DOCTORSIGNATURE_REPOSITORY } from './types/interfaces/doctorSignature.repository';
 import { DoctorSignatureRepositoryImpl } from './implements/doctor-signature.repository.impl';
 
+import { SiteDesignController } from './controllers/site-design.controller';
+import { SiteDesignService } from './service/site-design.service';
+import { SITE_DESIGN_REPOSITORY } from './types/interfaces/site-design.repository';
+import { SiteDesignRepositoryImpl } from './implements/site-design.repository.impl';
+
 @Module({
   controllers: [
     UsersController,
@@ -36,7 +41,8 @@ import { DoctorSignatureRepositoryImpl } from './implements/doctor-signature.rep
     BranchesController,
     GlobalAccessController,
     PrescriptionController,
-    DoctorSignatureController
+    DoctorSignatureController,
+    SiteDesignController,
   ],
   providers: [
     UsersService,
@@ -46,12 +52,14 @@ import { DoctorSignatureRepositoryImpl } from './implements/doctor-signature.rep
     PrescriptionService,
     DocumentGenerator,
     DoctorSignatureService,
+    SiteDesignService,
     { provide: USERS_REPOSITORY, useClass: UsersRepositoryImpl },
     { provide: PROFILES_REPOSITORY, useClass: ProfilesRepositoryImpl },
     { provide: BRANCHES_REPOSITORY, useClass: BranchesRepositoryImpl },
     { provide: GLOBAL_ACCESS_REPOSITORY, useClass: GlobalAccessRepositoryImpl },
     { provide: PRESCRIPTION_REPOSITORY, useClass: PrescriptionRepositoryImpl },
     { provide: DOCTORSIGNATURE_REPOSITORY, useClass: DoctorSignatureRepositoryImpl },
+    { provide: SITE_DESIGN_REPOSITORY, useClass: SiteDesignRepositoryImpl },
   ],
 })
 export class SettingsModule {}

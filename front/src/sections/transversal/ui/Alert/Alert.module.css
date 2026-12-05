@@ -59,9 +59,9 @@
 
 /* error */
 .error {
-  background: #fef2f2;
+  background: var(--color-danger-bg);
   border-color: #fca5a5;
-  color: #991b1b;
+  color: var(--color-danger-text);
 }
 
 /* success */

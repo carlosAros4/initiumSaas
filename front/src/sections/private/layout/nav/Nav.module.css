@@ -3,8 +3,8 @@
   display: flex;
   flex-direction: column;
   width: 220px;
-  background: #111827;
-  color: #d1d5db;
+  background: var(--color-sidebar, #111827);
+  color: var(--color-sidebar-text-muted, var(--color-border-strong));
   height: 100vh;
   overflow-y: auto;
   overflow-x: hidden;
@@ -18,7 +18,7 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
-  border-bottom: 1px solid #1f2937;
+  border-bottom: 1px solid var(--color-sidebar-hover, #1f2937);
   background: transparent;
   padding-right: 50px;
 }
@@ -41,8 +41,8 @@
 .logoMark {
   width: 36px;
   height: 36px;
-  background: #6d28d9;
-  color: #fff;
+  background: var(--color-secondary, var(--color-primary));
+  color: var(--color-secondary-contrast, #fff);
   font-size: 1.1rem;
   font-weight: 800;
   border-radius: 8px;
@@ -55,7 +55,7 @@
 .logoText {
   font-size: 1rem;
   font-weight: 700;
-  color: #f9fafb;
+  color: var(--color-sidebar-text, #fff);
   letter-spacing: 0.01em;
 }
 
@@ -64,13 +64,13 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: #9ca3af;
+  color: var(--color-sidebar-text-muted, var(--color-text-muted));
   padding: 4px;
   border-radius: 4px;
 }
 
 .closeBtn:hover {
-  color: #f9fafb;
+  color: var(--color-sidebar-text, #fff);
 }
 
 /* Lista */
@@ -103,7 +103,7 @@
   justify-content: space-between;
   gap: 10px;
   padding: 12px 16px;
-  color: #ffffff;
+  color: var(--color-sidebar-text, #fff);
   text-decoration: none;
   font-size: 1rem;
   font-weight: 400;
@@ -118,13 +118,13 @@
 }
 
 .link:hover {
-  background: #1f2937;
-  color: #ffffff;
+  background: var(--color-sidebar-hover, #1f2937);
+  color: var(--color-sidebar-text, #fff);
 }
 
 .link.active {
-  background: #1f2937;
-  color: #fff;
+  background: var(--color-sidebar-hover, #1f2937);
+  color: var(--color-sidebar-text, #fff);
   font-weight: 600;
 }
 
@@ -142,7 +142,7 @@
   background: none;
   border: none;
   cursor: pointer;
-  color: #ffffff;
+  color: var(--color-sidebar-text, #fff);
   font-size: 1rem;
   font-weight: 400;
   padding: 12px 16px;
@@ -154,8 +154,8 @@
 }
 
 .labelBtn:hover {
-  background: #1f2937;
-  color: #ffffff;
+  background: var(--color-sidebar-hover, #1f2937);
+  color: var(--color-sidebar-text, #fff);
 }
 
 .labelText {
@@ -166,20 +166,20 @@
   margin-left: auto;
   display: flex;
   align-items: center;
-  color: #9ca3af;
+  color: var(--color-sidebar-text-muted, var(--color-text-muted));
 }
 
 .icon {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  color: #9ca3af;
+  color: var(--color-sidebar-text-muted, var(--color-text-muted));
 }
 
 .link:hover .chevronWrap,
 .link.active .chevronWrap,
 .labelBtn:hover .chevronWrap {
-  color: #ffffff;
+  color: var(--color-sidebar-text, #fff);
 }
 
 /* Mobile */

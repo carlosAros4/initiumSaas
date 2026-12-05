@@ -41,14 +41,14 @@
   font-size: 1.5rem;
   font-weight: 700;
   text-align: center;
-  color: #1e1b4b;
+  color: var(--color-text);
 }
 
 .subtitle {
   margin: 0 0 1.5rem;
   font-size: 0.9rem;
   text-align: center;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .branchList {
@@ -65,20 +65,20 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.85rem 1rem;
-  border: 2px solid #e5e7eb;
+  border: 2px solid var(--color-border);
   border-radius: 10px;
   cursor: pointer;
   transition: all 0.15s;
 }
 
 .branchItem:hover {
-  border-color: var(--color-primary, #6d28d9);
-  background: #faf5ff;
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
 }
 
 .branchItemActive {
-  border-color: var(--color-primary, #6d28d9);
-  background: #f5f3ff;
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
   box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1);
 }
 
@@ -91,12 +91,12 @@
 .branchName {
   font-weight: 600;
   font-size: 0.95rem;
-  color: #1f2937;
+  color: var(--color-text);
 }
 
 .branchAddress {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin-top: 0.15rem;
 }
 
@@ -121,21 +121,21 @@
   gap: 0.75rem;
   margin-bottom: 1.5rem;
   padding: 0.75rem 1rem;
-  background: #f9fafb;
+  background: var(--color-bg-subtle);
   border-radius: 10px;
-  border: 1px solid #f3f4f6;
+  border: 1px solid var(--color-border);
 }
 
 .favoriteCheck input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: var(--color-primary, #6d28d9);
+  accent-color: var(--color-primary);
   cursor: pointer;
 }
 
 .favoriteCheck label {
   font-size: 0.9rem;
-  color: #4b5563;
+  color: var(--color-text-muted);
   cursor: pointer;
 }
 

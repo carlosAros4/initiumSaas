@@ -39,7 +39,7 @@
   height: 30px;
   border: 1px solid var(--gray-200);
   border-radius: var(--radius-sm, 6px);
-  background: var(--color-bg, #fff);
+  background: var(--color-bg);
   color: var(--gray-500);
   cursor: pointer;
   transition: background 0.15s, color 0.15s;

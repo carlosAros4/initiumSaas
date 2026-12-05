@@ -7,8 +7,8 @@
 .card {
   width: 100%;
   max-width: 540px;
-  background: #fff;
-  border: 1px solid #e5e7eb;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
   padding: 2.5rem 2rem;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
@@ -22,13 +22,13 @@
 .cardTitle {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-text);
   margin: 0 0 0.4rem 0;
 }
 
 .cardDesc {
   font-size: 0.85rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin: 0 0 2rem 0;
   line-height: 1.5;
 }
@@ -54,8 +54,8 @@
   gap: 0.5rem;
   padding: 0.65rem 1rem;
   border-radius: 8px;
-  background: #fef2f2;
-  color: #991b1b;
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
   font-size: 0.82rem;
   font-weight: 500;
   margin-bottom: 1.5rem;
@@ -87,34 +87,34 @@
 .fieldLabel {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--color-text);
 }
 
 .fieldHint {
   font-size: 0.72rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
 }
 
 .fieldInput {
   width: 100%;
-  border: 1.5px solid #e5e7eb;
+  border: 1.5px solid var(--color-border);
   border-radius: 10px;
   padding: 0.75rem 1rem;
   font-size: 0.95rem;
-  color: #1f2937;
-  background: #fafafa;
+  color: var(--color-text);
+  background: var(--color-bg-subtle);
   box-sizing: border-box;
   transition: border-color 0.15s, background 0.15s;
 }
 
 .fieldInput:focus {
   outline: none;
-  border-color: var(--color-primary, #6d28d9);
-  background: #fff;
+  border-color: var(--color-primary);
+  background: var(--color-bg);
 }
 
 .fieldInput::placeholder {
-  color: #c4c9d4;
+  color: var(--color-border-strong);
 }
 
 /* Edit slug button */
@@ -122,7 +122,7 @@
   border: none;
   background: none;
   font-size: 0.75rem;
-  color: var(--color-primary, #6d28d9);
+  color: var(--color-primary);
   font-weight: 600;
   cursor: pointer;
   padding: 0;
@@ -136,16 +136,16 @@
 .urlBox {
   display: flex;
   align-items: center;
-  border: 1.5px solid #e5e7eb;
+  border: 1.5px solid var(--color-border);
   border-radius: 10px;
-  background: #fafafa;
+  background: var(--color-bg-subtle);
   overflow: hidden;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .urlBox:focus-within {
-  border-color: var(--color-primary, #6d28d9);
-  background: #fff;
+  border-color: var(--color-primary);
+  background: var(--color-bg);
 }
 
 .urlBoxValid {
@@ -155,9 +155,9 @@
 .urlDomain {
   padding: 0.75rem 0.6rem 0.75rem 1rem;
   font-size: 0.85rem;
-  color: #9ca3af;
-  background: #f3f4f6;
-  border-right: 1px solid #e5e7eb;
+  color: var(--color-text-muted);
+  background: var(--color-bg-muted);
+  border-right: 1px solid var(--color-border);
   white-space: nowrap;
   user-select: none;
   font-weight: 500;
@@ -168,14 +168,14 @@
   border: none;
   padding: 0.75rem 0.75rem;
   font-size: 0.95rem;
-  color: #1f2937;
+  color: var(--color-text);
   background: transparent;
   outline: none;
   font-weight: 500;
 }
 
 .urlSlug::placeholder {
-  color: #c4c9d4;
+  color: var(--color-border-strong);
   font-weight: 400;
 }
 
@@ -199,21 +199,21 @@
   justify-content: space-between;
   padding: 1rem 0;
   margin-bottom: 1.5rem;
-  border-top: 1px solid #f3f4f6;
-  border-bottom: 1px solid #f3f4f6;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .toggleLabel {
   display: block;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text);
 }
 
 .toggleDesc {
   display: block;
   font-size: 0.75rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   margin-top: 0.15rem;
 }
 
@@ -223,14 +223,14 @@
   height: 24px;
   border-radius: 999px;
   border: none;
-  background: #d1d5db;
+  background: var(--color-border-strong);
   cursor: pointer;
   transition: background 0.2s;
   padding: 0;
 }
 
 .toggleOn {
-  background: var(--color-primary, #6d28d9);
+  background: var(--color-primary);
 }
 
 .toggleThumb {
@@ -240,7 +240,7 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--color-bg);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
   transition: transform 0.2s;
 }
@@ -258,7 +258,7 @@
   display: block;
   font-size: 0.72rem;
   font-weight: 600;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 0.5rem;
@@ -270,19 +270,19 @@
   gap: 0.25rem;
   padding: 1rem 1.25rem;
   border-radius: 10px;
-  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary-light) 100%);
   border: 1px solid #ddd6fe;
 }
 
 .previewName {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #4c1d95;
+  color: var(--color-primary-hover);
 }
 
 .previewUrl {
   font-size: 0.8rem;
-  color: #7c3aed;
+  color: var(--color-primary);
   font-weight: 500;
 }
 
@@ -292,7 +292,7 @@
   padding: 0.8rem;
   border: none;
   border-radius: 10px;
-  background: var(--color-primary, #6d28d9);
+  background: var(--color-primary);
   color: #fff;
   font-size: 0.92rem;
   font-weight: 600;

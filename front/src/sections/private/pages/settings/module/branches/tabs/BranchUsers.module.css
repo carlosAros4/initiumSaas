@@ -22,7 +22,7 @@
   margin: 0;
   font-size: 1rem;
   font-weight: 500;
-  color: #374151;
+  color: var(--color-text);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -38,8 +38,8 @@
 }
 
 .addUserPanel {
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   padding: 1.25rem;
   display: flex;
@@ -51,7 +51,7 @@
   margin: 0;
   font-size: 0.9rem;
   font-weight: 600;
-  color: #374151;
+  color: var(--color-text);
 }
 
 .userPickerList {
@@ -67,9 +67,9 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.6rem 0.75rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--color-bg);
 }
 
 .userPickerInfo {
@@ -80,24 +80,24 @@
 .userPickerName {
   font-weight: 500;
   font-size: 0.85rem;
-  color: #1f2937;
+  color: var(--color-text);
 }
 
 .userPickerDetail {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .emptyText {
   font-size: 0.85rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   text-align: center;
   padding: 1rem;
 }
 
 .searchInput {
   padding: 0.65rem 1rem;
-  border: 1.5px solid #e5e7eb;
+  border: 1.5px solid var(--color-border);
   border-radius: 8px;
   font-size: 0.9rem;
   width: 100%;
@@ -106,13 +106,13 @@
 
 .searchInput:focus {
   outline: none;
-  border-color: var(--color-primary, #6d28d9);
+  border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.08);
 }
 
 .countText {
   font-size: 0.8rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   text-align: right;
   margin-top: 0.5rem;
 }
@@ -128,23 +128,23 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.85rem 1rem;
-  border: 1.5px solid #e5e7eb;
+  border: 1.5px solid var(--color-border);
   border-radius: 10px;
   transition: border-color 0.15s;
 }
 
 .userCard:hover {
-  border-color: #d1d5db;
+  border-color: var(--color-border-strong);
 }
 
 .userInactive {
   opacity: 0.5;
-  background: #f9fafb;
+  background: var(--color-bg-subtle);
 }
 
 .userBlocked {
-  border-color: #fecaca;
-  background: #fef2f2;
+  border-color: var(--color-danger-bg);
+  background: var(--color-danger-bg);
 }
 
 .userInfo {
@@ -156,12 +156,12 @@
 .userName {
   font-weight: 600;
   font-size: 0.9rem;
-  color: #1f2937;
+  color: var(--color-text);
 }
 
 .userDetail {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .badges {
@@ -181,8 +181,8 @@
 
 .blockedBadge {
   font-size: 0.65rem;
-  background: #fee2e2;
-  color: #dc2626;
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
   font-weight: 600;
@@ -190,8 +190,8 @@
 
 .removedBadge {
   font-size: 0.65rem;
-  background: #f3f4f6;
-  color: #6b7280;
+  background: var(--color-bg-muted);
+  color: var(--color-text-muted);
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
   font-weight: 600;
@@ -204,7 +204,7 @@
 
 .actionBtn {
   background: none;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   cursor: pointer;
   font-size: 0.9rem;
   padding: 0.35rem 0.5rem;
@@ -213,8 +213,8 @@
 }
 
 .actionBtn:hover {
-  background: #f3f4f6;
-  border-color: #d1d5db;
+  background: var(--color-bg-muted);
+  border-color: var(--color-border-strong);
 }
 
 .actionBtn:disabled {
@@ -223,8 +223,8 @@
 }
 
 .actionBtnDanger:hover {
-  background: #fef2f2;
-  border-color: #fecaca;
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger-bg);
 }
 
 .actionBtnSuccess:hover {

@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
 import Headers from './headers/Headers'
 import Nav from './nav/Nav'
@@ -7,11 +7,33 @@ import { useInactivity } from '../../../hooks/useInactivity'
 import InactivityModal from './utilitatios/InactivityModal/InactivityModal'
 import { useAuth } from '../../../context/login/AuthContext'
 import { useCallApi } from '../../../hooks/useCallApi'
+import { applySiteDesign, clearSiteDesign, type SiteDesign } from '../../../utils/siteDesign'
 
 export const Layout = () => {
   const [menuOpen, setMenuOpen] = useState(false)
   const { logout } = useAuth()
   const { fetcher } = useCallApi()
+
+  // Diseño del sitio (colores de la empresa): se aplica como variables CSS globales
+  useEffect(() => {
+    let active = true;
+    fetcher<SiteDesign>({
+      clientType: 'InitiumSaaS-Private',
+      path: 'settings/site-design',
+      method: 'GET',
+    })
+      .then((design) => {
+        if (active && design?.colors) applySiteDesign(design.colors);
+      })
+      .catch(() => {
+        // Sin diseño o con error se mantienen los colores por defecto de index.css
+      });
+    return () => {
+      active = false;
+      clearSiteDesign();
+    };
+    // fetcher no está memoizado: se carga solo al montar
+  }, []);
 
   const refreshToken = useCallback(async () => {
     await fetcher({

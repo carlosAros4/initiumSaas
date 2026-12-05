@@ -565,6 +565,159 @@
                 }
               },
               "response": []
+            },
+            {
+              "name": "Get site design",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/site-design",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "site-design"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Save site design",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"preset\": \"custom\",\n  \"colors\": {\n    \"primary\": \"#1D5C63\",\n    \"secondary\": \"#F7B538\",\n    \"accent\": \"#E3EFF4\",\n    \"error\": \"#DC2626\",\n    \"background\": \"#E3EFF4\",\n    \"surface\": \"#FFFFFF\",\n    \"text\": \"#0F2A2D\",\n    \"textMuted\": \"#5B7478\",\n    \"sidebar\": \"#1D5C63\"\n  }\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/site-design",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "site-design"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "List site design palettes",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/site-design/palettes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "site-design",
+                    "palettes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create site design palette",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Mi plantilla\",\n  \"colors\": {\n    \"primary\": \"#1D5C63\",\n    \"secondary\": \"#F7B538\",\n    \"accent\": \"#E3EFF4\",\n    \"error\": \"#DC2626\",\n    \"background\": \"#E3EFF4\",\n    \"surface\": \"#FFFFFF\",\n    \"text\": \"#0F2A2D\",\n    \"textMuted\": \"#5B7478\",\n    \"sidebar\": \"#1D5C63\"\n  }\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/site-design/palettes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "site-design",
+                    "palettes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Update site design palette",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Mi plantilla\",\n  \"colors\": {\n    \"primary\": \"#1D5C63\",\n    \"secondary\": \"#F7B538\",\n    \"accent\": \"#E3EFF4\",\n    \"error\": \"#DC2626\",\n    \"background\": \"#E3EFF4\",\n    \"surface\": \"#FFFFFF\",\n    \"text\": \"#0F2A2D\",\n    \"textMuted\": \"#5B7478\",\n    \"sidebar\": \"#1D5C63\"\n  }\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/site-design/palettes/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "site-design",
+                    "palettes",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete site design palette",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/site-design/palettes/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "site-design",
+                    "palettes",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
             }
           ]
         },

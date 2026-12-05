@@ -15,12 +15,12 @@
 .title {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--color-text);
   margin: 0;
 }
 
 .btnPrimary {
-  background: var(--color-primary, #6d28d9);
+  background: var(--color-primary);
   color: #fff;
   border: none;
   border-radius: 8px;
@@ -43,10 +43,10 @@
 }
 
 .card {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
   padding: 1.25rem;
-  background: #fff;
+  background: var(--color-bg);
   transition: box-shadow 0.15s;
 }
 
@@ -64,7 +64,7 @@
 .cardName {
   font-size: 1rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text);
   margin: 0;
 }
 
@@ -74,13 +74,13 @@
   border-radius: 99px;
   font-size: 0.7rem;
   font-weight: 600;
-  background: #ede9fe;
-  color: var(--color-primary, #6d28d9);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
 }
 
 .cardDescription {
   font-size: 0.82rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
   margin: 0 0 0.85rem 0;
   line-height: 1.4;
 }
@@ -93,8 +93,8 @@
 }
 
 .permTag {
-  background: #f3f4f6;
-  color: #374151;
+  background: var(--color-bg-muted);
+  color: var(--color-text);
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
   font-size: 0.72rem;
@@ -105,13 +105,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid var(--color-border);
   padding-top: 0.75rem;
 }
 
 .cardUsers {
   font-size: 0.78rem;
-  color: #9ca3af;
+  color: var(--color-text-muted);
 }
 
 .cardActions {
@@ -120,27 +120,27 @@
 }
 
 .btnSmall {
-  border: 1px solid #e5e7eb;
-  background: #fff;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
   border-radius: 5px;
   padding: 0.3rem 0.6rem;
   font-size: 0.75rem;
   cursor: pointer;
-  color: #374151;
+  color: var(--color-text);
   transition: background 0.15s;
 }
 
 .btnSmall:hover {
-  background: #f3f4f6;
+  background: var(--color-bg-muted);
 }
 
 .btnDanger {
-  color: #dc2626;
-  border-color: #fecaca;
+  color: var(--color-danger);
+  border-color: var(--color-danger-bg);
 }
 
 .btnDanger:hover {
-  background: #fef2f2;
+  background: var(--color-danger-bg);
 }
 
 /* Modal */
@@ -155,7 +155,7 @@
 }
 
 .modal {
-  background: #fff;
+  background: var(--color-bg);
   border-radius: 12px;
   padding: 2rem;
   width: 100%;
@@ -167,7 +167,7 @@
   font-size: 1.15rem;
   font-weight: 700;
   margin: 0 0 1.25rem 0;
-  color: #1f2937;
+  color: var(--color-text);
 }
 
 .formGroup {
@@ -178,18 +178,18 @@
   display: block;
   font-size: 0.8rem;
   font-weight: 500;
-  color: #374151;
+  color: var(--color-text);
   margin-bottom: 0.25rem;
 }
 
 .formGroup input,
 .formGroup textarea {
   width: 100%;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border-strong);
   border-radius: 6px;
   padding: 0.5rem 0.75rem;
   font-size: 0.9rem;
-  color: #1f2937;
+  color: var(--color-text);
   box-sizing: border-box;
   font-family: inherit;
 }
@@ -202,7 +202,7 @@
 .formGroup input:focus,
 .formGroup textarea:focus {
   outline: none;
-  border-color: var(--color-primary, #6d28d9);
+  border-color: var(--color-primary);
   box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.15);
 }
 
@@ -217,13 +217,13 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.82rem;
-  color: #374151;
+  color: var(--color-text);
   cursor: pointer;
 }
 
 .checkboxLabel input[type="checkbox"] {
   width: auto;
-  accent-color: var(--color-primary, #6d28d9);
+  accent-color: var(--color-primary);
 }
 
 .modalActions {
@@ -234,23 +234,23 @@
 }
 
 .btnCancel {
-  border: 1px solid #e5e7eb;
-  background: #fff;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
   border-radius: 6px;
   padding: 0.5rem 1rem;
   font-size: 0.85rem;
   cursor: pointer;
-  color: #374151;
+  color: var(--color-text);
 }
 
 .btnCancel:hover {
-  background: #f3f4f6;
+  background: var(--color-bg-muted);
 }
 
 .fieldError {
   display: block;
   font-size: 0.75rem;
-  color: #dc2626;
+  color: var(--color-danger);
   margin-top: 0.25rem;
 }
 
@@ -258,7 +258,7 @@
 .rulesTree {
   max-height: 280px;
   overflow-y: auto;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 0.75rem;
   display: flex;
@@ -269,9 +269,9 @@
 .emptyRules {
   margin: 0;
   padding: 0.75rem;
-  border: 1px dashed #e5e7eb;
+  border: 1px dashed var(--color-border);
   border-radius: 8px;
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-size: 0.85rem;
   font-style: italic;
 }
@@ -293,7 +293,7 @@
   border: none;
   cursor: pointer;
   font-size: 0.85rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
   padding: 0;
   width: 1.2rem;
   display: flex;
@@ -302,7 +302,7 @@
 }
 
 .expandBtn:hover {
-  color: var(--color-primary, #6d28d9);
+  color: var(--color-primary);
 }
 
 .ruleCheckLabel {
@@ -311,12 +311,12 @@
   gap: 0.4rem;
   cursor: pointer;
   font-size: 0.82rem;
-  color: #374151;
+  color: var(--color-text);
 }
 
 .ruleCheckLabel input[type="checkbox"] {
   width: auto;
-  accent-color: var(--color-primary, #6d28d9);
+  accent-color: var(--color-primary);
   cursor: pointer;
 }
 
@@ -335,19 +335,19 @@
 /* Delete confirmation */
 .deleteText {
   font-size: 0.9rem;
-  color: #1f2937;
+  color: var(--color-text);
   margin: 0 0 0.5rem 0;
 }
 
 .deleteWarning {
   font-size: 0.8rem;
-  color: #dc2626;
+  color: var(--color-danger);
   margin: 0 0 1.5rem 0;
   line-height: 1.4;
 }
 
 .btnDangerFill {
-  background: #dc2626;
+  background: var(--color-danger);
 }
 
 .btnDangerFill:hover {

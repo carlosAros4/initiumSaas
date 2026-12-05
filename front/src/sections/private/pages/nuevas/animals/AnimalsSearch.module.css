@@ -12,13 +12,13 @@
   margin: 0 0 0.25rem;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #1e1b4b;
+  color: var(--color-text);
 }
 
 .subtitle {
   margin: 0;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 /* ── Toolbar ── */
@@ -50,7 +50,7 @@
 .searchInput {
   width: 100%;
   padding: 0.6rem 0.75rem 0.6rem 2.2rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md, 10px);
   font-size: 0.9rem;
   outline: none;
@@ -59,7 +59,7 @@
 }
 
 .searchInput:focus {
-  border-color: var(--color-primary, #6d28d9);
+  border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
 }
 
@@ -68,14 +68,14 @@
   display: inline-flex;
   gap: 0.25rem;
   padding: 0.2rem;
-  background: #f3f4f6;
+  background: var(--color-bg-muted);
   border-radius: 999px;
 }
 
 .modeTab {
   border: none;
   background: transparent;
-  color: #6b7280;
+  color: var(--color-text-muted);
   font-size: 0.82rem;
   font-weight: 600;
   padding: 0.4rem 0.9rem;
@@ -85,12 +85,12 @@
 }
 
 .modeTab:hover {
-  color: #1f2937;
+  color: var(--color-text);
 }
 
 .modeTabActive {
-  background: #fff;
-  color: var(--color-primary, #6d28d9);
+  background: var(--color-bg);
+  color: var(--color-primary);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
@@ -106,8 +106,8 @@
   align-items: center;
   gap: 0.9rem;
   padding: 0.85rem 1.1rem;
-  background: #fff;
-  border: 1px solid #eef0f4;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md, 10px);
   transition: border-color 0.15s, box-shadow 0.15s;
   cursor: pointer;
@@ -115,16 +115,16 @@
 }
 
 .card:hover {
-  border-color: #e0d7f7;
+  border-color: var(--color-primary-border);
   box-shadow: 0 2px 10px rgba(109, 40, 217, 0.06);
 }
 
 .card:hover .cardName {
-  color: var(--color-primary, #6d28d9);
+  color: var(--color-primary);
 }
 
 .card:focus-visible {
-  border-color: var(--color-primary, #6d28d9);
+  border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.18);
 }
 
@@ -137,8 +137,8 @@
   align-items: center;
   justify-content: center;
   font-size: 1.4rem;
-  background: linear-gradient(135deg, #ede9fe, #f3e8ff);
-  border: 1px solid #e0d7f7;
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary-light));
+  border: 1px solid var(--color-primary-border);
 }
 
 .cardInfo {
@@ -155,15 +155,15 @@
   gap: 0.5rem;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--color-text);
   flex-wrap: wrap;
 }
 
 .cardTag {
   font-size: 0.72rem;
   font-weight: 600;
-  color: #6b7280;
-  background: #f3f4f6;
+  color: var(--color-text-muted);
+  background: var(--color-bg-muted);
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
 }
@@ -173,7 +173,7 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--color-text-muted);
 }
 
 .detailIcon {
@@ -184,7 +184,7 @@
 .cardArrow {
   flex-shrink: 0;
   font-size: 1.4rem;
-  color: #c4b5e8;
+  color: var(--color-primary-border);
   line-height: 1;
 }
 
@@ -192,9 +192,9 @@
 .empty {
   padding: 2.5rem 1rem;
   text-align: center;
-  color: #9ca3af;
+  color: var(--color-text-muted);
   font-size: 0.9rem;
-  border: 1px dashed #e5e7eb;
+  border: 1px dashed var(--color-border);
   border-radius: var(--radius-md, 10px);
 }
 

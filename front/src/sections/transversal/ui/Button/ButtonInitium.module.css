@@ -43,7 +43,7 @@
 /* contained */
 .contained {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-primary-contrast, #fff);
   border-color: var(--color-primary);
   box-shadow: 0 2px 8px var(--color-primary-shadow);
 }
@@ -51,6 +51,34 @@
   background: var(--color-primary-hover);
   border-color: var(--color-primary-hover);
   box-shadow: 0 4px 16px var(--color-primary-shadow);
+  transform: translateY(-1px);
+}
+
+/* secondary */
+.secondary {
+  background: var(--color-secondary, var(--color-primary));
+  color: var(--color-secondary-contrast, #fff);
+  border-color: var(--color-secondary, var(--color-primary));
+  box-shadow: var(--shadow-sm);
+}
+.secondary:hover:not(.disabled) {
+  background: var(--color-secondary-hover, var(--color-primary-hover));
+  border-color: var(--color-secondary-hover, var(--color-primary-hover));
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* danger (error) */
+.danger {
+  background: var(--color-danger);
+  color: var(--color-danger-contrast, #fff);
+  border-color: var(--color-danger);
+  box-shadow: var(--shadow-sm);
+}
+.danger:hover:not(.disabled) {
+  background: var(--color-danger-hover, var(--color-danger));
+  border-color: var(--color-danger-hover, var(--color-danger));
+  box-shadow: var(--shadow-md);
   transform: translateY(-1px);
 }
 
@@ -80,9 +108,9 @@
 
 /* ── Disabled ── */
 .disabled {
-  background: #e5e7eb;
-  color: #9ca3af;
-  border-color: #e5e7eb;
+  background: var(--color-border);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
   cursor: not-allowed;
   box-shadow: none;
   pointer-events: none;

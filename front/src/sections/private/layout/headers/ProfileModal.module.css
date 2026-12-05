@@ -18,7 +18,7 @@
   display: block;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #dc2626;
+  color: var(--color-danger);
   margin-bottom: 4px;
 }
 
@@ -26,14 +26,14 @@
   display: block;
   font-size: 1rem;
   font-weight: 700;
-  color: #111827;
+  color: var(--color-text);
 }
 
 /* Menu items */
 .menuList {
   display: flex;
   flex-direction: column;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .menuItem {
@@ -44,17 +44,17 @@
   padding: 14px 20px;
   background: none;
   border: none;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid var(--color-border);
   cursor: pointer;
   font-size: 0.9rem;
-  color: #374151;
+  color: var(--color-text);
   font-weight: 400;
   text-align: left;
   transition: background 0.15s;
 }
 
 .menuItem:hover {
-  background: #f9fafb;
+  background: var(--color-bg-subtle);
 }
 
 .menuItem span {

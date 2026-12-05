@@ -208,6 +208,20 @@ INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, acc
         INSERT INTO "CONFIG_MAIN".page_company_type (page_id, company_type_id) VALUES
         ((select id from "CONFIG_MAIN".page  where slug ='doctor-signature'), (select id from "CONFIG_MAIN".company_type where "name" ='Clínica Veterinaria'));
 
+        -- =====================================================================
+        -- NIVEL 2 — [diseño de sitio] [global] (colores de toda la empresa)
+        -- =====================================================================
+        INSERT INTO "CONFIG_MAIN".access_rule (access_key, description, parent_rule_id) VALUES
+            ('site-design', 'Administración del diseño del sitio (colores)', NULL);
+
+        INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, access_id, scope_type, "order", active) VALUES
+            ( 'site-design', 'siteDesign', 'Diseño de Sitio', 'site-design',
+            (SELECT id FROM "CONFIG_MAIN".page_type WHERE name = 'module'),
+            (SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'settings'),
+            (SELECT id FROM "CONFIG_MAIN".access_rule WHERE access_key = 'site-design'),
+            'global',
+            750, true);
+
 -- =====================================================================
 -- NIVEL 1 — VENTAS (label contenedor)
 -- =====================================================================

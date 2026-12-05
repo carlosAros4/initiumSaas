@@ -27,6 +27,7 @@ home: lazy(() => import('../pages/nuevas/animals/AnimalsSearch')),
   branches: lazy(() => import('../pages/settings/module/branches/Branches')),
   globalAccess: lazy(() => import('../pages/settings/module/globalAccess/GlobalAccess')),
   prescriptionConfig: lazy(() => import('../pages/settings/module/prescription/Prescriptions')),
+  siteDesign: lazy(() => import('../pages/settings/module/siteDesign/SiteDesign')),
   doctorSignature: lazy(() =>import('../pages/settings/module/doctorSignature/DoctorSignature')),
   
 
