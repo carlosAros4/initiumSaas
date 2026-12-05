@@ -35,6 +35,12 @@ export class SiteDesignService {
     const saved = await this.repository.getSiteDesign();
     if (!saved) return { preset: 'default', colors: { ...SITE_DESIGN_DEFAULT } };
 
+    // Los presets se resuelven siempre con su paleta vigente (así un ajuste a la paleta aplica sin re-guardar).
+    if (Object.prototype.hasOwnProperty.call(SITE_DESIGN_PRESETS, saved.preset)) {
+      const preset = saved.preset as keyof typeof SITE_DESIGN_PRESETS;
+      return { preset, colors: { ...SITE_DESIGN_PRESETS[preset] } };
+    }
+
     // Completa con el predeterminado por si se agregan llaves nuevas en el futuro.
     return { preset: saved.preset, colors: { ...SITE_DESIGN_DEFAULT, ...saved.colors } };
   }

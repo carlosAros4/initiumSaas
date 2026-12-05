@@ -28,7 +28,7 @@ export const SITE_DESIGN_DEFAULT: SiteDesignColors = {
   secondary: '#F7B538',
   accent: '#E3EFF4',
   error: '#DC2626',
-  background: '#E3EFF4',
+  background: '#FFFFFF',
   surface: '#FFFFFF',
   text: '#0F2A2D',
   textMuted: '#5B7478',
