@@ -39,3 +39,18 @@ export function addMonths(date: string, months: number): string {
 export function isDue(date: string | null): boolean {
   return !!date && date.slice(0, 10) <= todayIso();
 }
+
+/** Fecha-hora local actual en formato YYYY-MM-DDTHH:mm (valor de inputs type="datetime-local") */
+export function nowLocalIso(): string {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mi = String(now.getMinutes()).padStart(2, '0');
+  return `${todayIso()}T${hh}:${mi}`;
+}
+
+/** YYYY-MM-DDTHH:mm → DD-MM-YYYY HH:mm; '—' si no hay valor */
+export function formatDateTime(value: string | null | undefined): string {
+  if (!value) return '—';
+  const time = value.slice(11, 16);
+  return time ? `${formatDate(value)} ${time}` : formatDate(value);
+}

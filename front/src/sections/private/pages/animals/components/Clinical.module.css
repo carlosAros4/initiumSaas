@@ -1,0 +1,196 @@
+/* Formularios y bloques de la historia clínica (consultas, hospitalizaciones, recetas, documentos) */
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Filas repetibles (exámenes, medicamentos de receta) */
+.repeatRow {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr auto;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.vitalsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+/* Formulario en línea dentro del detalle de hospitalización */
+.inlineForm {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  gap: 0.5rem;
+  align-items: end;
+  padding: 0.75rem;
+  border: 1px dashed var(--color-primary-border);
+  border-radius: var(--radius-md, 10px);
+  background: var(--color-primary-light);
+}
+
+.inlineFormMed {
+  grid-template-columns: 2fr 1fr 1fr 1.4fr 1.5fr auto;
+}
+
+.inlineField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.inlineField label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.rxCardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.rxOrigin {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.rxNotes {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  white-space: pre-wrap;
+}
+
+.successBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 0.5rem;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.successIcon {
+  color: var(--color-success);
+}
+
+/* Selector de archivo */
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.25rem 1rem;
+  border: 1.5px dashed var(--color-border-strong, var(--color-border));
+  border-radius: var(--radius-md, 10px);
+  background: var(--color-bg-muted, transparent);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.drop:hover,
+.dropActive {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.dropFile {
+  font-weight: 600;
+  color: var(--color-text);
+  word-break: break-all;
+}
+
+.hiddenInput {
+  display: none;
+}
+
+/* Botón de icono (descargar / eliminar) sin estilos de navegador */
+.iconAction {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.iconAction:hover:not(:disabled) {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.iconActionDanger:hover:not(:disabled) {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.iconAction:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.linkedList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.linkedItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  color: var(--color-text);
+}
+
+.linkedItem span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .repeatRow,
+  .vitalsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .inlineForm,
+  .inlineFormMed {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.inlineFormDischarge {
+  grid-template-columns: 1fr 2fr auto auto;
+}
+
+.selectFit {
+  min-width: 0;
+  width: 100%;
+}
+
+.preWrap {
+  white-space: pre-wrap;
+}

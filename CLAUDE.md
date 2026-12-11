@@ -27,7 +27,8 @@ initiumSaas/
 ├── database/
 │   ├── TABLAS_CONFIG_MAIN.sql    # DDL del schema global "CONFIG_MAIN"
 │   ├── INSERT_CONFIG_MAIN.sql    # seed: page_type, company_type, árbol de páginas y access_rules
-│   └── migrations/               # scripts incrementales (aplicar a tenants existentes)
+│   └── migrations/               # SOLO .sql incrementales para BD/tenants existentes (doc en docs/migraciones.md;
+│                                 #   generadores en backend/scripts/; lo de empresas nuevas va en initCompany.ts / typeVeretinaria.ts)
 └── docker-compose.yml            # db, redis, backend, nginx
 ```
 

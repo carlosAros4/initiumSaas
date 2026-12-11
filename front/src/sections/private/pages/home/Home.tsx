@@ -13,7 +13,6 @@ export const Home = () => {
         <div className={styles.bannerContent}>
           <h1 className={styles.bannerTitle}>
             ¡Bienvenido{cliente?.firstName ? `, ${cliente.firstName}` : ""}!
-            <span className={styles.mockBadge}>Esta página es un mock</span>
           </h1>
           <p className={styles.bannerSubtitle}>
             Bienvenido a  <strong>{companySelect?.name}</strong>. Aquí tienes

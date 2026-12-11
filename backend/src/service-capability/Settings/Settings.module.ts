@@ -34,6 +34,11 @@ import { SiteDesignService } from './service/site-design.service';
 import { SITE_DESIGN_REPOSITORY } from './types/interfaces/site-design.repository';
 import { SiteDesignRepositoryImpl } from './implements/site-design.repository.impl';
 
+import { WhatsAppConfigController } from './controllers/whatsapp-config.controller';
+import { WhatsAppConfigService } from './service/whatsapp-config.service';
+import { WHATSAPP_CONFIG_REPOSITORY } from './types/interfaces/whatsapp-config.repository';
+import { WhatsAppConfigRepositoryImpl } from './implements/whatsapp-config.repository.impl';
+
 @Module({
   controllers: [
     UsersController,
@@ -43,6 +48,7 @@ import { SiteDesignRepositoryImpl } from './implements/site-design.repository.im
     PrescriptionController,
     DoctorSignatureController,
     SiteDesignController,
+    WhatsAppConfigController,
   ],
   providers: [
     UsersService,
@@ -53,6 +59,7 @@ import { SiteDesignRepositoryImpl } from './implements/site-design.repository.im
     DocumentGenerator,
     DoctorSignatureService,
     SiteDesignService,
+    WhatsAppConfigService,
     { provide: USERS_REPOSITORY, useClass: UsersRepositoryImpl },
     { provide: PROFILES_REPOSITORY, useClass: ProfilesRepositoryImpl },
     { provide: BRANCHES_REPOSITORY, useClass: BranchesRepositoryImpl },
@@ -60,6 +67,7 @@ import { SiteDesignRepositoryImpl } from './implements/site-design.repository.im
     { provide: PRESCRIPTION_REPOSITORY, useClass: PrescriptionRepositoryImpl },
     { provide: DOCTORSIGNATURE_REPOSITORY, useClass: DoctorSignatureRepositoryImpl },
     { provide: SITE_DESIGN_REPOSITORY, useClass: SiteDesignRepositoryImpl },
+    { provide: WHATSAPP_CONFIG_REPOSITORY, useClass: WhatsAppConfigRepositoryImpl },
   ],
 })
 export class SettingsModule {}

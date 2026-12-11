@@ -32,3 +32,43 @@ export const BRANCH_AND_VET_COLUMNS = `
 export function sessionUserIdSubquery(tenant: string, rutParam: string, dvParam: string): string {
   return `(SELECT id FROM "${tenant}".users WHERE rut = ${rutParam} AND dv = ${dvParam} LIMIT 1)`;
 }
+
+/**
+ * LEFT JOIN LATERAL que resuelve el nombre de un usuario del tenant (columna `userIdExpr`)
+ * en la columna `<alias>_name`. Filtra CONFIG_MAIN por la empresa de la sesión.
+ */
+export function userNameJoin(tenant: string, tenantParam: string, userIdExpr: string, alias: string): string {
+  return `
+    LEFT JOIN LATERAL (
+      SELECT NULLIF(TRIM(CONCAT(cu.first_name, ' ', cu.last_name)), '') AS name
+      FROM "${tenant}".users tu2
+      INNER JOIN "CONFIG_MAIN".users cu ON cu.rut = tu2.rut AND cu.dv = tu2.dv
+      INNER JOIN "CONFIG_MAIN".user_company uc ON uc.user_id = cu.id
+      INNER JOIN "CONFIG_MAIN".company c ON c.id = uc.company_id AND c.tenant_id = ${tenantParam}
+      WHERE tu2.id = ${userIdExpr}
+      LIMIT 1
+    ) ${alias} ON TRUE`;
+}
+
+/** Formato de fecha-hora que devuelven los repositorios: YYYY-MM-DDTHH:mm */
+export const DATETIME_FMT = `'YYYY-MM-DD"T"HH24:MI'`;
+
+/**
+ * Arma el SET de un UPDATE parcial: solo las claves de `data` que no son undefined
+ * y que están en `columns` (lista blanca clave DTO → columna). Los valores van como $n
+ * empezando en `startIndex`.
+ */
+export function buildSetClause<T extends object>(
+  data: T,
+  columns: Partial<Record<keyof T, string>>,
+  startIndex = 1,
+): { sets: string[]; values: unknown[] } {
+  const sets: string[] = [];
+  const values: unknown[] = [];
+  for (const [key, column] of Object.entries(columns) as [keyof T, string][]) {
+    if (data[key] === undefined) continue;
+    values.push(data[key]);
+    sets.push(`${column} = $${startIndex + values.length - 1}`);
+  }
+  return { sets, values };
+}

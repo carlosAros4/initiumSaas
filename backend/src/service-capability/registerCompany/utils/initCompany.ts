@@ -195,6 +195,25 @@ CREATE TABLE "__SCHEMA__".site_design_palette (
 CREATE UNIQUE INDEX uq_site_design_palette_name ON "__SCHEMA__".site_design_palette (lower(name));
 
 -- =========================================
+-- TABLE: whatsapp_config (conexión WhatsApp Business / Meta Cloud API, una sola fila por empresa)
+-- token_encrypted: cifrado con core/utils/secret.utils.ts (nunca en texto plano)
+-- token_hint: últimos 4 caracteres, para mostrarlo enmascarado sin descifrar
+-- =========================================
+CREATE TABLE "__SCHEMA__".whatsapp_config (
+    id               SMALLINT PRIMARY KEY DEFAULT 1,
+    api_version      VARCHAR(20) NOT NULL DEFAULT 'v21.0',
+    phone_number_id  VARCHAR(50) NOT NULL,
+    token_encrypted  TEXT NOT NULL,
+    token_hint       VARCHAR(4) NOT NULL,
+    active           BOOLEAN NOT NULL DEFAULT TRUE,
+    updated_by       INT,
+    created_at       TIMESTAMP NOT NULL DEFAULT NOW(),
+    updated_at       TIMESTAMP NOT NULL DEFAULT NOW(),
+    CONSTRAINT ck_whatsapp_config_single_row CHECK (id = 1),
+    CONSTRAINT fk_whatsapp_config_user FOREIGN KEY (updated_by) REFERENCES "__SCHEMA__".users(id)
+);
+
+-- =========================================
 -- INSERTS INICIALES
 -- =========================================
 

@@ -1,5 +1,4 @@
 import { lazy, type ComponentType } from 'react';
-import type Hospitalization from '../pages/nuevas/clinical/Hospitalization';
 
 /**
  * Registry de componentes de páginas privadas.
@@ -14,13 +13,12 @@ const componentRegistry: Record<string, React.LazyExoticComponent<ComponentType>
   ventasProductos: lazy(() => import('../pages/Products/Productos')),
   ventasSettings: lazy(() => import('../pages/sales/config/Config')),
   clients:lazy(() => import('../pages/clients/Clients')),
-home: lazy(() => import('../pages/nuevas/animals/AnimalsSearch')),
-  // ⚠️ Pantallas nuevas basadas en MOCKS (datos simulados en el front, sin API real)
-  
-  animalProfile: lazy(() => import('../pages/nuevas/animals/Animals')),
-  whatsApp: lazy(() => import('../pages/nuevas/whatsApp/WhatsApp')),
-  Hospitalization: lazy(() => import('../pages/nuevas/clinical/Hospitalization')),
-  medicalConsultation: lazy(() => import('../pages/nuevas/clinical/MedicalConsultation')),
+home: lazy(() => import('../pages/animals/AnimalsSearch')),
+  // Clínica veterinaria
+  animalProfile: lazy(() => import('../pages/animals/Animals')),
+  whatsApp: lazy(() => import('../pages/settings/module/whatsApp/WhatsApp')),
+  Hospitalization: lazy(() => import('../pages/clinical/Hospitalization')),
+  medicalConsultation: lazy(() => import('../pages/clinical/MedicalConsultation')),
 
   //configuracion
   access: lazy(() => import('../pages/settings/module/settingsbranch/Settings')),

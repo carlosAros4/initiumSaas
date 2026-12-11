@@ -15,7 +15,7 @@ import type { ClientItem } from './Clients';
 import type { PetItem } from '../../../../types/pet';
 import EditClientModal from './EditClientModal';
 import CreatePetModal from './CreatePetModal';
-import Animals from '../nuevas/animals/Animals';
+import Animals from '../animals/Animals';
 import AddIcon from '@mui/icons-material/Add';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';

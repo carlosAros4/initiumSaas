@@ -87,6 +87,44 @@ INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, acc
     null,'branch',1,true);
 
 -- =====================================================================
+-- NIVEL 1 — [CONSULTAS MÉDICAS] [branch] (solo veterinarias)
+-- =====================================================================
+INSERT INTO "CONFIG_MAIN".access_rule (access_key, description, parent_rule_id) VALUES
+    ('medicalConsultation', 'Acceso a la página de consultas médicas', NULL);
+INSERT INTO "CONFIG_MAIN".access_rule (access_key, description, parent_rule_id) VALUES
+    ('medicalConsultation.new', 'Acción para abrir una nueva consulta',
+     (SELECT id FROM "CONFIG_MAIN".access_rule WHERE access_key = 'medicalConsultation')),
+    ('medicalConsultation.finalize', 'Acción para finalizar una consulta',
+     (SELECT id FROM "CONFIG_MAIN".access_rule WHERE access_key = 'medicalConsultation'));
+INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, access_id, scope_type, "order", active) VALUES
+    ( 'medical-consultation', 'medicalConsultation', 'Consultas médicas', 'consultations',
+    (SELECT id FROM "CONFIG_MAIN".page_type WHERE name = 'module'),
+    (SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'menu-principal'),
+    (SELECT id FROM "CONFIG_MAIN".access_rule WHERE access_key = 'medicalConsultation'),
+    'branch', 200, true);
+INSERT INTO "CONFIG_MAIN".page_company_type (page_id, company_type_id) VALUES
+    ((SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'medical-consultation'),
+     (SELECT id FROM "CONFIG_MAIN".company_type WHERE key = 'VETERINARY'));
+
+-- =====================================================================
+-- NIVEL 1 — [HOSPITALIZACIÓN] [branch] (solo veterinarias)
+-- =====================================================================
+INSERT INTO "CONFIG_MAIN".access_rule (access_key, description, parent_rule_id) VALUES
+    ('hospitalization', 'Acceso a la página de hospitalización', NULL);
+INSERT INTO "CONFIG_MAIN".access_rule (access_key, description, parent_rule_id) VALUES
+    ('hospitalization.discharge', 'Acción para dar de alta a un paciente',
+     (SELECT id FROM "CONFIG_MAIN".access_rule WHERE access_key = 'hospitalization'));
+INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, access_id, scope_type, "order", active) VALUES
+    ( 'hospitalization', 'Hospitalization', 'Hospitalización', 'hospitalization',
+    (SELECT id FROM "CONFIG_MAIN".page_type WHERE name = 'module'),
+    (SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'menu-principal'),
+    (SELECT id FROM "CONFIG_MAIN".access_rule WHERE access_key = 'hospitalization'),
+    'branch', 210, true);
+INSERT INTO "CONFIG_MAIN".page_company_type (page_id, company_type_id) VALUES
+    ((SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'hospitalization'),
+     (SELECT id FROM "CONFIG_MAIN".company_type WHERE key = 'VETERINARY'));
+
+-- =====================================================================
 -- NIVEL 1 — [CONFIGURACIONES]
 -- =====================================================================
 
@@ -239,6 +277,19 @@ INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, acc
         INSERT INTO "CONFIG_MAIN".page_company_type (page_id, company_type_id) VALUES
         ((SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'species'), (SELECT id FROM "CONFIG_MAIN".company_type WHERE key = 'VETERINARY'));
 
+
+        -- =====================================================================
+        -- NIVEL 2 — [whatsapp] [global] (conexión WhatsApp Business, todas las empresas)
+        -- =====================================================================
+        INSERT INTO "CONFIG_MAIN".access_rule (access_key, description, parent_rule_id) VALUES
+            ('whatsapp', 'Configuración de la conexión con WhatsApp Business', NULL);
+        INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, access_id, scope_type, "order", active) VALUES
+            ( 'whatsapp', 'whatsApp', 'WhatsApp', 'whatsapp',
+            (SELECT id FROM "CONFIG_MAIN".page_type WHERE name = 'module'),
+            (SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'settings'),
+            (SELECT id FROM "CONFIG_MAIN".access_rule WHERE access_key = 'whatsapp'),
+            'global',
+            780, true);
 
 -- =====================================================================
 -- NIVEL 1 — VENTAS (label contenedor)

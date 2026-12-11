@@ -1,4 +1,5 @@
 import { buildSpeciesDdl, buildSpeciesSeedSql } from '../../Species/utils/species-catalog';
+import { PET_CLINICAL_DDL } from './pet-clinical-ddl';
 
 
 export const  INIT_VETERINARIA_SQL =`
@@ -115,6 +116,12 @@ CREATE TABLE "__SCHEMA__".pet_deworming (
 
 CREATE INDEX idx_pet_deworming_pet ON "__SCHEMA__".pet_deworming (pet_id);
 CREATE INDEX idx_pet_deworming_next_due ON "__SCHEMA__".pet_deworming (next_due_at) WHERE next_due_at IS NOT NULL;
+
+-- =========================================
+-- Historia clínica: enfermedades, alergias, cirugías, consultas,
+-- hospitalizaciones, recetas y documentos (ver pet-clinical-ddl.ts)
+-- =========================================
+${PET_CLINICAL_DDL}
 
 -- =========================================
 -- CATÁLOGO: species / breed (mantenedor de especies y razas)

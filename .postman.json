@@ -1196,6 +1196,62 @@
               "response": []
             }
           ]
+        },
+        {
+          "name": "WhatsApp config",
+          "item": [
+            {
+              "name": "Get WhatsApp config",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/whatsapp",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "whatsapp"
+                  ]
+                },
+                "description": "El token nunca vuelve: solo hasToken y tokenHint (últimos 4 caracteres)."
+              },
+              "response": []
+            },
+            {
+              "name": "Save WhatsApp config",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/settings/whatsapp",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "settings",
+                    "whatsapp"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"apiVersion\": \"v21.0\",\n  \"phoneNumberId\": \"123456789012345\",\n  \"token\": \"EAAG...\",\n  \"active\": true\n}"
+                },
+                "description": "token vacío/null = mantener el guardado (obligatorio la primera vez). Se guarda cifrado con KEY_SECRETS."
+              },
+              "response": []
+            }
+          ]
         }
       ]
     },
@@ -1716,6 +1772,1140 @@
               "response": []
             }
           ]
+        },
+        {
+          "name": "Diseases",
+          "item": [
+            {
+              "name": "List diseases",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/diseases",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "diseases"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create disease",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/diseases",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "diseases"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Dermatitis atópica\",\n  \"diagnosedAt\": \"2026-11-19\",\n  \"status\": \"ACTIVE\",\n  \"notes\": null\n}"
+                },
+                "description": "status: ACTIVE | TREATMENT | CHRONIC | RESOLVED. diagnosedAt no puede ser futura."
+              },
+              "response": []
+            },
+            {
+              "name": "Update disease",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/diseases/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "diseases",
+                    "1"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"TREATMENT\"\n}"
+                },
+                "description": "Actualización parcial: solo se modifican los campos enviados."
+              },
+              "response": []
+            },
+            {
+              "name": "Delete disease",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/diseases/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "diseases",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Allergies",
+          "item": [
+            {
+              "name": "List allergies",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/allergies",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "allergies"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create allergy",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/allergies",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "allergies"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"allergen\": \"Penicilina\",\n  \"reaction\": \"Urticaria\",\n  \"severity\": \"MODERATE\",\n  \"notes\": null\n}"
+                },
+                "description": "severity: MILD | MODERATE | SEVERE."
+              },
+              "response": []
+            },
+            {
+              "name": "Update allergy",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/allergies/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "allergies",
+                    "1"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"severity\": \"SEVERE\"\n}"
+                },
+                "description": "Actualización parcial: solo se modifican los campos enviados."
+              },
+              "response": []
+            },
+            {
+              "name": "Delete allergy",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/allergies/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "allergies",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Surgeries",
+          "item": [
+            {
+              "name": "List surgeries",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/surgeries",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "surgeries"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create surgery",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/surgeries",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "surgeries"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Ovariohisterectomía\",\n  \"performedAt\": \"2026-11-19\",\n  \"surgeon\": \"Dra. Pérez\",\n  \"anesthesia\": \"Isoflurano\",\n  \"notes\": null\n}"
+                },
+                "description": "performedAt no puede ser futura."
+              },
+              "response": []
+            },
+            {
+              "name": "Update surgery",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/surgeries/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "surgeries",
+                    "1"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"notes\": \"Sin complicaciones\"\n}"
+                },
+                "description": "Actualización parcial: solo se modifican los campos enviados."
+              },
+              "response": []
+            },
+            {
+              "name": "Delete surgery",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/surgeries/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "surgeries",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Consultations",
+          "item": [
+            {
+              "name": "List consultations",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/consultations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "consultations"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get consultation",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/consultations/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "consultations",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create consultation",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/consultations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "consultations"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"consultedAt\": \"2026-11-19T10:30\",\n  \"reason\": \"Control anual\",\n  \"anamnesis\": \"Sin antecedentes recientes\",\n  \"temperatureC\": 38.5,\n  \"heartRate\": 110,\n  \"respRate\": 24,\n  \"weightKg\": 12.4,\n  \"physicalExam\": \"Mucosas rosadas\",\n  \"diagnosis\": \"Paciente sano\",\n  \"treatment\": null,\n  \"prognosis\": \"Favorable\",\n  \"exams\": [\n    {\n      \"name\": \"Hemograma\",\n      \"result\": null,\n      \"status\": \"PENDING\"\n    }\n  ]\n}"
+                },
+                "description": "Sucursal y veterinario salen de la sesión. Si trae weightKg, actualiza el peso de la ficha. No hay DELETE: las consultas son parte de la historia clínica."
+              },
+              "response": []
+            },
+            {
+              "name": "Update consultation",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/consultations/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "consultations",
+                    "1"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"diagnosis\": \"Otitis externa\",\n  \"exams\": [\n    {\n      \"name\": \"Hemograma\",\n      \"result\": \"Normal\",\n      \"status\": \"NORMAL\"\n    }\n  ]\n}"
+                },
+                "description": "Si se envía exams, reemplaza la lista completa."
+              },
+              "response": []
+            },
+            {
+              "name": "Finalize consultation",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/consultations/1/finalize",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "consultations",
+                    "1",
+                    "finalize"
+                  ]
+                },
+                "description": "Cierra una consulta EN CURSO. Exige motivo (400 si falta); 409 si ya estaba finalizada. El peso medido pasa a la ficha."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Hospitalizations",
+          "item": [
+            {
+              "name": "List hospitalizations",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/hospitalizations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "hospitalizations"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create hospitalization",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/hospitalizations",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "hospitalizations"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"admittedAt\": \"2026-11-19T10:30\",\n  \"reason\": \"Gastroenteritis aguda\",\n  \"diagnosis\": null,\n  \"plan\": \"Fluidoterapia y ayuno 12 h\",\n  \"cage\": \"Box 3\"\n}"
+                },
+                "description": "Solo una en curso por mascota (409 si ya existe). No se permite si la mascota falleció."
+              },
+              "response": []
+            },
+            {
+              "name": "Update hospitalization",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/hospitalizations/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "hospitalizations",
+                    "1"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cage\": \"Box 5\"\n}"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Discharge",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/hospitalizations/1/discharge",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "hospitalizations",
+                    "1",
+                    "discharge"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"dischargedAt\": null,\n  \"dischargeNotes\": \"Alta con tratamiento oral 5 días\"\n}"
+                },
+                "description": "dischargedAt null = ahora. Debe ser ≥ admittedAt."
+              },
+              "response": []
+            },
+            {
+              "name": "Add control",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/hospitalizations/1/controls",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "hospitalizations",
+                    "1",
+                    "controls"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"recordedAt\": null,\n  \"temperatureC\": 38.9,\n  \"heartRate\": 120,\n  \"respRate\": 28,\n  \"notes\": \"Decaído\"\n}"
+                },
+                "description": "Solo con la hospitalización en curso. Devuelve la hospitalización completa."
+              },
+              "response": []
+            },
+            {
+              "name": "Delete control",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/hospitalizations/1/controls/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "hospitalizations",
+                    "1",
+                    "controls",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Add medication",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/hospitalizations/1/medications",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "hospitalizations",
+                    "1",
+                    "medications"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"drug\": \"Metronidazol\",\n  \"dose\": \"15 mg/kg\",\n  \"route\": \"IV\",\n  \"administeredAt\": null,\n  \"notes\": null\n}"
+                },
+                "description": "Solo con la hospitalización en curso. Devuelve la hospitalización completa."
+              },
+              "response": []
+            },
+            {
+              "name": "Delete medication",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/hospitalizations/1/medications/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "hospitalizations",
+                    "1",
+                    "medications",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Change clinical status / diet",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/hospitalizations/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "hospitalizations",
+                    "1"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"clinicalStatus\": \"CRITICAL\",\n  \"diet\": \"Dieta blanda, agua a voluntad\"\n}"
+                },
+                "description": "clinicalStatus: STABLE | CRITICAL | null (en observación). Solo con la hospitalización en curso."
+              },
+              "response": []
+            },
+            {
+              "name": "Add evolution note",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/hospitalizations/1/notes",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "hospitalizations",
+                    "1",
+                    "notes"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"note\": \"Paciente más alerta, tolera agua.\"\n}"
+                },
+                "description": "Autor = usuario de la sesión. 409 si ya fue dada de alta."
+              },
+              "response": []
+            },
+            {
+              "name": "Add exam",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/hospitalizations/1/exams",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "hospitalizations",
+                    "1",
+                    "exams"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Hemograma completo\",\n  \"type\": \"LAB\",\n  \"status\": \"REQUESTED\",\n  \"result\": null,\n  \"documentId\": null\n}"
+                },
+                "description": "type: LAB | IMAGING | OTHER · status: REQUESTED | IN_PROGRESS | READY. documentId debe ser un documento de la misma mascota."
+              },
+              "response": []
+            },
+            {
+              "name": "Update exam",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/hospitalizations/1/exams/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "hospitalizations",
+                    "1",
+                    "exams",
+                    "1"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"READY\",\n  \"result\": \"Leucocitosis leve\"\n}"
+                },
+                "description": "Permitido también después del alta (los resultados suelen llegar después)."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Prescriptions",
+          "item": [
+            {
+              "name": "List prescriptions",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/prescriptions",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "prescriptions"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Create prescription",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/prescriptions",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "prescriptions"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"consultationId\": 1,\n  \"hospitalizationId\": null,\n  \"diagnosis\": \"Otitis externa\",\n  \"notes\": \"Control en 7 días\",\n  \"items\": [\n    {\n      \"drug\": \"Amoxicilina 250 mg\",\n      \"dose\": \"1 comprimido\",\n      \"frequency\": \"Cada 12 horas\",\n      \"duration\": \"7 días\"\n    }\n  ]\n}"
+                },
+                "description": "consultationId u hospitalizationId (no ambos) o ninguno para receta general. No se edita ni elimina una vez emitida."
+              },
+              "response": []
+            },
+            {
+              "name": "Download prescription PDF",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/prescriptions/1/pdf",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "prescriptions",
+                    "1",
+                    "pdf"
+                  ]
+                },
+                "description": "Genera el PDF con la plantilla receta-digital y la firma del veterinario que la emitió."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Documents",
+          "item": [
+            {
+              "name": "List documents",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/documents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "documents"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Upload document",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/documents",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "documents"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Radiografía de tórax\",\n  \"type\": \"IMAGE\",\n  \"fileName\": \"rx-torax.png\",\n  \"mimeType\": \"image/png\",\n  \"contentBase64\": \"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==\",\n  \"consultationId\": null,\n  \"hospitalizationId\": null,\n  \"notes\": null\n}"
+                },
+                "description": "Máx. 5 MB. type: EXAM | IMAGE | REPORT | CONSENT | PRESCRIPTION | OTHER. mimeType: PDF, PNG, JPEG, WEBP, GIF, Word, Excel o texto. Se valida la firma binaria de PDF e imágenes."
+              },
+              "response": []
+            },
+            {
+              "name": "Download document",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/documents/1/download",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "documents",
+                    "1",
+                    "download"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Delete document",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/{{prefix}}/{{version}}/pets/1/documents/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "{{prefix}}",
+                    "{{version}}",
+                    "pets",
+                    "1",
+                    "documents",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Clinical (vistas globales)",
+      "item": [
+        {
+          "name": "List consultations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/consultations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "consultations"
+              ]
+            },
+            "description": "Consultas de la empresa: en curso + últimos 90 días (máx. 500)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get consultation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/consultations/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "consultations",
+                "1"
+              ]
+            },
+            "description": "Detalle con los datos del paciente (patient)."
+          },
+          "response": []
+        },
+        {
+          "name": "Start consultation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/consultations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "consultations"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"petId\": 1,\n  \"type\": \"GENERAL\"\n}"
+            },
+            "description": "Abre una consulta EN CURSO solo con el paciente; sucursal y veterinario salen de la sesión. Se completa con PUT pets/:petId/consultations/:id."
+          },
+          "response": []
+        },
+        {
+          "name": "List hospitalizations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/hospitalizations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "hospitalizations"
+              ]
+            },
+            "description": "En curso + altas de los últimos 30 días."
+          },
+          "response": []
+        },
+        {
+          "name": "Get hospitalization",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/{{prefix}}/{{version}}/hospitalizations/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "{{prefix}}",
+                "{{version}}",
+                "hospitalizations",
+                "1"
+              ]
+            },
+            "description": "Detalle con controles, medicamentos, notas, exámenes, recetas y paciente."
+          },
+          "response": []
         }
       ]
     },

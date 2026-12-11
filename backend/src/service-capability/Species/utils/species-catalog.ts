@@ -4,7 +4,7 @@
  * Es la fuente única del seed:
  *  - Empresas nuevas: se incluye en INIT_VETERINARIA_SQL (registerCompany/utils/typeVeretinaria.ts).
  *  - Empresas existentes: database/migrations/add_species_breed_catalog.sql se genera desde aquí
- *    (ver database/migrations/README.md).
+ *    (ver docs/migraciones.md).
  *
  * Cada empresa puede luego crear, renombrar o desactivar especies y razas desde el mantenedor.
  * El orden de las especies define cómo aparecen en el selector.
