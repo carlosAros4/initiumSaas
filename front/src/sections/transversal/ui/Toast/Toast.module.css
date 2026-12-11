@@ -1,12 +1,10 @@
+/* Posicionado por el stack flotante compartido (FloatingStack). */
 .toast {
-  position: fixed;
-  right: var(--sp-6);
-  bottom: var(--sp-6);
-  z-index: 300; /* por encima de los modales (200/201) */
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  max-width: min(420px, calc(100vw - 2 * var(--sp-6)));
+  width: 100%;
+  box-sizing: border-box;
   padding: var(--sp-3) var(--sp-4);
   border-radius: var(--radius-md);
   border: 1.5px solid transparent;

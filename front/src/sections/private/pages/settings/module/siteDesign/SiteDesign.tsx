@@ -392,7 +392,7 @@ export default function SiteDesign() {
                   </div>
                 </div>
 
-                <AlertInitium variant="error" message="Ejemplo de mensaje de error" />
+                <AlertInitium inline variant="error" message="Ejemplo de mensaje de error" />
                 <p className={styles.pvLinkText}>Ver historial del paciente</p>
               </div>
             </div>

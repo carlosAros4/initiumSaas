@@ -160,7 +160,7 @@ export default function Animals({ animalId, onBack }: AnimalsProps) {
   if (!animalId) {
     return (
       <div className={p.page}>
-        <AlertInitium variant="info" message="Busca un paciente para ver su ficha clínica." />
+        <AlertInitium inline variant="info" message="Busca un paciente para ver su ficha clínica." />
       </div>
     );
   }
@@ -404,7 +404,7 @@ function AnimalProfileView({ animalId, onBack }: { animalId: number; onBack?: ()
             <ArrowBackIcon fontSize="small" /> Volver a la búsqueda
           </button>
         )}
-        <AlertInitium variant="error" message={petError || 'No se encontró la mascota'} />
+        <AlertInitium inline variant="error" message={petError || 'No se encontró la mascota'} />
       </div>
     );
   }

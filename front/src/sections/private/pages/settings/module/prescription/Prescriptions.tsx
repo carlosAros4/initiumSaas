@@ -286,9 +286,7 @@ export default function Prescriptions() {
         </div>
 
         {templateAlert && (
-          <div className={s.alertWrap}>
-            <AlertInitium variant={templateAlert.variant} message={templateAlert.text} onClose={() => setTemplateAlert(null)} />
-          </div>
+          <AlertInitium variant={templateAlert.variant} message={templateAlert.text} onClose={() => setTemplateAlert(null)} />
         )}
       </section>
 
@@ -447,9 +445,7 @@ export default function Prescriptions() {
         </div>
 
         {alertData && (
-          <div className={s.alertWrap}>
-            <AlertInitium variant={alertData.variant} message={alertData.text} onClose={() => setAlertData(null)} />
-          </div>
+          <AlertInitium variant={alertData.variant} message={alertData.text} onClose={() => setAlertData(null)} />
         )}
       </section>
     </div>

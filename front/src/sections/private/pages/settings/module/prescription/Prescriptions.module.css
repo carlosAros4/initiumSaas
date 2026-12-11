@@ -264,10 +264,6 @@
   margin-top: 1.25rem;
 }
 
-.alertWrap {
-  margin-top: 1rem;
-}
-
 /* Acento de marca en títulos de tarjeta */
 .cardTitle::before {
   content: '';

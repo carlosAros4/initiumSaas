@@ -84,7 +84,23 @@ INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, acc
     ( 'clients', 'clients', 'clientes', 'clients',
     (SELECT id FROM "CONFIG_MAIN".page_type WHERE name = 'module'),
     (SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'menu-principal'),
-    null,'branch',1,true);
+    null,'branch',50,true);
+
+-- =====================================================================
+-- NIVEL 1 — [PACIENTES] [branch] (solo veterinarias)
+-- Búsqueda de mascotas; desde aquí se abre el perfil (animalProfile).
+-- =====================================================================
+INSERT INTO "CONFIG_MAIN".access_rule (access_key, description, parent_rule_id) VALUES
+    ('animals', 'Acceso a la página de pacientes (búsqueda y ficha de mascotas)', NULL);
+INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, access_id, scope_type, "order", active) VALUES
+    ( 'animals', 'animals', 'Pacientes', 'patients',
+    (SELECT id FROM "CONFIG_MAIN".page_type WHERE name = 'module'),
+    (SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'menu-principal'),
+    (SELECT id FROM "CONFIG_MAIN".access_rule WHERE access_key = 'animals'),
+    'branch', 150, true);
+INSERT INTO "CONFIG_MAIN".page_company_type (page_id, company_type_id) VALUES
+    ((SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'animals'),
+     (SELECT id FROM "CONFIG_MAIN".company_type WHERE key = 'VETERINARY'));
 
 -- =====================================================================
 -- NIVEL 1 — [CONSULTAS MÉDICAS] [branch] (solo veterinarias)
@@ -96,12 +112,14 @@ INSERT INTO "CONFIG_MAIN".access_rule (access_key, description, parent_rule_id) 
      (SELECT id FROM "CONFIG_MAIN".access_rule WHERE access_key = 'medicalConsultation')),
     ('medicalConsultation.finalize', 'Acción para finalizar una consulta',
      (SELECT id FROM "CONFIG_MAIN".access_rule WHERE access_key = 'medicalConsultation'));
+
 INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, access_id, scope_type, "order", active) VALUES
     ( 'medical-consultation', 'medicalConsultation', 'Consultas médicas', 'consultations',
     (SELECT id FROM "CONFIG_MAIN".page_type WHERE name = 'module'),
     (SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'menu-principal'),
     (SELECT id FROM "CONFIG_MAIN".access_rule WHERE access_key = 'medicalConsultation'),
     'branch', 200, true);
+
 INSERT INTO "CONFIG_MAIN".page_company_type (page_id, company_type_id) VALUES
     ((SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'medical-consultation'),
      (SELECT id FROM "CONFIG_MAIN".company_type WHERE key = 'VETERINARY'));
@@ -123,6 +141,43 @@ INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, acc
 INSERT INTO "CONFIG_MAIN".page_company_type (page_id, company_type_id) VALUES
     ((SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'hospitalization'),
      (SELECT id FROM "CONFIG_MAIN".company_type WHERE key = 'VETERINARY'));
+
+
+-- =====================================================================
+-- NIVEL 1 — VENTAS (label contenedor)
+-- =====================================================================
+INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, access_id, scope_type, "order", active) VALUES
+    ( 'Ventas-menu-principal',
+    '',
+    'Ventas',
+     '',
+    (SELECT id FROM "CONFIG_MAIN".page_type WHERE name = 'label'),
+    (SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'menu-principal'),
+    null,
+    'branch',
+     700,
+true);
+
+
+-- =====================================================================
+-- PASO 2 — page_company_type (N:M page <-> company_type)
+-- Regla:
+--   - Página SIN filas aquí  -> transversal (visible para TODOS los tipos).
+--   - Página CON filas        -> exclusiva de esos company_type.
+-- Una página puede pertenecer a un tipo de empresa en particular,
+-- a varios tipos, o a todos (dejándola sin filas).
+-- =====================================================================
+
+-- Ejemplo: la página 'Ventas' es exclusiva de ciertos tipos de empresa.
+-- Pertenece a más de un tipo (Barbería y el segundo tipo registrado).
+
+--INSERT INTO "CONFIG_MAIN".page_company_type (page_id, company_type_id) VALUES
+--    ( (SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'Ventas-menu-principal'),
+--      (SELECT id FROM "CONFIG_MAIN".company_type WHERE name = 'Barbería') );
+
+
+
+
 
 -- =====================================================================
 -- NIVEL 1 — [CONFIGURACIONES]
@@ -290,39 +345,3 @@ INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, acc
             (SELECT id FROM "CONFIG_MAIN".access_rule WHERE access_key = 'whatsapp'),
             'global',
             780, true);
-
--- =====================================================================
--- NIVEL 1 — VENTAS (label contenedor)
--- =====================================================================
-INSERT INTO "CONFIG_MAIN".page (slug, module, name, url, type_id, parent_id, access_id, scope_type, "order", active) VALUES
-    ( 'Ventas-menu-principal',
-    '',
-    'Ventas',
-     '',
-    (SELECT id FROM "CONFIG_MAIN".page_type WHERE name = 'label'),
-    (SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'menu-principal'),
-    null,
-    'branch',
-     700,
-true);
-
-
--- =====================================================================
--- PASO 2 — page_company_type (N:M page <-> company_type)
--- Regla:
---   - Página SIN filas aquí  -> transversal (visible para TODOS los tipos).
---   - Página CON filas        -> exclusiva de esos company_type.
--- Una página puede pertenecer a un tipo de empresa en particular,
--- a varios tipos, o a todos (dejándola sin filas).
--- =====================================================================
-
--- Ejemplo: la página 'Ventas' es exclusiva de ciertos tipos de empresa.
--- Pertenece a más de un tipo (Barbería y el segundo tipo registrado).
-
---INSERT INTO "CONFIG_MAIN".page_company_type (page_id, company_type_id) VALUES
---    ( (SELECT id FROM "CONFIG_MAIN".page WHERE slug = 'Ventas-menu-principal'),
---      (SELECT id FROM "CONFIG_MAIN".company_type WHERE name = 'Barbería') );
-
-
-
-

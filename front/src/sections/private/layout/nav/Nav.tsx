@@ -30,6 +30,7 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 const ICONS: Record<string, ReactNode> = {
   home: <HomeOutlinedIcon />,
   clients: <PeopleAltOutlinedIcon />,
+  animals: <PetsOutlinedIcon />,
   animalProfile: <PetsOutlinedIcon />,
   whatsApp: <WhatsAppIcon />,
   Hospitalization: <LocalHospitalOutlinedIcon />,

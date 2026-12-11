@@ -6,15 +6,15 @@ import { lazy, type ComponentType } from 'react';
  * Se usa lazy() para code-splitting automático.
  */
 const componentRegistry: Record<string, React.LazyExoticComponent<ComponentType>> = {
- //home: lazy(() => import('../pages/home/Home')),
+ home: lazy(() => import('../pages/home/Home')),
 
 
   productos: lazy(() => import('../pages/Products/Productos')),
   ventasProductos: lazy(() => import('../pages/Products/Productos')),
   ventasSettings: lazy(() => import('../pages/sales/config/Config')),
   clients:lazy(() => import('../pages/clients/Clients')),
-home: lazy(() => import('../pages/animals/AnimalsSearch')),
   // Clínica veterinaria
+  animals: lazy(() => import('../pages/animals/AnimalsSearch')),
   animalProfile: lazy(() => import('../pages/animals/Animals')),
   whatsApp: lazy(() => import('../pages/settings/module/whatsApp/WhatsApp')),
   Hospitalization: lazy(() => import('../pages/clinical/Hospitalization')),

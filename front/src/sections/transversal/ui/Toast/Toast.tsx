@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { getFloatingStack } from '../FloatingStack/floatingStack';
 import s from './Toast.module.css';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineOutlined';
@@ -37,7 +39,8 @@ export default function Toast({ toast, onClose, autoCloseMs = 4000 }: ToastProps
   if (!toast) return null;
   const Icon = ICON[toast.variant];
 
-  return (
+  // Se renderiza en el stack flotante compartido con las alertas para no superponerse.
+  return createPortal(
     <div
       className={`${s.toast} ${s[toast.variant]}`}
       role={toast.variant === 'error' ? 'alert' : 'status'}
@@ -48,6 +51,7 @@ export default function Toast({ toast, onClose, autoCloseMs = 4000 }: ToastProps
       <button type="button" className={s.close} onClick={onClose} aria-label="Cerrar aviso">
         <CloseIcon sx={{ fontSize: 16 }} />
       </button>
-    </div>
+    </div>,
+    getFloatingStack(),
   );
 }

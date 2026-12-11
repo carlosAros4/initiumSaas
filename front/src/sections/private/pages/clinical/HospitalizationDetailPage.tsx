@@ -100,7 +100,7 @@ export default function HospitalizationDetailPage({ hospitalizationId, onBack }:
     return (
       <div className={s.page}>
         <button className={s.backBtn} onClick={onBack}><ArrowBackIcon fontSize="small" /> Volver</button>
-        <AlertInitium variant="error" message={loadError || 'No se pudo cargar el paciente'} />
+        <AlertInitium inline variant="error" message={loadError || 'No se pudo cargar el paciente'} />
       </div>
     );
   }

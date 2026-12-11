@@ -131,7 +131,7 @@ export default function ConsultationDetailPage({ consultationId, onBack }: Props
     return (
       <div className={s.page}>
         <button className={s.backBtn} onClick={onBack}><ArrowBackIcon fontSize="small" /> Volver</button>
-        <AlertInitium variant="error" message={loadError || 'No se pudo cargar la consulta'} />
+        <AlertInitium inline variant="error" message={loadError || 'No se pudo cargar la consulta'} />
       </div>
     );
   }
