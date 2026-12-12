@@ -355,17 +355,15 @@ export default function HospitalizationDetailPage({ hospitalizationId, onBack }:
         open={modal === 'prescription'}
         petId={petId}
         origin={prescriptionOrigin}
-        downloading={downloads.busyKey?.startsWith('rx') ?? false}
         onClose={() => setModal(null)}
         onSaved={() => load()}
-        onDownload={(rx) => downloads.downloadPrescription(rx)}
       />
       <DocumentUploadModal
         open={modal === 'document'}
         petId={petId}
         consultations={[]}
         hospitalizations={[data]}
-        defaultLink={`h:${data.id}`}
+        link={`h:${data.id}`}
         onClose={() => setModal(null)}
         onSaved={() => { setModal(null); loadDocuments(petId); }}
       />

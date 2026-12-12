@@ -218,12 +218,13 @@ export class PetConsultationsRepositoryImpl implements IPetConsultationsReposito
     const res = await this.pool.query<{
       id: number; pet_id: string; pet_name: string; species: string; owner_name: string;
       consulted_at: string; type: ConsultationType; status: ConsultationStatus; reason: string;
-      branch_name: string | null; vet_name: string | null;
+      branch_name: string | null; vet_name: string | null; mine: boolean;
     }>(
       `SELECT r.id, r.pet_id, p.name AS pet_name, p.species,
               TRIM(CONCAT(c.first_name, ' ', c.last_name)) AS owner_name,
               to_char(r.consulted_at, ${DATETIME_FMT}) AS consulted_at,
               r.type, r.status, r.reason,
+              COALESCE(tu.rut = $4 AND tu.dv = $5, false) AS mine,
               ${BRANCH_AND_VET_COLUMNS}
        FROM "${tenant}".pet_consultation r
        INNER JOIN "${tenant}".pet p ON p.id = r.pet_id
@@ -232,7 +233,7 @@ export class PetConsultationsRepositoryImpl implements IPetConsultationsReposito
        WHERE r.status = 'IN_PROGRESS' OR r.consulted_at >= NOW() - make_interval(days => $2)
        ORDER BY (r.status = 'IN_PROGRESS') DESC, r.consulted_at DESC, r.id DESC
        LIMIT $3`,
-      [tenant, LIST_DAYS, LIST_LIMIT],
+      [tenant, LIST_DAYS, LIST_LIMIT, this.session.getRut(), this.session.getdv()],
     );
     return res.rows.map((r) => ({
       id: r.id,
@@ -246,6 +247,7 @@ export class PetConsultationsRepositoryImpl implements IPetConsultationsReposito
       reason: r.reason,
       branchName: r.branch_name,
       vetName: r.vet_name,
+      mine: r.mine,
     }));
   }
 

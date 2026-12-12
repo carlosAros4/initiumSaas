@@ -1,11 +1,8 @@
 import { useEffect, useState } from 'react';
 import s from '../Animals.module.css';
-import c from './Clinical.module.css';
 import CenterModal from '../../../../transversal/modal/central/CenterModal';
 import ButtonInitium from '../../../../transversal/ui/Button/ButtonInitium';
 import AlertInitium from '../../../../transversal/ui/Alert/Alert';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import PictureAsPdfOutlinedIcon from '@mui/icons-material/PictureAsPdfOutlined';
 import { useCallApi } from '../../../../../hooks/useCallApi';
 import { apiErrorMessage } from '../../../../../utils/apiError';
 import type {
@@ -18,11 +15,9 @@ interface Props {
   open: boolean;
   petId: number;
   origin: PrescriptionOrigin | null;
-  downloading: boolean;
   onClose: () => void;
-  /** Se llama al emitir la receta (para recargar listas) */
+  /** Se llama al emitir la receta (para recargar listas); el modal se cierra solo */
   onSaved: (prescription: PetPrescription) => void;
-  onDownload: (prescription: PetPrescription) => void;
 }
 
 interface ItemForm { drug: string; dose: string; frequency: string; duration: string }
@@ -30,15 +25,14 @@ interface ItemForm { drug: string; dose: string; frequency: string; duration: st
 const emptyItem = (): ItemForm => ({ drug: '', dose: '', frequency: '', duration: '' });
 const orNull = (v: string) => (v.trim() === '' ? null : v.trim());
 
-/** Emite una receta (general, de consulta u hospitalización) y permite descargar su PDF */
-export default function PrescriptionModal({ open, petId, origin, downloading, onClose, onSaved, onDownload }: Props) {
+/** Emite una receta (general, de consulta u hospitalización). El PDF se descarga desde la lista de recetas. */
+export default function PrescriptionModal({ open, petId, origin, onClose, onSaved }: Props) {
   const { fetcher } = useCallApi();
   const [items, setItems] = useState<ItemForm[]>([emptyItem()]);
   const [diagnosis, setDiagnosis] = useState('');
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
-  const [issued, setIssued] = useState<PetPrescription | null>(null);
 
   // Reinicia el formulario cada vez que se abre
   useEffect(() => {
@@ -48,7 +42,6 @@ export default function PrescriptionModal({ open, petId, origin, downloading, on
       setDiagnosis(origin?.diagnosis ?? '');
       setNotes('');
       setError('');
-      setIssued(null);
     };
     reset();
   }, [open, origin]);
@@ -87,32 +80,14 @@ export default function PrescriptionModal({ open, petId, origin, downloading, on
         method: 'POST',
         body,
       });
-      setIssued(rx);
       onSaved(rx);
+      onClose();
     } catch (err) {
       setError(apiErrorMessage(err, 'No se pudo emitir la receta'));
     } finally {
       setSaving(false);
     }
   };
-
-  if (issued) {
-    return (
-      <CenterModal open={open} onClose={onClose} title="Receta emitida" width="480px">
-        <div className={c.successBox}>
-          <CheckCircleIcon className={c.successIcon} sx={{ fontSize: 44 }} />
-          <p>La receta quedó registrada en la ficha con {issued.items.length} medicamento{issued.items.length > 1 ? 's' : ''}.</p>
-          <div className={s.modalActions}>
-            <ButtonInitium variant="outlined" size="sm" onClick={onClose}>Cerrar</ButtonInitium>
-            <ButtonInitium size="sm" loading={downloading} startIcon={<PictureAsPdfOutlinedIcon fontSize="small" />}
-              onClick={() => onDownload(issued)}>
-              Descargar PDF
-            </ButtonInitium>
-          </div>
-        </div>
-      </CenterModal>
-    );
-  }
 
   return (
     <CenterModal open={open} onClose={onClose} title="Nueva receta" width="760px">

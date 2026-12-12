@@ -9,6 +9,7 @@ import PageHeader from '../../../transversal/ui/PageHeader/PageHeader';
 import StatCard from '../../../transversal/ui/StatCard/StatCard';
 import EmptyState from '../../../transversal/ui/EmptyState/EmptyState';
 import { useCallApi } from '../../../../hooks/useCallApi';
+import { useSession } from '../../../../hooks/useSession';
 import { formatDate } from '../../../../utils/date';
 import {
   HOSP_BOARD_STATUS_LABEL,
@@ -16,7 +17,7 @@ import {
   type HospBoardStatus,
   type HospitalizationListItem,
 } from '../../../../types/petClinical';
-import { hospStatusClass, sexLabel, speciesEmoji } from './clinical.utils';
+import { branchOptions, hospStatusClass, sexLabel, speciesEmoji } from './clinical.utils';
 import LocalHospitalOutlinedIcon from '@mui/icons-material/LocalHospitalOutlined';
 import HotelOutlinedIcon from '@mui/icons-material/HotelOutlined';
 import MonitorHeartOutlinedIcon from '@mui/icons-material/MonitorHeartOutlined';
@@ -35,6 +36,7 @@ const FILTER_LABEL: Record<StatusFilter, string> = { ACTIVE: 'Activos', ...HOSP_
 
 export default function Hospitalization() {
   const { fetcher } = useCallApi();
+  const { branches: sessionBranches } = useSession();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [cases, setCases] = useState<HospitalizationListItem[]>([]);
@@ -63,8 +65,8 @@ export default function Hospitalization() {
   }, [load]);
 
   const branches = useMemo(
-    () => [...new Set(cases.map((c) => c.branchName).filter((b): b is string => !!b))].sort((a, b) => a.localeCompare(b, 'es')),
-    [cases],
+    () => branchOptions(sessionBranches, cases.map((c) => c.branchName)),
+    [sessionBranches, cases],
   );
 
   const filtered = useMemo(() => {

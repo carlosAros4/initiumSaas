@@ -300,35 +300,45 @@ button.alert:hover { filter: brightness(0.98); transform: translateY(-1px); }
 /* Línea de tiempo */
 .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
 .timeline::before {
-  content: ''; position: absolute; left: 17px; top: 8px; bottom: 8px; width: 2px;
+  content: ''; position: absolute; left: 14px; top: 8px; bottom: 8px; width: 2px;
   background: linear-gradient(to bottom, var(--color-border), transparent);
 }
 .year {
   position: relative; display: inline-block;
-  margin: 0.4rem 0 0.4rem 0; padding: 0.15rem 0.6rem;
-  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
+  margin: 0.3rem 0; padding: 0.1rem 0.55rem;
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em;
   color: var(--color-text-muted); background: var(--surface);
   border: 1px solid var(--color-border); border-radius: 999px;
 }
 .event {
-  position: relative; display: flex; gap: 0.85rem; width: 100%;
-  padding: 0.55rem 0.5rem 0.55rem 0; text-align: left; font-family: inherit;
+  position: relative; display: flex; gap: 0.7rem; width: 100%;
+  padding: 0.35rem 0.5rem 0.35rem 0; text-align: left; font-family: inherit;
   background: none; border: none; border-radius: var(--radius-md); cursor: pointer;
   transition: background 0.15s;
 }
 .event:hover { background: var(--soft); }
 .eventIcon {
   position: relative; z-index: 1; flex-shrink: 0;
-  width: 36px; height: 36px; border-radius: 50%;
+  width: 30px; height: 30px; border-radius: 50%;
   display: grid; place-items: center;
   box-shadow: 0 0 0 4px var(--surface);
 }
 .eventBody { display: flex; flex-direction: column; min-width: 0; flex: 1; padding-top: 0.05rem; }
 .eventTop { display: flex; justify-content: space-between; gap: 0.75rem; }
-.eventKind { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); }
-.eventDate { font-size: 0.78rem; color: var(--color-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.eventTitle { font-size: 0.93rem; font-weight: 600; color: var(--color-text); }
-.eventDetail { font-size: 0.8rem; color: var(--color-text-muted); }
+.eventKind { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); }
+.eventDate { font-size: 0.72rem; color: var(--color-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.eventTitle { font-size: 0.86rem; font-weight: 600; color: var(--color-text); }
+.eventDetail { font-size: 0.75rem; color: var(--color-text-muted); }
+.eventIcon svg { font-size: 1rem; }
+/* "Ver más / Ver menos": la línea de tiempo empieza corta y va creciendo */
+.timelineMore { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.5rem; }
+.timelineMoreBtn {
+  padding: 0.3rem 0.85rem; border-radius: 999px; cursor: pointer; font-family: inherit;
+  font-size: 0.78rem; font-weight: 600;
+  color: var(--color-primary); background: var(--color-primary-light); border: 1px solid var(--color-primary-border);
+  transition: background 0.15s;
+}
+.timelineMoreBtn:hover { background: var(--color-primary-border); }
 
 /* Listas (consultas / hospitalizaciones) */
 .rows { display: flex; flex-direction: column; gap: 0.5rem; }

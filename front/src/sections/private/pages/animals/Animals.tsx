@@ -46,7 +46,10 @@ import FingerprintOutlinedIcon from '@mui/icons-material/FingerprintOutlined';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import TrendingDownIcon from '@mui/icons-material/TrendingDown';
 import TrendingFlatIcon from '@mui/icons-material/TrendingFlat';
+import { useNavigate } from 'react-router-dom';
 import { useCallApi } from '../../../../hooks/useCallApi';
+import { useSession } from '../../../../hooks/useSession';
+import { slugify } from '../../../../utils/slugify';
 import { apiErrorMessage } from '../../../../utils/apiError';
 import { ageFrom, formatDate, formatDateTime, isDue, todayIso } from '../../../../utils/date';
 import { formatRutDv } from '../../../../utils/rut';
@@ -91,6 +94,9 @@ const speciesEmoji = (species: string) => {
     : sp === 'conejo' ? '🐰'
     : '🐾';
 };
+
+/** Eventos de la línea de tiempo que se muestran al inicio y que agrega cada "Ver más" */
+const TIMELINE_STEP = 5;
 
 /** Documentos por página en la pestaña Documentos */
 const DOCS_PAGE_SIZE = 12;
@@ -169,6 +175,12 @@ export default function Animals({ animalId, onBack }: AnimalsProps) {
 
 function AnimalProfileView({ animalId, onBack }: { animalId: number; onBack?: () => void }) {
   const { fetcher } = useCallApi();
+  const { modules, companySelect, access } = useSession();
+  const navigate = useNavigate();
+  // "Nueva consulta" abre la página de Consultas médicas (solo si el usuario la tiene y puede crear)
+  const consultationsUrl = modules?.find((m) => m.module === 'medicalConsultation')?.url ?? null;
+  const canStartConsultation = !!consultationsUrl && access('medicalConsultation.new');
+  const [startingConsult, setStartingConsult] = useState(false);
 
   // ── Datos (API) ──
   const [pet, setPet] = useState<PetDetail | null>(null);
@@ -199,6 +211,7 @@ function AnimalProfileView({ animalId, onBack }: { animalId: number; onBack?: ()
   const [docSourceFilter, setDocSourceFilter] = useState<DocSource>('Todas');
   const [docTypeFilter, setDocTypeFilter] = useState<DocumentType | ''>('');
   const [docPage, setDocPage] = useState(1);
+  const [timelineLimit, setTimelineLimit] = useState(TIMELINE_STEP);
   // Aviso flotante con el resultado de subir / eliminar documentos
   const [toast, setToast] = useState<ToastData | null>(null);
   const closeToast = useCallback(() => setToast(null), []);
@@ -264,6 +277,24 @@ function AnimalProfileView({ animalId, onBack }: { animalId: number; onBack?: ()
     setConsultDetailId(saved.id);
     // El peso de la consulta actualiza la ficha
     if (saved.weightKg != null) loadPet();
+  };
+
+  /** Abre una consulta para la mascota y la muestra en la página de Consultas médicas (?id=) */
+  const startConsultation = async () => {
+    if (!consultationsUrl || !companySelect) return;
+    setStartingConsult(true);
+    try {
+      const consultation = await fetcher<{ id: number }>({
+        clientType: 'InitiumSaaS-Private',
+        path: 'consultations',
+        method: 'POST',
+        body: { petId: animalId },
+      });
+      navigate(`/site/${slugify(companySelect.name)}/${consultationsUrl.replace(/^\//, '')}?id=${consultation.id}`);
+    } catch (err) {
+      setToast({ variant: 'error', message: apiErrorMessage(err, 'No se pudo abrir la consulta') });
+      setStartingConsult(false);
+    }
   };
 
   const handleHospitalizationSaved = (saved: PetHospitalization) => {
@@ -495,10 +526,12 @@ function AnimalProfileView({ animalId, onBack }: { animalId: number; onBack?: ()
             </ButtonInitium>
             {!deceased && (
               <>
-                <ButtonInitium size="sm" variant="outlined" startIcon={<MedicalServicesOutlinedIcon fontSize="small" />}
-                  onClick={() => setConsultForm({ open: true, editing: null })}>
-                  Nueva consulta
-                </ButtonInitium>
+                {canStartConsultation && (
+                  <ButtonInitium size="sm" variant="outlined" startIcon={<MedicalServicesOutlinedIcon fontSize="small" />}
+                    onClick={startConsultation} loading={startingConsult}>
+                    Nueva consulta
+                  </ButtonInitium>
+                )}
                 {!activeHosp && (
                   <ButtonInitium size="sm" variant="outlined" startIcon={<LocalHospitalOutlinedIcon fontSize="small" />}
                     onClick={() => setHospForm({ open: true, editing: null })}>
@@ -656,8 +689,9 @@ function AnimalProfileView({ animalId, onBack }: { animalId: number; onBack?: ()
             <div className={p.tabBody} key={activeTab}>
               {activeTab === 'timeline' && (
                 timeline.length === 0 ? <div className={p.empty}>Aún no hay eventos clínicos.</div> : (
+                  <>
                   <ol className={p.timeline}>
-                    {timeline.map((e, i) => {
+                    {timeline.slice(0, timelineLimit).map((e, i) => {
                       const year = e.date.slice(0, 4);
                       const showYear = i === 0 || timeline[i - 1].date.slice(0, 4) !== year;
                       return (
@@ -678,16 +712,33 @@ function AnimalProfileView({ animalId, onBack }: { animalId: number; onBack?: ()
                       );
                     })}
                   </ol>
+                  {(timeline.length > timelineLimit || timelineLimit > TIMELINE_STEP) && (
+                    <div className={p.timelineMore}>
+                      {timeline.length > timelineLimit && (
+                        <button type="button" className={p.timelineMoreBtn}
+                          onClick={() => setTimelineLimit((n) => n + TIMELINE_STEP)}>
+                          Ver más ({timeline.length - timelineLimit} restantes)
+                        </button>
+                      )}
+                      {timelineLimit > TIMELINE_STEP && (
+                        <button type="button" className={p.timelineMoreBtn}
+                          onClick={() => setTimelineLimit(TIMELINE_STEP)}>
+                          Ver menos
+                        </button>
+                      )}
+                    </div>
+                  )}
+                  </>
                 )
               )}
 
               {activeTab === 'consultations' && (
                 <>
-                  {!deceased && (
+                  {!deceased && canStartConsultation && (
                     <div className={h.toolbar}>
                       <p className={h.hint}>Consultas médicas con signos vitales, diagnóstico y exámenes.</p>
                       <ButtonInitium size="sm" startIcon={<AddIcon fontSize="small" />}
-                        onClick={() => setConsultForm({ open: true, editing: null })}>
+                        onClick={startConsultation} loading={startingConsult}>
                         Nueva consulta
                       </ButtonInitium>
                     </div>
@@ -980,10 +1031,8 @@ function AnimalProfileView({ animalId, onBack }: { animalId: number; onBack?: ()
         open={!!rxOrigin}
         petId={pet.id}
         origin={rxOrigin}
-        downloading={downloads.busyKey?.startsWith('rx') ?? false}
         onClose={() => setRxOrigin(null)}
         onSaved={handlePrescriptionSaved}
-        onDownload={downloads.downloadPrescription}
       />
 
       {/* ── Documentos ── */}
@@ -992,7 +1041,7 @@ function AnimalProfileView({ animalId, onBack }: { animalId: number; onBack?: ()
         petId={pet.id}
         consultations={consultations}
         hospitalizations={hospitalizations}
-        defaultLink={docUpload.link}
+        link={docUpload.link}
         onClose={() => setDocUpload({ open: false, link: '' })}
         onSaved={handleDocumentSaved}
         onError={handleDocumentUploadError}

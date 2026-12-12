@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import s from './Clinical.module.css';
 import Spinner from '../../../transversal/ui/Spinner/Spinner';
 import ButtonInitium from '../../../transversal/ui/Button/ButtonInitium';
@@ -19,7 +20,7 @@ import {
   type ConsultationListItem,
   type ConsultationType,
 } from '../../../../types/petClinical';
-import { speciesEmoji } from './clinical.utils';
+import { branchOptions, speciesEmoji } from './clinical.utils';
 import MedicalServicesOutlinedIcon from '@mui/icons-material/MedicalServicesOutlined';
 import AddIcon from '@mui/icons-material/Add';
 import EventNoteOutlinedIcon from '@mui/icons-material/EventNoteOutlined';
@@ -40,7 +41,8 @@ const distinct = (values: (string | null)[]) =>
 
 export default function MedicalConsultation() {
   const { fetcher } = useCallApi();
-  const { access } = useSession();
+  const { access, branches: sessionBranches } = useSession();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [items, setItems] = useState<ConsultationListItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -50,8 +52,11 @@ export default function MedicalConsultation() {
   const [branchFilter, setBranchFilter] = useState<string>(ALL);
   const [vetFilter, setVetFilter] = useState<string>(ALL);
   const [typeFilter, setTypeFilter] = useState<string>(ALL);
+  const [onlyMine, setOnlyMine] = useState(false);
 
-  const [selectedId, setSelectedId] = useState<number | null>(null);
+  // ?id=<consulta> abre la ficha directo (lo usa "Nueva consulta" del perfil de la mascota)
+  const paramId = Number(searchParams.get('id'));
+  const [selectedId, setSelectedId] = useState<number | null>(Number.isInteger(paramId) && paramId > 0 ? paramId : null);
   const [selectOpen, setSelectOpen] = useState(false);
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState('');
@@ -70,7 +75,7 @@ export default function MedicalConsultation() {
     run();
   }, [load]);
 
-  const branches = useMemo(() => distinct(items.map((c) => c.branchName)), [items]);
+  const branches = useMemo(() => branchOptions(sessionBranches, items.map((c) => c.branchName)), [sessionBranches, items]);
   const vets = useMemo(() => distinct(items.map((c) => c.vetName)), [items]);
 
   const filtered = useMemo(() => {
@@ -84,9 +89,10 @@ export default function MedicalConsultation() {
       const matchBranch = branchFilter === ALL || c.branchName === branchFilter;
       const matchVet = vetFilter === ALL || c.vetName === vetFilter;
       const matchType = typeFilter === ALL || c.type === typeFilter;
-      return matchSearch && matchBranch && matchVet && matchType;
+      const matchMine = !onlyMine || c.mine;
+      return matchSearch && matchBranch && matchVet && matchType && matchMine;
     });
-  }, [items, search, branchFilter, vetFilter, typeFilter]);
+  }, [items, search, branchFilter, vetFilter, typeFilter, onlyMine]);
 
   const handleSelectPatient = async (petId: number) => {
     setCreating(true);
@@ -113,7 +119,14 @@ export default function MedicalConsultation() {
     return (
       <ConsultationDetailPage
         consultationId={selectedId}
-        onBack={() => { setSelectedId(null); load(); }}
+        onBack={() => {
+          setSelectedId(null);
+          if (searchParams.has('id')) {
+            searchParams.delete('id');
+            setSearchParams(searchParams, { replace: true });
+          }
+          load();
+        }}
       />
     );
   }
@@ -150,6 +163,16 @@ export default function MedicalConsultation() {
 
       {/* Filtros */}
       <div className={s.toolbar}>
+        <div className={s.segment} role="tablist" aria-label="Consultas a mostrar">
+          <button type="button" role="tab" aria-selected={!onlyMine}
+            className={`${s.segmentBtn} ${!onlyMine ? s.segmentBtnActive : ''}`} onClick={() => setOnlyMine(false)}>
+            Todas
+          </button>
+          <button type="button" role="tab" aria-selected={onlyMine}
+            className={`${s.segmentBtn} ${onlyMine ? s.segmentBtnActive : ''}`} onClick={() => setOnlyMine(true)}>
+            Mis consultas <span className={s.chipCount}>{items.filter((c) => c.mine).length}</span>
+          </button>
+        </div>
         <div className={s.searchBox}>
           <span className={s.searchIcon}><SearchIcon /></span>
           <input

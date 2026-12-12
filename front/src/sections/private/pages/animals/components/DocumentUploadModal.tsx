@@ -20,7 +20,7 @@ import {
   type PetHospitalization,
 } from '../../../../../types/petClinical';
 
-/** Origen preseleccionado: 'c:<id>' consulta · 'h:<id>' hospitalización · '' general */
+/** Destino del documento (fijo según desde dónde se abre): 'c:<id>' consulta · 'h:<id>' hospitalización · '' ficha general */
 export type DocumentLink = '' | `c:${number}` | `h:${number}`;
 
 interface Props {
@@ -28,7 +28,8 @@ interface Props {
   petId: number;
   consultations: PetConsultation[];
   hospitalizations: PetHospitalization[];
-  defaultLink?: DocumentLink;
+  /** Desde la consulta → la consulta; desde la hospitalización → la hospitalización; desde la ficha → general. */
+  link?: DocumentLink;
   onClose: () => void;
   onSaved: (doc: PetDocument) => void;
   /** Se invoca si la subida falla (además del error que se muestra dentro del modal) */
@@ -54,14 +55,13 @@ export const formatSize = (bytes: number) =>
   bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 
 export default function DocumentUploadModal({
-  open, petId, consultations, hospitalizations, defaultLink = '', onClose, onSaved, onError,
+  open, petId, consultations, hospitalizations, link = '', onClose, onSaved, onError,
 }: Props) {
   const { fetcher } = useCallApi();
   const inputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [name, setName] = useState('');
   const [type, setType] = useState<DocumentType>('EXAM');
-  const [link, setLink] = useState<DocumentLink>('');
   const [dragging, setDragging] = useState(false);
   const [errors, setErrors] = useState<{ file?: string; name?: string }>({});
   const [error, setError] = useState('');
@@ -70,11 +70,11 @@ export default function DocumentUploadModal({
   useEffect(() => {
     if (!open) return;
     const reset = () => {
-      setFile(null); setName(''); setType('EXAM'); setLink(defaultLink);
+      setFile(null); setName(''); setType('EXAM');
       setErrors({}); setError(''); setDragging(false);
     };
     reset();
-  }, [open, defaultLink]);
+  }, [open]);
 
   const pickFile = (f: File | undefined) => {
     if (!f) return;
@@ -97,6 +97,19 @@ export default function DocumentUploadModal({
     setDragging(false);
     pickFile(e.dataTransfer.files?.[0]);
   };
+
+  // Texto de solo lectura con el destino del documento.
+  const linkLabel = (() => {
+    if (link.startsWith('c:')) {
+      const x = consultations.find((k) => k.id === Number(link.slice(2)));
+      return x ? `Consulta · ${formatDate(x.consultedAt)}${x.reason ? ` · ${x.reason}` : ''}` : 'Consulta médica';
+    }
+    if (link.startsWith('h:')) {
+      const x = hospitalizations.find((k) => k.id === Number(link.slice(2)));
+      return x ? `Hospitalización · ${formatDate(x.admittedAt)}${x.reason ? ` · ${x.reason}` : ''}` : 'Hospitalización';
+    }
+    return 'Ficha general';
+  })();
 
   const handleSave = async () => {
     const found: { file?: string; name?: string } = {};
@@ -182,23 +195,7 @@ export default function DocumentUploadModal({
           </div>
           <div className={s.field}>
             <label className={s.label}>Asociar a</label>
-            <select className={a.select} value={link} onChange={(e) => setLink(e.target.value as DocumentLink)}>
-              <option value="">Ficha general</option>
-              {consultations.length > 0 && (
-                <optgroup label="Consultas">
-                  {consultations.map((x) => (
-                    <option key={`c${x.id}`} value={`c:${x.id}`}>{formatDate(x.consultedAt)} · {x.reason}</option>
-                  ))}
-                </optgroup>
-              )}
-              {hospitalizations.length > 0 && (
-                <optgroup label="Hospitalizaciones">
-                  {hospitalizations.map((x) => (
-                    <option key={`h${x.id}`} value={`h:${x.id}`}>{formatDate(x.admittedAt)} · {x.reason}</option>
-                  ))}
-                </optgroup>
-              )}
-            </select>
+            <input className={a.input} value={linkLabel} readOnly disabled title={linkLabel} />
           </div>
         </div>
 

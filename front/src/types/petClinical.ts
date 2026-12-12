@@ -355,6 +355,8 @@ export interface ConsultationListItem {
   reason: string;
   branchName: string | null;
   vetName: string | null;
+  /** true si la consulta la atiende el usuario de la sesión */
+  mine: boolean;
 }
 
 export interface ConsultationDetail extends PetConsultation {

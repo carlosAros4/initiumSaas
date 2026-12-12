@@ -4,6 +4,17 @@ import { SEX_LABEL, type ClinicalPatient, type HospBoardStatus } from '../../../
 export const speciesEmoji = (species: string) =>
   species === 'Gato' ? '🐱' : species === 'Perro' ? '🐶' : species === 'Ave' ? '🐦' : species === 'Conejo' ? '🐰' : '🐾';
 
+/**
+ * Opciones del filtro de sucursal: las sucursales del usuario (sesión) más las que
+ * aparezcan en los datos (registros de otras sucursales de la empresa), sin repetir y ordenadas.
+ */
+export const branchOptions = (
+  sessionBranches: { name: string }[] | null | undefined,
+  dataBranches: (string | null)[],
+): string[] =>
+  [...new Set([...(sessionBranches ?? []).map((b) => b.name), ...dataBranches].filter((b): b is string => !!b))]
+    .sort((a, b) => a.localeCompare(b, 'es'));
+
 export const sexLabel = (sex: ClinicalPatient['sex']) => (sex ? SEX_LABEL[sex] : '—');
 
 /** '' / espacios → null (para enviar campos opcionales al backend) */
